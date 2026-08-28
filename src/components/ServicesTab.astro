@@ -1,0 +1,385 @@
+---
+/**
+ * ServicesTab.astro - GKP 数据驱动 & 0 漏洞终极稳定版
+ * 纯粹三色规范：纯白 (#FFFFFF) + 工业深蓝 (#0F2B5B) + 工业橙 (#EA580C)
+ */
+
+interface Props {
+  lang?: 'en' | 'de' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+// ⚡️ 完整多语言字典 (支持 EN / DE / FR，兼顾 GKP 顶级高价买家词)
+const i18n = {
+  en: {
+    sectionTag: "CAPABILITIES OVERVIEW",
+    sectionTitle: "Our Manufacturing Services",
+    auditedTag: "ISO 2768-M AUDITED",
+    dfmTag: "[3D CAD DFM READY]",
+    services: [
+      {
+        id: "custom-injection-molding",
+        tabTitle: "Custom Injection Molding",
+        heading: "Custom Plastic Injection Molding Services",
+        description: "High-yield, automated plastic injection molding for production volumes from 1,000 to 1,000,000+ parts. Operating Haitian 90T-1200T automated press fleet for precision components.",
+        bullets: [
+          "Instant 24-Hour Automated DFM & Moldflow Analysis",
+          "Engineering Resins: ABS, PC, PA66+30%GF, PEEK, POM, TPU",
+          "Strict DIN 16742 & ISO 2768-m dimensional inspection logs"
+        ],
+        ctaText: "Explore Custom Molding",
+        tag: "90T-1200T FLEET",
+        image: "/images/services/injection.webp",
+        imageAlt: "Precision Plastic Injection Molded Housing Component"
+      },
+      {
+        id: "quick-turn-tooling",
+        tabTitle: "Quick-Turn Tooling & Prototypes",
+        heading: "Quick-Turn Tooling & Fast T1 Samples",
+        description: "Accelerate time-to-market with aluminum or ASSAB S136/NAK80 steel molds delivered in 7 to 14 days for rapid functional prototyping and pilot runs.",
+        bullets: [
+          "Fast T1 samples delivered in 7-14 days via Air Express",
+          "Precision steel cores for 100,000+ guaranteed shots",
+          "Seamless bridge to multi-cavity high-volume production"
+        ],
+        ctaText: "Request Quick Tooling Quote",
+        tag: "7-14 DAYS FAST T1",
+        image: "/images/services/rapid-tooling.webp",
+        imageAlt: "Precision Steel Mold Cavity and Core"
+      },
+      {
+        id: "insert-overmolding",
+        tabTitle: "2K, Overmolding & Inserts",
+        heading: "Insert Molding & Multi-Material Overmolding",
+        description: "Combine rigid plastics with soft-touch elastomeric TPE/TPU materials or embed metallic threaded inserts for high-strength industrial components.",
+        bullets: [
+          "Superior multi-material bonding strength with zero delamination",
+          "Automated brass & steel insert positioning via robotic loading",
+          "Dual-shot 2K molding for ergonomic handles & sealed enclosures"
+        ],
+        ctaText: "Explore Insert & Overmolding",
+        tag: "INSERT & 2K MOLDING",
+        image: "/images/services/overmolding.webp",
+        imageAlt: "2K Overmolded Dual-Material Enclosure"
+      },
+      {
+        id: "low-volume-manufacturing",
+        tabTitle: "Low-Volume Manufacturing",
+        heading: "Low-Volume Plastic Production (Bridge Manufacturing)",
+        description: "Flexible, low-volume plastic production from 100 to 10,000+ parts. Ideal for Amazon sellers, hardware startups, and market testing without high upfront MOQ.",
+        bullets: [
+          "No strict MOQ — On-demand bridge production runs",
+          "Lower upfront tooling capital with rapid aluminum & P20 molds",
+          "Full ISO 2768-m quality control & First Article Inspection (FAI)"
+        ],
+        ctaText: "Start Low-Volume Run",
+        tag: "NO STRICT MOQ",
+        image: "/images/services/cnc.webp",
+        imageAlt: "Low-Volume Plastic Production Setup"
+      }
+    ]
+  },
+  de: {
+    sectionTag: "FÄHIGKEITEN-ÜBERSICHT",
+    sectionTitle: "Unsere Fertigungsleistungen",
+    auditedTag: "ISO 2768-M GEPRÜFT",
+    dfmTag: "[3D CAD DFM BEREIT]",
+    services: [
+      {
+        id: "custom-injection-molding",
+        tabTitle: "Kundenspezifischer Spritzguss",
+        heading: "Kundenspezifischer Kunststoffspritzguss",
+        description: "Automatisiere Kunststoffspritzguss für Serienvolumen von 1.000 bis über 1.000.000 Teile. Betrieb mit Haitian 90T-1200T Automatik-Pressenpark.",
+        bullets: [
+          "Sofortige 24-Stunden DFM- & Moldflow-Analyse",
+          "Technische Kunststoffe: ABS, PC, PA66+30%GF, PEEK, POM, TPU",
+          "Strenge DIN 16742 & ISO 2768-m Prüfprotokolle"
+        ],
+        ctaText: "Spritzguss erkunden",
+        tag: "90T-1200T MASCHINENPARK",
+        image: "/images/services/injection.webp",
+        imageAlt: "Präzisions-Spritzguss-Gehäusebauteil"
+      },
+      {
+        id: "quick-turn-tooling",
+        tabTitle: "Schneller Formenbau & Prototypen",
+        heading: "Schneller Werkzeugbau & T1 Bemusterung",
+        description: "Beschleunigen Sie die Markteinführung mit Aluminium- oder S136/NAK80-Stahlformen, geliefert in 7 bis 14 Tagen für schnelle Funktionsprüfungen.",
+        bullets: [
+          "Schnelle T1-Muster per Luftfracht in 7-14 Tagen",
+          "Präzisions-Stahlkerne für 100.000+ garantierte Schüsse",
+          "Nahtloser Übergang zur Serienfertigung"
+        ],
+        ctaText: "Werkzeugbau-Angebot anfordern",
+        tag: "7-14 TAGE T1 BEMUSTERUNG",
+        image: "/images/services/rapid-tooling.webp",
+        imageAlt: "Präzisions-Stahlform Kavität und Kern"
+      },
+      {
+        id: "insert-overmolding",
+        tabTitle: "2K, Zweikomponenten & Einlegeguss",
+        heading: "Einlegeguss & Mehrkomponenten-Spritzguss",
+        description: "Kombinieren Sie Hartkunststoffe mit weichen TPE/TPU-Materialien oder betten Sie Gewindeeinsätze aus Metall für hochfeste Bauteile ein.",
+        bullets: [
+          "Hervorragende Haftfestigkeit ohne Delaminationsrisiko",
+          "Automatische Einlegung von Messing- & Stahleinsätzen",
+          "2K-Mehrkomponentenspritzguss für ergonomische Griffe"
+        ],
+        ctaText: "Zweikomponenten-Guss erkunden",
+        tag: "EINLEGEGUSS & 2K",
+        image: "/images/services/overmolding.webp",
+        imageAlt: "2K Mehrkomponenten-Gehäuse"
+      },
+      {
+        id: "low-volume-manufacturing",
+        tabTitle: "Kleinserienfertigung",
+        heading: "Kunststoff-Kleinserienfertigung (Brückenproduktion)",
+        description: "Flexible Kleinserienfertigung von 100 bis 10.000+ Teilen. Ideal für Amazon-Verkäufer und Hardware-Startups ohne hohe Mindestbestellmenge.",
+        bullets: [
+          "Keine strenge Mindestbestellmenge (MOQ)",
+          "Geringeres Startkapital durch Schnellspritzgusswerkzeuge",
+          "Vollständige ISO 2768-m Qualitätskontrolle & FAI"
+        ],
+        ctaText: "Kleinserie starten",
+        tag: "KEIN STRENGES MOQ",
+        image: "/images/services/cnc.webp",
+        imageAlt: "Kunststoff-Kleinserienfertigung"
+      }
+    ]
+  },
+  fr: {
+    sectionTag: "APERÇU DES CAPACITÉS",
+    sectionTitle: "Nos Services de Fabrication",
+    auditedTag: "AUDITÉ ISO 2768-M",
+    dfmTag: "[PRÊT POUR DFM CAD 3D]",
+    services: [
+      {
+        id: "custom-injection-molding",
+        tabTitle: "Moulage par Injection Sur Mesure",
+        heading: "Services de Moulage par Injection Plastique",
+        description: "Moulage automatisé pour volumes de 1 000 à plus de 1 000 000 de pièces. Exploitation d'un parc de presses Haitian de 90T à 1200T.",
+        bullets: [
+          "Analyse DFM & Moldflow automatisée sous 24h",
+          "Résines techniques: ABS, PC, PA66+30%GF, PEEK, POM, TPU",
+          "Rapports d'inspection stricts selon DIN 16742 & ISO 2768-m"
+        ],
+        ctaText: "Explorer le Moulage Sur Mesure",
+        tag: "PARC DE 90T À 1200T",
+        image: "/images/services/injection.webp",
+        imageAlt: "Composant de boîtier moulé par injection de précision"
+      },
+      {
+        id: "quick-turn-tooling",
+        tabTitle: "Outillage Rapide & Prototypes",
+        heading: "Outillage Rapide & Échantillons T1",
+        description: "Accélérez la mise sur le marché avec des moules en aluminium ou acier S136/NAK80 livrés en 7 à 14 jours pour prototypes fonctionnels.",
+        bullets: [
+          "Échantillons T1 express livrés en 7 à 14 jours",
+          "Empreintes en acier garanti pour 100 000+ injections",
+          "Transition fluide vers la production en grande série"
+        ],
+        ctaText: "Demander un Devis d'Outillage",
+        tag: "ÉCHANTILLONS T1 EN 7-14 JOURS",
+        image: "/images/services/rapid-tooling.webp",
+        imageAlt: "Empreinte et noyau de moule en acier de précision"
+      },
+      {
+        id: "insert-overmolding",
+        tabTitle: "Moulage 2K, Surmoulage & Inserts",
+        heading: "Moulage avec Inserts & Surmoulage Multimatériaux",
+        description: "Associez plastiques rigides et élastomères TPE/TPU ou intégrez des inserts métalliques filetés pour pièces industrielles haute résistance.",
+        bullets: [
+          "Adhérence multimatériaux supérieure sans risque de délaminage",
+          "Chargement robotisé automatique des inserts en laiton et acier",
+          "Moulage 2K bi-injection pour poignées ergonomiques et boîtiers"
+        ],
+        ctaText: "Explorer le Surmoulage",
+        tag: "INSERTS & MOULAGE 2K",
+        image: "/images/services/overmolding.webp",
+        imageAlt: "Boîtier bi-matière surmoulé 2K"
+      },
+      {
+        id: "low-volume-manufacturing",
+        tabTitle: "Production en Petites Séries",
+        heading: "Production Plastique en Petites Séries",
+        description: "Fabrication flexible de 100 à plus de 10 000 pièces. Idéal pour vendeurs Amazon et startups sans contrainte de quantité minimale.",
+        bullets: [
+          "Aucune quantité minimale stricte (Sans MOQ)",
+          "Réduction de l'investissement initial avec moules rapides",
+          "Contrôle qualité ISO 2768-m complet et rapport FAI"
+        ],
+        ctaText: "Lancer la Petite Série",
+        tag: "SANS MOQ STRICT",
+        image: "/images/services/cnc.webp",
+        imageAlt: "Production de pièces plastiques en petites séries"
+      }
+    ]
+  }
+};
+
+const t = i18n[lang] || i18n.en;
+---
+
+<section class="w-full bg-white text-[#0F2B5B] py-20 border-b border-[#0F2B5B]/15 relative select-none" id="manufacturing-services">
+  <div class="max-w-[1600px] mx-auto px-[clamp(1.5rem,5vw,4rem)]">
+    
+    <!-- 标题区 -->
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-[#EA580C] font-mono text-xs font-black uppercase tracking-[0.25em] block mb-2">
+        {t.sectionTag}
+      </span>
+      <h2 class="text-[clamp(2rem,3.5vw,2.8rem)] font-[1000] tracking-tight uppercase italic leading-none text-[#0F2B5B]">
+        {t.sectionTitle}
+      </h2>
+      <div class="w-12 h-[3px] bg-[#EA580C] mx-auto mt-4"></div>
+    </div>
+
+    <!-- 🎛️ Tab 切换控制导航条 -->
+    <div class="border-b border-[#0F2B5B]/15 mb-12 overflow-x-auto scrollbar-none">
+      <div class="flex items-center justify-center min-w-max mx-auto gap-2 sm:gap-8 font-mono text-xs sm:text-sm font-bold">
+        {t.services.map((item, index) => (
+          <button
+            class={`tab-btn py-4 px-3 sm:px-5 border-b-2 transition-all duration-300 cursor-pointer whitespace-nowrap ${
+              index === 0
+                ? "border-[#EA580C] text-[#EA580C] font-black"
+                : "border-transparent text-[#0F2B5B]/60 hover:text-[#0F2B5B] hover:border-[#0F2B5B]/30"
+            }`}
+            data-target={item.id}
+          >
+            {item.tabTitle}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- 📦 Tab 内容展示卡片区域 -->
+    <div class="relative min-h-[420px]">
+      {t.services.map((service, index) => (
+        <div
+          id={service.id}
+          class={`tab-content transition-all duration-500 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
+            index === 0 ? "block opacity-100" : "hidden opacity-0"
+          }`}
+        >
+          <!-- 左侧文字 & 列表 -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div class="inline-block bg-[#0F2B5B] text-white text-[10px] font-mono font-black px-2.5 py-1 rounded-xs uppercase tracking-widest mb-3">
+                {service.tag}
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black uppercase italic text-[#0F2B5B] mb-4">
+                {service.heading}
+              </h3>
+              <p class="text-[#0F2B5B]/80 text-sm leading-relaxed mb-6 font-sans font-bold">
+                {service.description}
+              </p>
+
+              <!-- Check Points -->
+              <ul class="space-y-3 mb-8 font-mono text-xs sm:text-sm font-bold text-[#0F2B5B]">
+                {service.bullets.map(bullet => (
+                  <li class="flex items-start gap-3">
+                    <span class="text-[#EA580C] font-black text-base leading-none">✓</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- ⚡️ 直接触发 CAD 上传弹窗，转化闭环 -->
+            <div>
+              <button
+                onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('cad_upload')"
+                class="inline-block bg-[#0F2B5B] hover:bg-[#EA580C] text-white text-xs font-mono font-black tracking-widest uppercase px-8 py-3.5 rounded-xs transition-colors duration-300 shadow-md cursor-pointer"
+              >
+                {service.ctaText} →
+              </button>
+            </div>
+          </div>
+
+          <!-- 右侧：真实产品/模具高精图片展示框 -->
+          <div class="lg:col-span-5">
+            <div class="w-full h-80 bg-white border-2 border-[#0F2B5B]/15 rounded-sm p-2 flex flex-col items-center justify-center relative group hover:border-[#EA580C] transition-all duration-300 shadow-lg overflow-hidden">
+              
+              <!-- 顶部 CMM 标签 -->
+              <div class="absolute top-3 right-3 bg-[#0F2B5B] text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded-xs z-10 shadow-sm">
+                {t.auditedTag}
+              </div>
+
+              <!-- 高精图片容器 -->
+              <div class="w-full h-full relative overflow-hidden rounded-xs bg-[#0F2B5B]/5">
+                <img 
+                  src={service.image} 
+                  alt={service.imageAlt}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  loading="lazy"
+                  decoding="async"
+                />
+                
+                <!-- 底部遮罩提示 -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F2B5B]/90 via-[#0F2B5B]/40 to-transparent p-4 flex items-end justify-between">
+                  <span class="font-mono text-[10px] text-white font-bold tracking-wider uppercase truncate">
+                    {service.imageAlt}
+                  </span>
+                  <span class="font-mono text-[9px] text-[#EA580C] font-black uppercase whitespace-nowrap pl-2">
+                    {t.dfmTag}
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<!-- ⚡️ 防防防重事件绑定逻辑 -->
+<script>
+  function initTabLogic() {
+    const section = document.getElementById('manufacturing-services');
+    if (!section) return;
+
+    const tabBtns = section.querySelectorAll('.tab-btn');
+    const tabContents = section.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+      // 克隆节点清理旧事件监听，防止 View Transitions 场景下重复绑定
+      const newBtn = btn.cloneNode(true);
+      btn.parentNode?.replaceChild(newBtn, btn);
+
+      newBtn.addEventListener('click', () => {
+        const targetId = (newBtn as HTMLElement).getAttribute('data-target');
+        if (!targetId) return;
+
+        section.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('border-[#EA580C]', 'text-[#EA580C]', 'font-black');
+          b.classList.add('border-transparent', 'text-[#0F2B5B]/60');
+        });
+
+        newBtn.classList.add('border-[#EA580C]', 'text-[#EA580C]', 'font-black');
+        newBtn.classList.remove('border-transparent', 'text-[#0F2B5B]/60');
+
+        tabContents.forEach(content => {
+          content.classList.add('hidden', 'opacity-0');
+          content.classList.remove('block', 'opacity-100');
+        });
+
+        const targetContent = document.getElementById(targetId);
+        if (targetContent) {
+          targetContent.classList.remove('hidden');
+          setTimeout(() => {
+            targetContent.classList.add('block', 'opacity-100');
+            targetContent.classList.remove('opacity-0');
+          }, 10);
+        }
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initTabLogic);
+  document.addEventListener('astro:after-swap', initTabLogic);
+</script>

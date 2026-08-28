@@ -1,0 +1,75 @@
+---
+// @ts-nocheck
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import KnowledgeArticle from "../../../components/KnowledgeArticle.astro";
+import { knowledgeArticles } from "../../../data/knowledge111";
+
+export function getStaticPaths() {
+  return knowledgeArticles.map((article) => ({
+    params: {
+      category: article.categorySlug || article.category,
+      slug: article.slug
+    },
+    props: {
+      article
+    }
+  }));
+}
+
+const { article } = Astro.props;
+const { slug, category } = Astro.params;
+
+// 🚀 终极智能容错兜底：
+// 1. 先精确匹配 slug
+// 2. 如果菜单链接写错了没匹配到，尝试通过 includes 模糊匹配
+// 3. 如果还是找不到，降级返回知识库首页，绝不报 404 崩溃
+let currentArticle = article || knowledgeArticles.find((item) => item.slug === slug);
+
+if (!currentArticle && slug) {
+  currentArticle = knowledgeArticles.find((item) => 
+    item.slug.includes(slug) || slug.includes(item.slug)
+  );
+}
+
+if (!currentArticle) {
+  return Astro.redirect('/knowledge-hub/');
+}
+
+// 映射相关文章
+const related = currentArticle.relatedSlugs
+  ? currentArticle.relatedSlugs
+      .map((s) => knowledgeArticles.find((item) => item.slug === s))
+      .filter(Boolean)
+  : [];
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{currentArticle.title} | NEXMOLD</title>
+  <meta name="description" content={currentArticle.description} />
+
+  <link rel="canonical" href={`https://www.nxmold.com/knowledge-hub/${currentArticle.categorySlug || currentArticle.category}/${currentArticle.slug}/`} />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content={`${currentArticle.title} | NEXMOLD`} />
+  <meta property="og:description" content={currentArticle.description} />
+  <meta property="og:url" content={`https://www.nxmold.com/knowledge-hub/${currentArticle.categorySlug || currentArticle.category}/${currentArticle.slug}/`} />
+
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+</head>
+
+<body>
+  <Header />
+
+  <main>
+    <KnowledgeArticle article={currentArticle} related={related} />
+  </main>
+
+  <Footer />
+</body>
+</html>

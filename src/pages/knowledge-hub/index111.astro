@@ -1,0 +1,685 @@
+---
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const hubs = [
+  {
+    number: "01",
+    title: "Calculators & Tools",
+    description:
+      "Engineering calculators and practical tools for injection molding, tooling, cycle time, clamp tonnage, shrinkage and cost.",
+    href: "/knowledge-hub/calculators-tools/",
+    action: "Calculate"
+  },
+  {
+    number: "02",
+    title: "DFM & Tolerances",
+    description:
+      "Design for manufacturability guidance covering wall thickness, draft, ribs, bosses, undercuts, tolerances and parting lines.",
+    href: "/knowledge-hub/dfm-tolerances/",
+    action: "Design Better"
+  },
+  {
+    number: "03",
+    title: "Tooling & Metallurgy",
+    description:
+      "Mold steel, tooling architecture, heat treatment, polishing, EDM, hot runners, cooling and mold maintenance.",
+    href: "/knowledge-hub/tooling-metallurgy/",
+    action: "Engineer the Mold"
+  },
+  {
+    number: "04",
+    title: "Defects & Solutions",
+    description:
+      "Diagnose warpage, sink marks, flash, short shots, weld lines, burns, silver streaks and other molding defects.",
+    href: "/knowledge-hub/defects-solutions/",
+    action: "Solve Problems"
+  },
+  {
+    number: "05",
+    title: "Materials",
+    description:
+      "Plastic material guides covering ABS, PC, PP, PA, POM, PEEK, TPE, TPU and engineering polymers.",
+    href: "/knowledge-hub/materials/",
+    action: "Select Materials"
+  }
+];
+
+const siteUrl = "https://www.nexmold.com";
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Injection Molding Engineering Knowledge Hub | NEXMOLD</title>
+
+  <meta
+    name="description"
+    content="NEXMOLD Engineering Knowledge Hub covering injection molding DFM, tolerances, tooling, mold steel, materials, defects, calculators and manufacturing engineering resources."
+  />
+
+  <link rel="canonical" href={`${siteUrl}/knowledge-hub/`} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "NEXMOLD Injection Molding Engineering Knowledge Hub",
+    url: `${siteUrl}/knowledge-hub/`,
+    description:
+      "Engineering resources for plastic injection molding, mold design, tooling, materials, DFM, tolerances and manufacturing.",
+    publisher: {
+      "@type": "Organization",
+      name: "NEXMOLD",
+      url: siteUrl
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: hubs.map((hub, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: hub.title,
+        url: `${siteUrl}${hub.href}`
+      }))
+    }
+  })} />
+</head>
+
+<body>
+  <Header />
+
+  <main>
+
+    <section class="hub-hero">
+
+      <div class="hero-grid">
+
+        <div>
+
+          <span class="eyebrow">
+            <i></i>
+            NEXMOLD ENGINEERING KNOWLEDGE HUB
+          </span>
+
+          <h1>
+            Injection Molding
+            <strong>Engineering Knowledge</strong>
+          </h1>
+
+          <p>
+            Technical resources for plastic injection molding,
+            mold design, tooling, materials, DFM, tolerances,
+            defects and production engineering.
+          </p>
+
+          <div class="actions">
+            <a href="/free-dfm-analysis/" class="primary">
+              Get Free DFM Analysis →
+            </a>
+
+            <a href="#knowledge" class="secondary">
+              Explore Knowledge Base ↓
+            </a>
+          </div>
+
+        </div>
+
+        <div class="technical-graphic">
+
+          <div class="graphic-inner">
+
+            <div class="graphic-header">
+              <span>ENGINEERING SYSTEM</span>
+              <b>NX-01</b>
+            </div>
+
+            <div class="graphic-circle">
+              <div class="circle-center">
+                NEX<br />MOLD
+              </div>
+            </div>
+
+            <div class="graphic-node node-1">DFM</div>
+            <div class="graphic-node node-2">TOOLS</div>
+            <div class="graphic-node node-3">MATERIAL</div>
+            <div class="graphic-node node-4">QUALITY</div>
+
+            <div class="graphic-footer">
+              PRECISION TOOLING / INJECTION MOLDING
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section id="knowledge" class="knowledge">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <span>KNOWLEDGE ARCHITECTURE</span>
+            <h2>Explore the engineering platform</h2>
+          </div>
+
+          <p>
+            Every topic is structured as a connected engineering
+            knowledge cluster — from design decisions to tooling,
+            production and quality.
+          </p>
+
+        </div>
+
+
+        <div class="hub-grid">
+
+          {hubs.map((hub) => (
+
+            <a href={hub.href} class="hub-card">
+
+              <div class="hub-top">
+                <span>{hub.number}</span>
+                <b>↗</b>
+              </div>
+
+              <div class="hub-content">
+
+                <h2>{hub.title}</h2>
+
+                <p>{hub.description}</p>
+
+                <strong>
+                  {hub.action}
+                  <em>→</em>
+                </strong>
+
+              </div>
+
+            </a>
+
+          ))}
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="dfm-cta">
+
+      <div class="container">
+
+        <div class="dfm-inner">
+
+          <div>
+
+            <span>ENGINEERING SUPPORT</span>
+
+            <h2>
+              Have a CAD file?
+              <br />
+              Let's review it.
+            </h2>
+
+            <p>
+              Get engineering feedback on manufacturability,
+              tooling risks, draft, wall thickness, parting line,
+              gates, undercuts and potential molding defects.
+            </p>
+
+          </div>
+
+          <a href="/free-dfm-analysis/">
+            Upload CAD →
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <Footer />
+</body>
+</html>
+
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    color: #10284f;
+    font-family:
+      Inter,
+      Arial,
+      sans-serif;
+  }
+
+  .container,
+  .hero-grid {
+    width: min(1240px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .hub-hero {
+    background:
+      linear-gradient(135deg, #f5f8fb, #ffffff);
+    border-bottom: 1px solid #e1e6ec;
+  }
+
+  .hero-grid {
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+  }
+
+  .eyebrow,
+  .section-heading span,
+  .dfm-inner > div > span {
+    color: #f45116;
+    font-size: 10px;
+    letter-spacing: .17em;
+    font-weight: 900;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .eyebrow i {
+    width: 7px;
+    height: 7px;
+    background: #f45116;
+    border-radius: 50%;
+  }
+
+  h1 {
+    max-width: 700px;
+    margin: 24px 0;
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: .95;
+    letter-spacing: -.055em;
+  }
+
+  h1 strong {
+    display: block;
+    color: #f45116;
+    font-weight: 800;
+  }
+
+  .hero-grid p {
+    max-width: 650px;
+    color: #63738a;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .actions a {
+    min-height: 50px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .primary {
+    color: white;
+    background: #f45116;
+  }
+
+  .secondary {
+    color: #10284f;
+    border: 1px solid #ccd4df;
+  }
+
+  .technical-graphic {
+    min-height: 470px;
+    padding: 20px;
+    background: #10284f;
+  }
+
+  .graphic-inner {
+    height: 100%;
+    min-height: 430px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,.15);
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .graphic-header,
+  .graphic-footer {
+    position: absolute;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    justify-content: space-between;
+    color: #8ea0ba;
+    font-size: 8px;
+    letter-spacing: .16em;
+  }
+
+  .graphic-header {
+    top: 24px;
+  }
+
+  .graphic-footer {
+    bottom: 22px;
+  }
+
+  .graphic-header b {
+    color: #f45116;
+  }
+
+  .graphic-circle {
+    width: 260px;
+    height: 260px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 45px rgba(255,255,255,.025),
+      0 0 0 90px rgba(255,255,255,.015);
+  }
+
+  .circle-center {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f45116;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.1;
+    letter-spacing: .1em;
+    font-weight: 900;
+  }
+
+  .graphic-node {
+    position: absolute;
+    padding: 10px 13px;
+    border: 1px solid rgba(255,255,255,.25);
+    color: white;
+    background: #173762;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+  }
+
+  .node-1 {
+    top: 120px;
+    left: 25px;
+  }
+
+  .node-2 {
+    top: 120px;
+    right: 25px;
+  }
+
+  .node-3 {
+    bottom: 110px;
+    left: 25px;
+  }
+
+  .node-4 {
+    bottom: 110px;
+    right: 25px;
+  }
+
+  .knowledge {
+    padding: 110px 0;
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 70px;
+    align-items: end;
+    margin-bottom: 45px;
+  }
+
+  .section-heading h2 {
+    margin: 15px 0 0;
+    font-size: 42px;
+    letter-spacing: -.04em;
+  }
+
+  .section-heading p {
+    max-width: 440px;
+    color: #6c7a8e;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: #dbe1e8;
+    border: 1px solid #dbe1e8;
+  }
+
+  .hub-card {
+    min-height: 300px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    color: #10284f;
+    text-decoration: none;
+    transition: .25s;
+  }
+
+  .hub-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .hub-card:hover {
+    background: #10284f;
+    color: white;
+  }
+
+  .hub-top {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .hub-top span {
+    color: #f45116;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .hub-top b {
+    color: #f45116;
+    font-size: 20px;
+  }
+
+  .hub-content {
+    margin-top: auto;
+  }
+
+  .hub-content h2 {
+    margin: 0 0 14px;
+    font-size: 27px;
+    letter-spacing: -.025em;
+  }
+
+  .hub-content p {
+    max-width: 600px;
+    margin: 0 0 25px;
+    color: #6d7c91;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .hub-card:hover p {
+    color: #b2bfce;
+  }
+
+  .hub-content strong {
+    color: #f45116;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .hub-content em {
+    margin-left: 15px;
+    font-style: normal;
+    font-size: 15px;
+  }
+
+  .dfm-cta {
+    padding-bottom: 100px;
+  }
+
+  .dfm-inner {
+    padding: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    background: #10284f;
+    color: white;
+  }
+
+  .dfm-inner h2 {
+    margin: 18px 0;
+    font-size: 45px;
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+
+  .dfm-inner p {
+    max-width: 650px;
+    margin: 0;
+    color: #aebbd0;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  .dfm-inner > a {
+    min-width: 180px;
+    padding: 18px 25px;
+    background: #f45116;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 850px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      padding: 70px 0;
+    }
+
+    .hero-grid h1 {
+      font-size: 50px;
+    }
+
+    .section-heading {
+      display: block;
+    }
+
+    .hub-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hub-card:last-child {
+      grid-column: auto;
+    }
+
+    .dfm-inner {
+      display: block;
+      padding: 40px 25px;
+    }
+
+    .dfm-inner > a {
+      display: inline-block;
+      margin-top: 30px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .container,
+    .hero-grid {
+      width: calc(100% - 32px);
+    }
+
+    .actions {
+      flex-direction: column;
+    }
+
+    .actions a {
+      justify-content: center;
+    }
+
+    .technical-graphic {
+      min-height: 360px;
+    }
+
+    .graphic-inner {
+      min-height: 320px;
+    }
+
+    .graphic-circle {
+      width: 190px;
+      height: 190px;
+    }
+
+    .node-1,
+    .node-2 {
+      top: 90px;
+    }
+
+    .node-3,
+    .node-4 {
+      bottom: 80px;
+    }
+  }
+</style>

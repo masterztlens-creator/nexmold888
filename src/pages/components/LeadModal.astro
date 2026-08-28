@@ -1,0 +1,293 @@
+---
+/**
+ * src/components/LeadModal.astro
+ * 👑 NEXMOLD 全球高转化 CAD 上传与询盘弹窗组件 (Global RFQ & CAD Upload Modal)
+ * 1. 架构定位：全站统一的 RFQ 转化出口，支持多语言、3D CAD 文件拖拽上传与 24H DFM 响应引导
+ * 2. 视觉规范：100% 钛白极简风 (#FFFFFF) + 德系深蓝 (#0F2B5B) + 亮橙 (#EA580C)
+ */
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const translations: Record<string, any> = {
+  en: {
+    modalTitle: 'Request Instant DFM & Quote',
+    modalSub: 'Upload your 3D CAD (.STEP / .IGES) for a 24-hour engineering review and formal quotation.',
+    nameLabel: 'Full Name *',
+    namePlaceholder: 'e.g., Alexander Wright',
+    emailLabel: 'Corporate Email *',
+    emailPlaceholder: 'e.g., a.wright@company.com',
+    companyLabel: 'Company Name',
+    companyPlaceholder: 'e.g., North American D2C Brand',
+    fileLabel: 'Upload 3D CAD Drawing (Max 50MB)',
+    fileHint: 'Drag & drop .STEP, .IGES, .STL, or PDF drawings here',
+    notesLabel: 'Project Requirements & Annual Volume',
+    notesPlaceholder: 'Specify resin grade (e.g. PEEK, PC, POM), annual batch volume, and target delivery timeline...',
+    submitBtn: 'Submit CAD & Request 24H RFQ →',
+    secureNotice: 'Strict NDA Protected • 100% Confidential IP Guarantee',
+    successTitle: 'CAD Uploaded Successfully!',
+    successSub: 'Our senior DFM engineering team in Dongguan has received your files. A formal quotation and DFM report will be delivered to your email within 24 hours.'
+  },
+  de: {
+    modalTitle: 'Angebot & DFM-Prüfung anfordern',
+    modalSub: 'Laden Sie Ihre 3D-CAD-Datei (.STEP / .IGES) für eine 24-Stunden-Prüfung hoch.',
+    nameLabel: 'Vollständiger Name *',
+    namePlaceholder: 'z. B. Michael Weber',
+    emailLabel: 'Geschäftliche E-Mail *',
+    emailPlaceholder: 'z. B. m.weber@firma.de',
+    companyLabel: 'Unternehmensname',
+    companyPlaceholder: 'z. B. Industrietechnik GmbH',
+    fileLabel: '3D-CAD-Zeichnung hochladen (Max. 50MB)',
+    fileHint: 'Ziehen Sie .STEP, .IGES oder PDF-Dateien hierher',
+    notesLabel: 'Projektanforderungen & Jahresbedarf',
+    notesPlaceholder: 'Geben Sie Material, Stückzahl und Zeitplan an...',
+    submitBtn: 'CAD absenden & Angebot anfordern →',
+    secureNotice: 'Streng vertraulich durch NDA geschützt',
+    successTitle: 'CAD erfolgreich hochgeladen!',
+    successSub: 'Unser DFM-Ingenieursteam hat Ihre Daten erhalten. Sie erhalten in Kürze Ihr Angebot.'
+  },
+  fr: {
+    modalTitle: 'Demander un Devis & Analyse DFM',
+    modalSub: 'Téléchargez votre fichier CAD 3D pour une révision technique en 24 heures.',
+    nameLabel: 'Nom complet *',
+    namePlaceholder: 'ex. Jean Dupont',
+    emailLabel: 'E-mail professionnel *',
+    emailPlaceholder: 'ex. j.dupont@entreprise.fr',
+    companyLabel: 'Nom de l’entreprise',
+    companyPlaceholder: 'ex. Industrie S.A.',
+    fileLabel: 'Télécharger le fichier CAD (Max 50Mo)',
+    fileHint: 'Glissez-déposez vos fichiers .STEP, .IGES ou PDF ici',
+    notesLabel: 'Exigences du projet & Volume annuel',
+    notesPlaceholder: 'Spécifiez la matière, le volume et les délais...',
+    submitBtn: 'Soumettre le CAD & Demander le Devis →',
+    secureNotice: 'Protection stricte de la propriété intellectuelle (NDA)',
+    successTitle: 'Fichier CAD téléchargé avec succès !',
+    successSub: 'Notre équipe d’ingénieurs a bien reçu vos fichiers. Un devis formel vous sera envoyé sous 24h.'
+  }
+};
+
+const t = translations[lang] || translations.en;
+---
+
+<!-- 全局遮罩与询盘弹窗容器 -->
+<div id="nexmold-lead-modal" class="fixed inset-0 z-[200] bg-[#0F2B5B]/80 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-4 sm:p-6 select-none">
+  
+  <div id="modal-container" class="bg-white border-2 border-[#0F2B5B]/20 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-all duration-300 flex flex-col max-h-[90vh]">
+    
+    <!-- 弹窗头部 -->
+    <div class="bg-[#0F2B5B] text-white px-6 py-5 flex items-center justify-between shrink-0">
+      <div class="flex flex-col">
+        <span class="text-[9px] font-mono font-black text-[#EA580C] uppercase tracking-[0.3em]">NEXMOLD_ENGINEERING_PORTAL</span>
+        <h3 class="text-lg sm:text-xl font-[1000] italic uppercase tracking-tight">{t.modalTitle}</h3>
+      </div>
+      <button id="modal-close-x" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#EA580C] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close modal">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 弹窗表单主体 (可滚动) -->
+    <div class="p-6 sm:p-8 overflow-y-auto space-y-6 font-sans text-[#0F2B5B]">
+      
+      <p class="text-xs sm:text-sm text-[#0F2B5B]/80 font-bold leading-relaxed">
+        {t.modalSub}
+      </p>
+
+      <!-- 提交前的表单界面 -->
+      <form id="lead-form" class="space-y-4">
+        
+        <!-- 姓名与企业邮箱 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="lead-name" class="block font-mono text-[10px] font-black uppercase text-[#0F2B5B] mb-1.5">
+              {t.nameLabel}
+            </label>
+            <input type="text" id="lead-name" required placeholder={t.namePlaceholder} class="w-full bg-[#FAFAFA] border-2 border-[#0F2B5B]/20 rounded-lg p-3 font-mono text-xs font-bold text-[#0F2B5B] focus:border-[#EA580C] outline-none transition-colors" />
+          </div>
+          <div>
+            <label for="lead-email" class="block font-mono text-[10px] font-black uppercase text-[#0F2B5B] mb-1.5">
+              {t.emailLabel}
+            </label>
+            <input type="email" id="lead-email" required placeholder={t.emailPlaceholder} class="w-full bg-[#FAFAFA] border-2 border-[#0F2B5B]/20 rounded-lg p-3 font-mono text-xs font-bold text-[#0F2B5B] focus:border-[#EA580C] outline-none transition-colors" />
+          </div>
+        </div>
+
+        <!-- 公司名称 -->
+        <div>
+          <label for="lead-company" class="block font-mono text-[10px] font-black uppercase text-[#0F2B5B] mb-1.5">
+            {t.companyLabel}
+          </label>
+          <input type="text" id="lead-company" placeholder={t.companyPlaceholder} class="w-full bg-[#FAFAFA] border-2 border-[#0F2B5B]/20 rounded-lg p-3 font-mono text-xs font-bold text-[#0F2B5B] focus:border-[#EA580C] outline-none transition-colors" />
+        </div>
+
+        <!-- CAD 文件拖拽上传区域 -->
+        <div>
+          <label class="block font-mono text-[10px] font-black uppercase text-[#0F2B5B] mb-1.5">
+            {t.fileLabel}
+          </label>
+          <div id="drop-zone" class="border-2 border-dashed border-[#0F2B5B]/30 hover:border-[#EA580C] bg-[#FAFAFA] rounded-xl p-6 text-center cursor-pointer transition-all duration-300 group">
+            <input type="file" id="cad-file-input" class="hidden" accept=".step,.stp,.iges,.igs,.stl,.pdf,.zip" />
+            <div class="flex flex-col items-center justify-center space-y-2">
+              <svg class="w-8 h-8 text-[#0F2B5B]/50 group-hover:text-[#EA580C] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+              <span id="file-name-display" class="font-mono text-xs font-bold text-[#0F2B5B] group-hover:text-[#EA580C]">
+                {t.fileHint}
+              </span>
+              <span class="text-[10px] font-mono text-[#0F2B5B]/50 uppercase">Supported: .STEP, .IGES, .STL, .PDF (Max 50MB)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 项目需求与数量备注 -->
+        <div>
+          <label for="lead-notes" class="block font-mono text-[10px] font-black uppercase text-[#0F2B5B] mb-1.5">
+            {t.notesLabel}
+          </label>
+          <textarea id="lead-notes" rows="3" placeholder={t.notesPlaceholder} class="w-full bg-[#FAFAFA] border-2 border-[#0F2B5B]/20 rounded-lg p-3 font-mono text-xs font-bold text-[#0F2B5B] focus:border-[#EA580C] outline-none transition-colors resize-none"></textarea>
+        </div>
+
+        <!-- 提交按钮 -->
+        <button id="lead-submit-btn" type="submit" class="w-full bg-[#EA580C] hover:bg-[#d94e05] text-white font-mono font-black text-xs py-4 rounded-lg uppercase tracking-widest transition-all duration-300 shadow-md cursor-pointer flex items-center justify-center space-x-2">
+          <span>{t.submitBtn}</span>
+        </button>
+
+        <p class="text-center font-mono text-[9px] text-[#0F2B5B]/50 uppercase tracking-widest pt-2">
+          🔒 {t.secureNotice}
+        </p>
+      </form>
+
+      <!-- 提交成功状态面板 (默认隐藏) -->
+      <div id="success-state" class="hidden text-center py-12 space-y-4">
+        <div class="w-16 h-16 bg-[#EA580C]/10 text-[#EA580C] rounded-full flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="text-xl font-[1000] italic uppercase text-[#0F2B5B]">{t.successTitle}</h4>
+        <p class="text-xs sm:text-sm text-[#0F2B5B]/80 font-sans max-w-md mx-auto leading-relaxed">
+          {t.successSub}
+        </p>
+        <button id="success-close-btn" type="button" class="mt-4 bg-[#0F2B5B] hover:bg-[#0a1e42] text-white font-mono font-black text-xs py-3 px-8 rounded-lg uppercase tracking-widest transition-colors cursor-pointer">
+          Close Window
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function initLeadModal() {
+    const modal = document.getElementById('nexmold-lead-modal');
+    const container = document.getElementById('modal-container');
+    const closeBtn = document.getElementById('modal-close-x');
+    const successCloseBtn = document.getElementById('success-close-btn');
+    const form = document.getElementById('lead-form') as HTMLFormElement | null;
+    const successState = document.getElementById('success-state');
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('cad-file-input') as HTMLInputElement | null;
+    const fileNameDisplay = document.getElementById('file-name-display');
+
+    if (!modal || !container) return;
+
+    // 全局打开弹窗方法挂载
+    (window as any).NEXMOLD_OPEN_LEAD_MODAL = () => {
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+      container.classList.remove('scale-95');
+      container.classList.add('scale-100');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+      modal.classList.replace('opacity-100', 'opacity-0');
+      modal.classList.add('pointer-events-none');
+      container.classList.replace('scale-100', 'scale-95');
+      document.body.style.overflow = '';
+      
+      // 延时重置表单
+      setTimeout(() => {
+        if (form) {
+          form.reset();
+          form.classList.remove('hidden');
+        }
+        if (successState) successState.classList.add('hidden');
+        if (fileNameDisplay) fileNameDisplay.textContent = 'Drag & drop .STEP, .IGES, .STL, or PDF drawings here';
+      }, 300);
+    };
+
+    if (closeBtn) closeBtn.onclick = closeModal;
+    if (successCloseBtn) successCloseBtn.onclick = closeModal;
+    
+    // 点击遮罩空白处关闭
+    modal.onclick = (e) => {
+      if (e.target === modal) closeModal();
+    };
+
+    // 监听全局自定义事件
+    document.addEventListener('open-lead-modal', () => {
+      (window as any).NEXMOLD_OPEN_LEAD_MODAL();
+    });
+
+    // 文件拖拽交互
+    if (dropZone && fileInput && fileNameDisplay) {
+      dropZone.onclick = () => fileInput.click();
+
+      fileInput.onchange = () => {
+        if (fileInput.files && fileInput.files[0]) {
+          fileNameDisplay.textContent = `Selected: ${fileInput.files[0].name} (${(fileInput.files[0].size / 1024 / 1024).toFixed(2)} MB)`;
+          fileNameDisplay.classList.add('text-[#EA580C]', 'font-black');
+        }
+      };
+
+      dropZone.ondragover = (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-[#EA580C]', 'bg-[#EA580C]/5');
+      };
+
+      dropZone.ondragleave = () => {
+        dropZone.classList.remove('border-[#EA580C]', 'bg-[#EA580C]/5');
+      };
+
+      dropZone.ondrop = (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-[#EA580C]', 'bg-[#EA580C]/5');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          fileInput.files = e.dataTransfer.files;
+          fileNameDisplay.textContent = `Selected: ${e.dataTransfer.files[0].name} (${(e.dataTransfer.files[0].size / 1024 / 1024).toFixed(2)} MB)`;
+          fileNameDisplay.classList.add('text-[#EA580C]', 'font-black');
+        }
+      };
+    }
+
+    // 表单提交模拟反馈
+    if (form && successState) {
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('lead-submit-btn');
+        if (submitBtn) {
+          submitBtn.textContent = 'Uploading CAD & Processing DFM...';
+          (submitBtn as HTMLButtonElement).disabled = true;
+        }
+
+        setTimeout(() => {
+          form.classList.add('hidden');
+          successState.classList.remove('hidden');
+          if (submitBtn) {
+            submitBtn.textContent = 'Submit CAD & Request 24H RFQ →';
+            (submitBtn as HTMLButtonElement).disabled = false;
+          }
+        }, 1200);
+      };
+    }
+  }
+
+  initLeadModal();
+  document.addEventListener('astro:after-swap', initLeadModal);
+</script>
