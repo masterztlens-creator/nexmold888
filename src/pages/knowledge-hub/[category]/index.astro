@@ -1,11 +1,13 @@
----
+﻿---
+import '../../../styles/global.css';
+
 // src/pages/knowledge-hub/[category]/index.astro
 
 import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
-import { getArticlesByCategory } from "../../../data/knowledge111";
+import { getArticlesByCategory } from "../../../data/knowledge";
 
-// 告诉 Astro 需要生成哪 5 个分类的静态页面
+// 鍛婅瘔 Astro 闇€瑕佺敓鎴愬摢 5 涓垎绫荤殑闈欐€侀〉闈?
 export function getStaticPaths() {
   return [
     { params: { category: 'calculators-tools' } },
@@ -20,10 +22,10 @@ export function getStaticPaths() {
 const { category } = Astro.params;
 const articles = getArticlesByCategory(category);
 
-// 依据 category 渲染不同的头部文案
+// 渚濇嵁 category 娓叉煋涓嶅悓鐨勫ご閮ㄦ枃妗?
 const categoryContent = {
   'defects-solutions': { title: 'Injection Molding Defects & Solutions', desc: 'Diagnose warpage, sink marks, flash, and other molding defects.' },
-  // ...你可以在这里补全其他4个分类的文案
+  // ...浣犲彲浠ュ湪杩欓噷琛ュ叏鍏朵粬4涓垎绫荤殑鏂囨
 }[category as string] || { title: 'Engineering Knowledge Base', desc: 'Technical resources for injection molding.' };
 ---
 
@@ -40,7 +42,7 @@ const categoryContent = {
     <h1 class="text-5xl font-black mb-4 uppercase">{categoryContent.title}</h1>
     <p class="text-lg text-slate-500 mb-12">{categoryContent.desc}</p>
 
-    <!-- 动态列出该分类下的所有子文章 -->
+    <!-- 鍔ㄦ€佸垪鍑鸿鍒嗙被涓嬬殑鎵€鏈夊瓙鏂囩珷 -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {articles.length > 0 ? articles.map(article => (
         <a href={`/knowledge-hub/${category}/${article.slug}/`} class="block bg-white p-8 rounded-xl border border-slate-200 hover:border-[#EA580C] shadow-sm hover:shadow-md transition-all">
@@ -57,3 +59,4 @@ const categoryContent = {
   <Footer />
 </body>
 </html>
+

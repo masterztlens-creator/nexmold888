@@ -1,0 +1,7 @@
+{
+  "name": "nexmold",
+  "compatibility_date": "2026-11-27", // Update to the day you deploy
+  "assets": {
+    "directory": "./dist",
+  }
+}

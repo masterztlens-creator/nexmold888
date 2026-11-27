@@ -1,4 +1,6 @@
 ---
+import '../../styles/global.css';
+
 /**
  * src/pages/industries/index.astro
  * NxMold Precision Manufacturing
@@ -1276,6 +1278,208 @@ const faqs = [
 
         </div>
       </section>
+
+
+
+
+<!-- Step 10: V7.14 Production Intelligence Entry -->
+<section class="bg-[#030712] py-28 px-6 lg:px-16 border-t border-white/10 select-none relative overflow-hidden">
+  <!-- Technical Grid -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
+
+  <!-- Ambient Glow -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#EA580C]/10 rounded-full blur-[180px] pointer-events-none"></div>
+
+  <div class="max-w-[1400px] mx-auto relative z-10">
+
+    <!-- Header -->
+    <div class="max-w-4xl mx-auto text-center space-y-5">
+
+      <span class="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono font-black text-[#EA580C] uppercase tracking-[0.3em] bg-[#EA580C]/5 border border-[#EA580C]/30 px-4 py-2 rounded-full shadow-lg">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C] shadow-[0_0_10px_rgba(234,88,12,0.9)]"></span>
+        NEXMOLD // PRODUCTION INTELLIGENCE
+      </span>
+
+      <h2 class="text-4xl sm:text-6xl lg:text-7xl font-[1000] uppercase tracking-tight text-white leading-[0.9]">
+        V7.14
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#EA580C] via-orange-400 to-amber-200">
+          Manufacturing Intelligence.
+        </span>
+      </h2>
+
+      <p class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base font-light leading-relaxed">
+        Evidence-driven engineering intelligence for verified claims,
+        regional publishing, and production-grade manufacturing data.
+      </p>
+
+    </div>
+
+    <!-- Intelligence Matrix -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+
+      <!-- Evidence -->
+      <div class="group bg-slate-900/70 border border-white/10 hover:border-[#EA580C]/60 rounded-2xl p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+        <div class="flex items-center justify-between mb-8">
+          <div class="w-11 h-11 rounded-xl bg-[#EA580C]/10 border border-[#EA580C]/25 flex items-center justify-center text-[#EA580C]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M12 3v18m9-9H3m15.5-6.5L5.5 18.5M18.5 18.5L5.5 5.5" />
+            </svg>
+          </div>
+          <span class="font-mono text-[9px] text-slate-500 tracking-widest">
+            01
+          </span>
+        </div>
+
+        <h3 class="text-sm font-black uppercase tracking-wider text-white mb-2 group-hover:text-[#EA580C] transition-colors">
+          Evidence Graph
+        </h3>
+
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Engineering evidence, source lineage, and structured manufacturing knowledge.
+        </p>
+      </div>
+
+      <!-- Claims -->
+      <div class="group bg-slate-900/70 border border-white/10 hover:border-[#EA580C]/60 rounded-2xl p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+        <div class="flex items-center justify-between mb-8">
+          <div class="w-11 h-11 rounded-xl bg-[#EA580C]/10 border border-[#EA580C]/25 flex items-center justify-center text-[#EA580C]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="font-mono text-[9px] text-slate-500 tracking-widest">
+            02
+          </span>
+        </div>
+
+        <h3 class="text-sm font-black uppercase tracking-wider text-white mb-2 group-hover:text-[#EA580C] transition-colors">
+          Claim Verification
+        </h3>
+
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Claim-level validation designed to prevent unsupported engineering assertions.
+        </p>
+      </div>
+
+      <!-- Regional -->
+      <div class="group bg-slate-900/70 border border-white/10 hover:border-[#EA580C]/60 rounded-2xl p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+        <div class="flex items-center justify-between mb-8">
+          <div class="w-11 h-11 rounded-xl bg-[#EA580C]/10 border border-[#EA580C]/25 flex items-center justify-center text-[#EA580C]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.21-2.49 3.5-5.59 3.5-9S14.21 5.49 12 3m0 18c-2.21-2.49-3.5-5.59-3.5-9S9.79 5.49 12 3M3 12h18" />
+            </svg>
+          </div>
+          <span class="font-mono text-[9px] text-slate-500 tracking-widest">
+            03
+          </span>
+        </div>
+
+        <h3 class="text-sm font-black uppercase tracking-wider text-white mb-2 group-hover:text-[#EA580C] transition-colors">
+          Regional Intelligence
+        </h3>
+
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Regional eligibility and publishing intelligence for market-specific outputs.
+        </p>
+      </div>
+
+      <!-- Publication -->
+      <div class="group bg-slate-900/70 border border-white/10 hover:border-[#EA580C]/60 rounded-2xl p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+        <div class="flex items-center justify-between mb-8">
+          <div class="w-11 h-11 rounded-xl bg-[#EA580C]/10 border border-[#EA580C]/25 flex items-center justify-center text-[#EA580C]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9 12l2 2 4-4m5-7H4a1 1 0 00-1 1v18l4-3 4 3 4-3 4 3V4a1 1 0 00-1-1z" />
+            </svg>
+          </div>
+          <span class="font-mono text-[9px] text-slate-500 tracking-widest">
+            04
+          </span>
+        </div>
+
+        <h3 class="text-sm font-black uppercase tracking-wider text-white mb-2 group-hover:text-[#EA580C] transition-colors">
+          Publication Gate
+        </h3>
+
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Production safeguards ensuring only validated artifacts reach publication.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Entry Panel -->
+    <div class="mt-10 border border-white/10 bg-black/30 backdrop-blur-xl rounded-3xl p-8 sm:p-10 lg:p-12 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+
+        <div class="space-y-3">
+          <div class="font-mono text-[9px] text-[#EA580C] uppercase tracking-[0.25em] font-black">
+            SYSTEM ACCESS // V7.14
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+            Evidence → Verification → Publication
+          </h3>
+
+          <p class="text-xs sm:text-sm text-slate-400 max-w-2xl leading-relaxed">
+            Explore the production intelligence layer behind NEXMOLD's
+            engineering content and regional publishing system.
+          </p>
+        </div>
+
+        <!-- Temporary visual button: route will be connected after confirmation -->
+        <a
+          href="/v714"
+          class="flex-shrink-0 inline-flex items-center justify-center gap-3 bg-[#EA580C] hover:bg-[#D94E07] text-white font-mono text-xs sm:text-sm font-black uppercase tracking-[0.18em] px-7 py-4 rounded-xl shadow-[0_10px_35px_rgba(234,88,12,0.25)] hover:shadow-[0_15px_45px_rgba(234,88,12,0.4)] transition-all duration-300 group"
+        >
+          Enter V7.14
+          <svg
+            class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M5 12h14m-5-5l5 5-5 5"
+            />
+          </svg>
+        </a>
+
+      </div>
+
+      <!-- System Status Line -->
+      <div class="mt-8 pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[9px] uppercase tracking-widest">
+        <span class="text-slate-500">
+          Production Layer
+        </span>
+        <span class="text-slate-400">
+          Evidence Driven
+        </span>
+        <span class="text-slate-400">
+          Claim Verified
+        </span>
+        <span class="text-slate-400">
+          Regional Ready
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-[#EA580C]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C]"></span>
+          V7.14
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
 
     </main>
 

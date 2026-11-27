@@ -1,6 +1,6 @@
----
+﻿---
 // @ts-nocheck
-import { knowledgeArticles } from '../data/knowledge111';
+import { knowledgeArticles } from '../data/knowledge';
 import DynamicFunnelCTA from './DynamicFunnelCTA.astro';
 
 const { article, related = [] } = Astro.props;
@@ -11,7 +11,7 @@ if (!article) {
 const siteUrl = 'https://www.nxmold.com';
 const canonical = `${siteUrl}${article.path || `/knowledge-hub/${article.categorySlug || article.category}/${article.slug}/`}`;
 
-// 安全降级：如果没有 enhancements 文件，则使用空数组防止构建崩溃
+// 瀹夊叏闄嶇骇锛氬鏋滄病鏈?enhancements 鏂囦欢锛屽垯浣跨敤绌烘暟缁勯槻姝㈡瀯寤哄穿婧?
 const table = article.specifications || [];
 const comparison = article.comparisonTable ? [article.comparisonTable] : [];
 const workflow = [];
@@ -89,7 +89,7 @@ const faqSchema = article.faq ? {
       <div class="container answer-grid">
         <div><span class="section-kicker">DIRECT ENGINEERING ANSWER</span><h2>{article.directAnswer.question}</h2></div>
         <div class="answer"><p>{article.directAnswer.answer}</p>
-          <div class="answer-note"><strong>Key Drivers:</strong> {article.directAnswer.keyPoints ? article.directAnswer.keyPoints.join(' • ') : ''}</div>
+          <div class="answer-note"><strong>Key Drivers:</strong> {article.directAnswer.keyPoints ? article.directAnswer.keyPoints.join(' 鈥?') : ''}</div>
         </div>
       </div>
     </section>
@@ -153,4 +153,5 @@ const faqSchema = article.faq ? {
 @media(max-width:980px){.hero-grid,.answer-grid,.article-layout{grid-template-columns:1fr}.hero-grid{padding:55px 0}.article-sidebar{order:2}.toc-card{position:static}.related-grid{grid-template-columns:1fr 1fr}.cta-panel{display:block}.cta-actions{margin-top:25px}.engineering-card{min-height:390px}.article-layout{gap:35px}}
 @media(max-width:620px){.container{width:min(100% - 30px,1240px)}.hero-copy h1{font-size:43px}.hero-actions,.cta-actions{display:grid;grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.section-head,.related-heading{display:block}.section-head>p{margin-top:14px}.content-section{grid-template-columns:1fr;gap:10px}.cta-panel{padding:25px}.article-layout{padding-top:55px}}
 </style>
+
 

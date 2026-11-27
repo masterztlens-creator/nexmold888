@@ -1,13 +1,12 @@
-/**
- * NEXMOLD V7.13 — Regional Eligibility Decision Engine
+﻿/**
+ * NEXMOLD V7.13 鈥?Regional Eligibility Decision Engine
  *
  * Phase 1 / Step 02
  *
  * Dependency boundary:
  *
  *   types.ts
- *      ↑
- *   eligibility.ts
+ *      鈫? *   eligibility.ts
  *
  * This module performs ONLY eligibility adjudication.
  *
@@ -29,7 +28,7 @@ import type {
   RegionalEligibilityDecision,
   RegionalApplicability,
   EvidenceCompleteness,
-} from "./types";
+} from "./types.ts";
 
 export const ELIGIBILITY_ENGINE_VERSION = "V7.13-P1-S02" as const;
 
@@ -224,48 +223,86 @@ function finalNonPublishStatus(
  * Golden path:
  *
  *   APPLICABLE + VERIFIED + COMPLETE
- *                ↓
- *             ELIGIBLE
+ *                鈫? *             ELIGIBLE
  *
  * Every other state is non-publishable.
  */
 export function evaluateRegionalEligibility(
   input: RegionalCompileInput,
 ): RegionalEligibilityDecision {
-  /*
-   * The static contract says input is RegionalCompileInput.
-   * Runtime validation still protects against malformed JS/JSON objects.
-   *
-   * We deliberately do not construct a fallback RegionalEligibilityDecision
-   * here because PageId/Locale/Region are branded/closed contract fields.
-   * Inventing placeholder identifiers would itself violate zero-inference.
-   *
-   * A malformed runtime invocation therefore fails closed by throwing before
-   * any publication decision can be produced.
-   */
   if (!isValidCompileInput(input)) {
     throw new Error(REASON.INPUT_INVALID);
   }
 
   const isApplicable = input.applicability === "APPLICABLE";
   const isVerified = input.compliance === "VERIFIED";
-  const isComplete =
-    input.evidence.completeness === "COMPLETE";
+  const isComplete = input.evidence.completeness === "COMPLETE";
 
+  /**
+   * Golden path:
+   *
+   * APPLICABLE + VERIFIED + COMPLETE
+   *              ↓
+   *          ELIGIBLE
+   *
+   * The evidence completeness narrowing is made explicit here so the
+   * EligibleRegionalDecision contract is satisfied without inference.
+   */
   if (isApplicable && isVerified && isComplete) {
+    const completeEvidence = {
+      ...input.evidence,
+      completeness: "COMPLETE" as const,
+    };
+
     return {
       pageId: input.pageId,
       locale: input.locale,
       region: input.region,
       applicability: "APPLICABLE",
       compliance: "VERIFIED",
-      evidence: input.evidence,
+      evidence: completeEvidence,
       status: "ELIGIBLE",
       reasonCodes: [],
     };
   }
 
   const reasonCodes = collectReasonCodes(input);
+  const status = finalNonPublishStatus(input);
+
+  /**
+   * Explicit discriminant branches are intentional.
+   * RegionalEligibilityDecision is a discriminated union and must not
+   * receive an object containing a broad status union.
+   */
+  if (status === "NOT_APPLICABLE") {
+    return {
+      pageId: input.pageId,
+      locale: input.locale,
+      region: input.region,
+      applicability: "NOT_APPLICABLE",
+      compliance: input.compliance,
+      evidence: input.evidence,
+      status: "NOT_APPLICABLE",
+      reasonCodes,
+    };
+  }
+
+  if (status === "REQUIRES_REVIEW") {
+    return {
+      pageId: input.pageId,
+      locale: input.locale,
+      region: input.region,
+      applicability: input.applicability,
+      compliance:
+        input.compliance === "REQUIRES_REVIEW" ||
+        input.compliance === "UNKNOWN"
+          ? input.compliance
+          : "REQUIRES_REVIEW",
+      evidence: input.evidence,
+      status: "REQUIRES_REVIEW",
+      reasonCodes,
+    };
+  }
 
   return {
     pageId: input.pageId,
@@ -274,7 +311,7 @@ export function evaluateRegionalEligibility(
     applicability: input.applicability,
     compliance: input.compliance,
     evidence: input.evidence,
-    status: finalNonPublishStatus(input),
+    status: "BLOCKED",
     reasonCodes,
   };
 }
@@ -329,3 +366,7 @@ export function classifyEvidenceCompleteness(
       return assertNever(value);
   }
 }
+
+
+
+

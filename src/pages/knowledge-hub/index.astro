@@ -1,4 +1,6 @@
----
+﻿---
+import '../../styles/global.css';
+
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 
@@ -6,7 +8,7 @@ const hubs = [
   {
     number: "01",
     title: "Calculators & Tools",
-    kicker: "INTENT → CALCULATE",
+    kicker: "INTENT 鈫?CALCULATE",
     description:
       "Engineering calculators and practical tools for injection molding, tooling, cycle time, clamp tonnage, shrinkage and cost.",
     href: "/knowledge-hub/calculators-tools/",
@@ -16,7 +18,7 @@ const hubs = [
   {
     number: "02",
     title: "DFM & Tolerances",
-    kicker: "INTENT → DESIGN",
+    kicker: "INTENT 鈫?DESIGN",
     description:
       "Design for manufacturability guidance covering wall thickness, draft, ribs, bosses, undercuts, tolerances and parting lines.",
     href: "/knowledge-hub/dfm-tolerances/",
@@ -26,7 +28,7 @@ const hubs = [
   {
     number: "03",
     title: "Tooling & Metallurgy",
-    kicker: "INTENT → TOOLING",
+    kicker: "INTENT 鈫?TOOLING",
     description:
       "Mold steel, tooling architecture, heat treatment, polishing, EDM, hot runners, cooling and mold maintenance.",
     href: "/knowledge-hub/tooling-metallurgy/",
@@ -36,7 +38,7 @@ const hubs = [
   {
     number: "04",
     title: "Defects & Solutions",
-    kicker: "INTENT → DIAGNOSE",
+    kicker: "INTENT 鈫?DIAGNOSE",
     description:
       "Diagnose warpage, sink marks, flash, short shots, weld lines, burns, silver streaks and other molding defects.",
     href: "/knowledge-hub/defects-solutions/",
@@ -46,7 +48,7 @@ const hubs = [
   {
     number: "05",
     title: "Materials",
-    kicker: "INTENT → SELECT",
+    kicker: "INTENT 鈫?SELECT",
     description:
       "Plastic material guides covering ABS, PC, PP, PA, POM, PEEK, TPE, TPU and engineering polymers.",
     href: "/knowledge-hub/materials/",
@@ -128,7 +130,7 @@ const siteUrl = "https://www.nexmold.com";
   <Header />
 
   <main>
-    <!-- HERO: awareness → exploration -->
+    <!-- HERO: awareness 鈫?exploration -->
     <section class="hub-hero">
       <div class="hero-noise"></div>
       <div class="hero-grid">
@@ -157,12 +159,12 @@ const siteUrl = "https://www.nexmold.com";
               Get Free DFM Analysis <span>→</span>
             </a>
             <a href="#knowledge" class="secondary" data-funnel="hero-explore">
-              Explore Knowledge Base <span>↓</span>
+              Explore Knowledge Base <span>→</span>
             </a>
           </div>
 
           <p class="microcopy">
-            No obligation · Engineering-first review · Designed for real manufacturing decisions
+            No obligation 路 Engineering-first review 路 Designed for real manufacturing decisions
           </p>
         </div>
 
@@ -236,7 +238,7 @@ const siteUrl = "https://www.nexmold.com";
               <div class="path-label">{path.label}</div>
               <h3>{path.title}</h3>
               <p>{path.description}</p>
-              <strong>{path.cta} <em>↗</em></strong>
+              <strong>{path.cta} <em>→</em></strong>
             </a>
           ))}
         </div>
@@ -252,8 +254,7 @@ const siteUrl = "https://www.nexmold.com";
             <h2>Explore the engineering platform</h2>
           </div>
           <p>
-            Every topic is structured as a connected engineering knowledge cluster —
-            from design decisions to tooling, production and quality.
+            Every topic is structured as a connected engineering knowledge cluster 鈥?            from design decisions to tooling, production and quality.
           </p>
         </div>
 
@@ -262,7 +263,7 @@ const siteUrl = "https://www.nexmold.com";
             <a href={hub.href} class="hub-card reveal" data-funnel={`hub-${hub.number}`}>
               <div class="hub-top">
                 <span>{hub.number}</span>
-                <b>↗</b>
+                <b>→</b>
               </div>
 
               <div class="hub-content">
@@ -421,14 +422,14 @@ const siteUrl = "https://www.nexmold.com";
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const target = Number(entry.target.dataset.count || 0);
+          const target = Number((entry.target as HTMLElement).dataset.count || 0);
           const duration = 900;
           const start = performance.now();
 
-          const tick = (now) => {
+          const tick = (now: number) => {
             const progress = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            entry.target.textContent = Math.round(target * eased).toString();
+            (entry.target as HTMLElement).textContent = Math.round(target * eased).toString();
             if (progress < 1) requestAnimationFrame(tick);
           };
 
@@ -443,15 +444,15 @@ const siteUrl = "https://www.nexmold.com";
 
     // Lightweight interaction tracking. If GA4/other analytics is installed,
     // these events become useful funnel checkpoints without requiring a dependency.
-    document.querySelectorAll("[data-funnel]").forEach((link) => {
+    document.querySelectorAll<HTMLElement>("[data-funnel]").forEach((link) => {
       link.addEventListener("click", () => {
         const eventName = link.dataset.funnel;
         window.dispatchEvent(
           new CustomEvent("nexmold:funnel", { detail: { event: eventName } })
         );
 
-        if (typeof window.gtag === "function") {
-          window.gtag("event", "knowledge_funnel_click", {
+        if (typeof (window as Window & { gtag?: (...args: any[]) => void }).gtag === "function") {
+          (window as Window & { gtag?: (...args: any[]) => void }).gtag?.("event", "knowledge_funnel_click", {
             funnel_stage: eventName,
             page_type: "knowledge_hub"
           });
@@ -460,8 +461,8 @@ const siteUrl = "https://www.nexmold.com";
     });
 
     // Small magnetic CTA effect on desktop only.
-    document.querySelectorAll(".magnetic").forEach((button) => {
-      button.addEventListener("mousemove", (event) => {
+    document.querySelectorAll<HTMLElement>(".magnetic").forEach((button) => {
+      button.addEventListener("mousemove", (event: MouseEvent) => {
         if (window.innerWidth < 900) return;
         const rect = button.getBoundingClientRect();
         const x = (event.clientX - rect.left - rect.width / 2) * 0.08;
@@ -475,7 +476,7 @@ const siteUrl = "https://www.nexmold.com";
     });
   </script>
 </body>
-</html>
+
 
 <style>
   :global(html) {
@@ -1619,3 +1620,8 @@ const siteUrl = "https://www.nexmold.com";
     }
   }
 </style>
+
+</html>
+
+
+

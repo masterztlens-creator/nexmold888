@@ -1,4 +1,6 @@
 ---
+import '../styles/global.css';
+
 /**
  * MainLayout.astro - NEXMOLD 全球数字制造网络标准布局
  * 1. 纯粹配色：工业深蓝 (#0F2B5B) + 工业高亮橙 (#EA580C) + 纯白 (#FFFFFF)
@@ -9,6 +11,7 @@
 interface Props {
   title: string;
   description: string;
+  canonical?: string;
   lang?: 'en' | 'de' | 'fr';
   location?: string;
   material?: string; 
@@ -18,11 +21,24 @@ interface Props {
 const { 
   title, 
   description, 
+  canonical,
   lang = 'en', 
   location = "North America & Europe",
   material = "Custom Engineering Polymer",
   industry = "OEM / Industrial Applications"
 } = Astro.props;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": title,
+  "description": description,
+  ...(canonical ? {
+    "url": canonical,
+    "@id": `${canonical}#webpage`,
+  } : {}),
+  "inLanguage": lang,
+};
 ---
 
 <!DOCTYPE html>
@@ -35,6 +51,10 @@ const {
     
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonical && (
+      <link rel="canonical" href={canonical} />
+    )}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <meta name="geo.region" content={location} />
     <meta name="target_market" content={location} />
 
