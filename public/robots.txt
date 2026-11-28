@@ -1,19 +1,15 @@
-# NEXMOLD Global Search Engine & AI Crawler Directives
 User-agent: *
-Allow: /
+Disallow: /
 
-# GEO & AI Search Indexing Optimization
-User-agent: GPTBot
 Allow: /
+Allow: /services/
+Allow: /industries/
+Allow: /materials/
+Allow: /knowledge-hub/
+Allow: /company/
 
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-# Sitemap Location
-Sitemap: https://nexmold.pages.dev/sitemap.xml
+Disallow: /services/*
+Disallow: /industries/*
+Disallow: /materials/*
+Disallow: /knowledge-hub/*
+Disallow: /company/*
