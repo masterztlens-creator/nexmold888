@@ -1,6 +1,6 @@
 ---
 /**
- * Header.astro - NEXMOLD 全球工业级旗舰导航组件 (分类路径全对齐版)
+ * Header.astro - NXMOLDS 全球工业级旗舰导航组件 (分类路径全对齐版)
  */
 
 interface Props {
@@ -8,6 +8,9 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+
+// ⚡️ 动态对齐主域名（默认兜底 https://nxmolds.com）
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://nxmolds.com';
 
 interface TranslationItem {
   services: string;
@@ -37,7 +40,7 @@ const translations: Record<string, TranslationItem> = {
     sampleKit: 'Sample Kit',
     shortName: 'EN',
     pathPrefix: '',
-    logoTitle: 'NEXMOLD - Precision Injection Molding & Tooling Factory',
+    logoTitle: 'NXMOLDS - Precision Injection Molding & Tooling Factory',
     searchPlaceholder: 'Search 180+ resins (e.g. PEEK, PA66-GF30, ABS)...',
     expertConsult: 'Unsure which resin to choose? Chat with our Polymer Engineer',
     viewAllResins: 'Explore 180+ Polymer Hub Matrix',
@@ -53,7 +56,7 @@ const translations: Record<string, TranslationItem> = {
     sampleKit: 'Musterbox',
     shortName: 'DE',
     pathPrefix: '/de',
-    logoTitle: 'NEXMOLD - Präzisions-Spritzguss & Formenbau',
+    logoTitle: 'NXMOLDS - Präzisions-Spritzguss & Formenbau',
     searchPlaceholder: '180+ Kunststoffe durchsuchen (z.B. PEEK, PA66)...',
     expertConsult: 'Unsicher bei der Materialwahl? Sprechen Sie mit unserem Ingenieur',
     viewAllResins: '180+ Polymer-Datenbank öffnen',
@@ -69,7 +72,7 @@ const translations: Record<string, TranslationItem> = {
     sampleKit: 'Échantillons',
     shortName: 'FR',
     pathPrefix: '/fr',
-    logoTitle: 'NEXMOLD - Moulage par Injection & Outillage de Précision',
+    logoTitle: 'NXMOLDS - Moulage par Injection & Outillage de Précision',
     searchPlaceholder: 'Rechercher parmi 180+ résines (ex. PEEK, PA66)...',
     expertConsult: 'Besoin d’aide pour choisir ? Consultez notre ingénieur polymère',
     viewAllResins: 'Accéder à la base de 180+ polymères',
@@ -92,13 +95,13 @@ const locales = Object.keys(translations);
 const schemaNavData = {
   "@context": "https://schema.org",
   "@type": "SiteNavigationElement",
-  "name": "NEXMOLD Global Navigation",
-  "url": "https://nxmold.com",
+  "name": "NXMOLDS Global Navigation",
+  "url": siteUrl,
   "hasPart": [
-    { "@type": "WebPage", "name": "Plastic Injection Molding Services", "url": `https://nxmold.com${t.pathPrefix}/services/injection-molding` },
-    { "@type": "WebPage", "name": "Precision Tooling & Rapid Molds", "url": `https://nxmold.com${t.pathPrefix}/services/tooling` },
-    { "@type": "WebPage", "name": "180+ Polymer Material Hub", "url": `https://nxmold.com${t.pathPrefix}/materials` },
-    { "@type": "WebPage", "name": "Engineering Knowledge Hub & DFM Calculators", "url": `https://nxmold.com${t.pathPrefix}/knowledge-hub` }
+    { "@type": "WebPage", "name": "Plastic Injection Molding Services", "url": `${siteUrl}${t.pathPrefix}/services/injection-molding` },
+    { "@type": "WebPage", "name": "Precision Tooling & Rapid Molds", "url": `${siteUrl}${t.pathPrefix}/services/tooling` },
+    { "@type": "WebPage", "name": "180+ Polymer Material Hub", "url": `${siteUrl}${t.pathPrefix}/materials` },
+    { "@type": "WebPage", "name": "Engineering Knowledge Hub & DFM Calculators", "url": `${siteUrl}${t.pathPrefix}/knowledge-hub` }
   ]
 };
 ---
@@ -115,12 +118,12 @@ const schemaNavData = {
 >
   <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between static">
     
-    <!-- Logo 区域 -->
+    <!-- Logo 区域 (纯 CSS 几何图标不动，文字升级为 NXMOLDS) -->
     <a 
       href={t.pathPrefix || "/"} 
       class="group flex items-center gap-3.5 relative z-[110] focus-visible:outline-2 focus-visible:outline-[#EA580C] focus-visible:outline-offset-2 rounded-xs" 
       title={t.logoTitle} 
-      aria-label="NEXMOLD Homepage" 
+      aria-label="NXMOLDS Homepage" 
       itemprop="url"
     >
       <div class="relative w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center overflow-visible">
@@ -132,7 +135,7 @@ const schemaNavData = {
       
       <div class="flex flex-col">
         <span class="text-xl lg:text-2xl font-[1000] tracking-[-0.05em] text-[#0F2B5B] leading-none italic uppercase" itemprop="name">
-          NEX<span class="text-[#EA580C]">MOLD</span>
+          NX<span class="text-[#EA580C]">MOLDS</span>
         </span>
         <span class="text-[8px] font-mono tracking-[0.22em] text-slate-500 font-bold uppercase mt-0.5">Precision Tooling</span>
       </div>
@@ -540,7 +543,7 @@ const schemaNavData = {
                     
                     <div class="p-3 flex flex-col justify-between flex-1">
                       <div>
-                        <h4 class="text-xs font-[1000] italic uppercase text-[#0F2B5B] tracking-tight">NEXMOLD x Appliance OEM</h4>
+                        <h4 class="text-xs font-[1000] italic uppercase text-[#0F2B5B] tracking-tight">NXMOLDS x Appliance OEM</h4>
                         <p class="text-[10px] text-[#475569] leading-tight mt-1 line-clamp-2">
                           Watertight ultrasonic-welded water tanks delivered with T1 in 7 days via our 90T-1200T press fleet.
                         </p>
@@ -569,7 +572,7 @@ const schemaNavData = {
             >
               <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col space-y-5">
                 
-                <!-- 主材料分类五列矩阵 (28px Gutter + 底部完美对齐) -->
+                <!-- 主材料分类五列矩阵 -->
                 <div class="grid grid-cols-5 gap-7 text-left items-stretch">
                   
                   <!-- 列 1: Commodity Resins [5] -->
@@ -800,7 +803,7 @@ const schemaNavData = {
                     </div>
                   </div>
 
-                  <!-- 列 5: 转化与数据库广告卡片 (立体阴影 + 梯度排版) -->
+                  <!-- 列 5: 转化与数据库广告卡片 -->
                   <div class="flex flex-col justify-between">
                     <div>
                       <div class="border-b border-[#0F2B5B]/15 pb-1.5 mb-2.5 h-[28px] flex items-center justify-between">
@@ -812,7 +815,7 @@ const schemaNavData = {
                         <div class="h-20 bg-[#0F2B5B] relative overflow-hidden flex items-center justify-center shrink-0">
                           <img 
                             src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=500&q=80" 
-                            alt="NEXMOLD Polymer Material Inspection and Injection Molding Laboratory" 
+                            alt="NXMOLDS Polymer Material Inspection and Injection Molding Laboratory" 
                             loading="lazy"
                             width="500"
                             height="160"
@@ -882,7 +885,7 @@ const schemaNavData = {
             </div>
           )}
 
-          <!-- 👑 4. KNOWLEDGE HUB MEGA MENU (SEO & GEO 深度工业化旗舰级重构 - 准确匹配 knowledge.ts 真实分类路径) -->
+          <!-- 4. KNOWLEDGE HUB MEGA MENU -->
           {link.key === 'knowledgeHub' && (
             <div 
               id="megamenu-knowledgeHub" 
@@ -892,10 +895,10 @@ const schemaNavData = {
             >
               <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col space-y-5">
                 
-                <!-- 主知识库五列矩阵 (28px Gutter + 底部完美对齐) -->
+                <!-- 主知识库五列矩阵 -->
                 <div class="grid grid-cols-5 gap-7 text-left items-stretch">
                   
-                  <!-- 列 1: CALCULATORS & TOOLS [5] (对应 calculators-tools) -->
+                  <!-- 列 1: CALCULATORS & TOOLS [5] -->
                   <div class="flex flex-col justify-between">
                     <div>
                       <div class="relative group/head border-b border-[#0F2B5B]/15 pb-1.5 mb-2.5 h-[28px] flex items-center justify-between">
@@ -956,7 +959,7 @@ const schemaNavData = {
                     </div>
                   </div>
 
-                  <!-- 列 2: DFM & TOLERANCES [5] (对应 dfm-tolerances) -->
+                  <!-- 列 2: DFM & TOLERANCES [5] -->
                   <div class="flex flex-col justify-between">
                     <div>
                       <div class="relative group/head border-b border-[#0F2B5B]/15 pb-1.5 mb-2.5 h-[28px] flex items-center justify-between">
@@ -1017,7 +1020,7 @@ const schemaNavData = {
                     </div>
                   </div>
 
-                  <!-- 列 3: TOOLING & METALLURGY [5] (对应 tooling-metallurgy) -->
+                  <!-- 列 3: TOOLING & METALLURGY [5] -->
                   <div class="flex flex-col justify-between">
                     <div>
                       <div class="relative group/head border-b border-[#0F2B5B]/15 pb-1.5 mb-2.5 h-[28px] flex items-center justify-between">
@@ -1078,7 +1081,7 @@ const schemaNavData = {
                     </div>
                   </div>
 
-                  <!-- 列 4: DEFECTS & SOLUTIONS [5] (对应 defects-solutions) -->
+                  <!-- 列 4: DEFECTS & SOLUTIONS [5] -->
                   <div class="flex flex-col justify-between">
                     <div>
                       <div class="relative group/head border-b border-[#0F2B5B]/15 pb-1.5 mb-2.5 h-[28px] flex items-center justify-between">
@@ -1138,7 +1141,7 @@ const schemaNavData = {
                     </div>
                   </div>
 
-                  <!-- 列 5: FREE ENGINEERING DFM 评审卡片 (立体阴影 + 双转化按钮) -->
+                  <!-- 列 5: FREE ENGINEERING DFM 评审卡片 -->
                   <div class="flex flex-col justify-between">
                     <div>
                       <div class="border-b border-[#0F2B5B]/15 pb-1.5 mb-2.5 h-[28px] flex items-center justify-between">
@@ -1150,7 +1153,7 @@ const schemaNavData = {
                         <div class="h-20 bg-[#0F2B5B] relative overflow-hidden flex items-center justify-center shrink-0">
                           <img 
                             src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=500&q=80" 
-                            alt="NEXMOLD Engineering CAD and Moldflow Simulation Analysis Review" 
+                            alt="NXMOLDS Engineering CAD and Moldflow Simulation Analysis Review" 
                             loading="lazy"
                             width="500"
                             height="160"
@@ -1226,7 +1229,7 @@ const schemaNavData = {
             >
               <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-4 gap-8 text-left items-start">
                 <div class="space-y-3">
-                  <h4 class="text-xs font-bold text-[#0F2B5B] uppercase tracking-wider pb-1.5 border-b border-[#0F2B5B]/15">About NEXMOLD</h4>
+                  <h4 class="text-xs font-bold text-[#0F2B5B] uppercase tracking-wider pb-1.5 border-b border-[#0F2B5B]/15">About NXMOLDS</h4>
                   <ul class="space-y-2 text-xs font-sans text-slate-700">
                     <li><a href={`${t.pathPrefix}/company/about`} class="hover:text-[#EA580C] transition-colors block font-semibold text-[#0F2B5B]">About Our Facility</a></li>
                     <li><a href={`${t.pathPrefix}/company/factory-floor`} class="hover:text-[#EA580C] transition-colors block">30+ Haitian Press Floor (90T-1200T)</a></li>
@@ -1345,7 +1348,7 @@ const schemaNavData = {
     aria-hidden="true"
   >
     <div class="flex items-center justify-between border-b border-white/10 pb-4 shrink-0">
-      <span class="text-2xl font-[1000] text-white italic uppercase">NEX<span class="text-[#EA580C]">MOLD</span></span>
+      <span class="text-2xl font-[1000] text-white italic uppercase">NX<span class="text-[#EA580C]">MOLDS</span></span>
       <button id="mobile-close-btn" class="flex items-center gap-2 p-2 bg-transparent border-none cursor-pointer text-white/80 hover:text-white" aria-label="Close Navigation Menu">
         <span class="text-[10px] font-mono uppercase tracking-widest">Close</span>
         <div class="w-5 h-5 relative flex items-center justify-center">
