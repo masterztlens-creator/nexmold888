@@ -1,222 +1,512 @@
 ---
 /**
- * EcosystemFooter.astro - NEXMOLD 全球数字制造网络终极功能补齐控制台
- * ⚡️ 修复：新增 hideCadBanner 属性，彻底解决首页与 #rfq 表单区域撞车重复的严重问题
+ * EcosystemFooter.astro - NXMOLDS 工业级旗舰页脚 (纯净深海蓝沉底版)
+ * 视觉语言：无网格、无底纹，采用品牌主色深海蓝 (#0F2B5B) 纯净实体收口 + 工业橙 (#EA580C) 顶边线
+ * 完整保留：NXMOLDS 品牌、leo@nxmolds.com 一键复制、三语导航、工厂参数与班次状态
  */
 
 interface Props {
   lang?: 'en' | 'de' | 'fr';
-  hideCadBanner?: boolean; // 👈 新增开关：在含有 #rfq 表单的页面设为 true，隐藏顶部重复卡片
+  hideCadBanner?: boolean;
 }
 
 const { lang = 'en', hideCadBanner = false } = Astro.props;
+const contactEmail = 'leo@nxmolds.com';
 
-const i18n: Record<string, any> = {
+interface FooterTranslation {
+  pathPrefix: string;
+  badge: string;
+  cadTitle: string;
+  cadSub: string;
+  ctaBtn: string;
+  brandDesc: string;
+  colServices: string;
+  colCapabilities: string;
+  colCompany: string;
+  deskTitle: string;
+  hqLabel: string;
+  usLabel: string;
+  emailLabel: string;
+  copyHint: string;
+  copiedText: string;
+  quickRfqBtn: string;
+  shiftActive: string;
+  shiftNight: string;
+  copyright: string;
+  privacy: string;
+  terms: string;
+  nda: string;
+  metrics: { label: string; value: string; sub: string }[];
+}
+
+const i18n: Record<string, FooterTranslation> = {
   en: {
-    badge: "24/7 GLOBAL ENGINEERING DESK",
-    hero_title: "READY TO SCALE YOUR",
-    hero_title_orange: "INJECTION PRODUCTION?",
-    cad_drop_title: "SUBMIT YOUR CAD FILES FOR 24H DFM & QUOTE",
-    cad_drop_sub: "Upload .STEP, .STP, .IGS or .X_T files for automated moldability analysis, wall thickness check & instant quote.",
-    cta_btn: "UPLOAD CAD & REQUEST DFM →",
-    quick_links_title: "QUICK NAVIGATION",
-    legal_title: "COMPLIANCE & CREDENTIALS",
+    pathPrefix: '',
+    badge: '24H ENGINEERING DFM DESK',
+    cadTitle: 'SUBMIT CAD FILES FOR 24-HOUR DFM & TOOLING QUOTE',
+    cadSub: 'Upload .STEP, .STP, .IGES or .X_T files. Direct engineering review for wall thickness, draft angles, steel selection & DDP ocean shipping.',
+    ctaBtn: 'UPLOAD CAD & GET QUOTE →',
+    brandDesc:
+      'Direct OEM plastic injection molding & precision mold tooling facility in Dongguan. Operating 90T–1200T Haitian presses for agile low-to-mid volume and container-level export programs.',
+    colServices: 'MANUFACTURING',
+    colCapabilities: 'ENGINEERING & RESINS',
+    colCompany: 'FACILITY & LOGISTICS',
+    deskTitle: 'ENGINEERING DISPATCH DESK',
+    hqLabel: 'DONGGUAN PLANT (CST)',
+    usLabel: 'US EASTERN (EST)',
+    emailLabel: 'DIRECT CAD & RFQ EMAIL',
+    copyHint: 'COPY',
+    copiedText: 'COPIED',
+    quickRfqBtn: 'OPEN INSTANT RFQ CONSOLE →',
+    shiftActive: 'PLANT SHIFT ACTIVE',
+    shiftNight: '24H DFM DESK ON-CALL',
+    copyright: `© ${new Date().getFullYear()} NXMOLDS PRECISION MANUFACTURING CO., LTD. ALL RIGHTS RESERVED.`,
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Sale',
+    nda: 'Mutual NDA',
+    metrics: [
+      { label: 'PRESS FLEET', value: '90T – 1200T', sub: '30+ Haitian Servo Presses' },
+      { label: 'T1 LEAD TIME', value: '7 – 14 DAYS', sub: 'In-House CNC & EDM Toolroom' },
+      { label: 'TOLERANCE STD', value: 'ISO 2768-m', sub: 'Zeiss CMM ±0.001mm Audit' },
+      { label: 'EXPORT LOGISTICS', value: 'FOB / DDP', sub: 'Yantian Port to US & EU Door' },
+    ],
   },
   de: {
-    badge: "24/7 GLOBALE INGENIEUR-ZENTRALE",
-    hero_title: "BEREIT FÜR DIE SKALIERUNG",
-    hero_title_orange: "IHRER SPRITZGUSS-PRODUKTION?",
-    cad_drop_title: "CAD-DATEIEN FÜR 24H DFM & ANGEBOT EINREICHEN",
-    cad_drop_sub: "Laden Sie .STEP, .STP, .IGS oder .X_T Dateien für automatische Formbarkeitsprüfung & Sofortangebot hoch.",
-    cta_btn: "CAD HOCHLADEN & DFM ANFORDERN →",
-    quick_links_title: "SCHNELL-NAVIGATION",
-    legal_title: "COMPLIANCE & ZERTIFIKATE",
-  }
+    pathPrefix: '/de',
+    badge: '24H TECHNISCHE DFM-PRÜFUNG',
+    cadTitle: 'CAD-DATEN FÜR 24H-DFM & WERKZEUGANGEBOT EINREICHEN',
+    cadSub: 'Laden Sie .STEP, .STP, .IGES oder .X_T Dateien hoch. Direkte Prüfung von Wandstärke, Entformungsschrägen & DDP-Seefracht.',
+    ctaBtn: 'CAD HOCHLADEN & ANGEBOT →',
+    brandDesc:
+      'Direkter OEM-Hersteller für Kunststoff-Spritzguss & Präzisionsformenbau in Dongguan. 90T–1200T Haitian-Maschinenpark für Klein- bis Mittelserien und Container-Export.',
+    colServices: 'FERTIGUNG',
+    colCapabilities: 'ENGINEERING & HARZE',
+    colCompany: 'WERK & LOGISTIK',
+    deskTitle: 'INGENIEUR-LEITSTAND',
+    hqLabel: 'WERK DONGGUAN (CST)',
+    usLabel: 'US OSTKÜSTE (EST)',
+    emailLabel: 'DIREKTE CAD- & ANFRAGE-MAIL',
+    copyHint: 'KOPIEREN',
+    copiedText: 'KOPIERT',
+    quickRfqBtn: 'SCHNELLANFRAGE STARTEN →',
+    shiftActive: 'WERK IM BETRIEB',
+    shiftNight: '24H DFM-BEREITSCHAFT',
+    copyright: `© ${new Date().getFullYear()} NXMOLDS PRECISION MANUFACTURING CO., LTD. ALLE RECHTE VORBEHALTEN.`,
+    privacy: 'Datenschutz',
+    terms: 'AGB',
+    nda: 'NDA-Schutz',
+    metrics: [
+      { label: 'MASCHINENPARK', value: '90T – 1200T', sub: '30+ Haitian Servo-Pressen' },
+      { label: 'T1-LIEFERZEIT', value: '7 – 14 TAGE', sub: 'Eigener CNC- & EDM-Formenbau' },
+      { label: 'TOLERANZNORM', value: 'ISO 2768-m', sub: 'Zeiss KMG ±0,001mm Prüfung' },
+      { label: 'EXPORTLOGISTIK', value: 'FOB / DDP', sub: 'Yantian Hafen bis US & EU Tür' },
+    ],
+  },
+  fr: {
+    pathPrefix: '/fr',
+    badge: 'BUREAU D’ÉTUDES DFM 24H',
+    cadTitle: 'SOUMETTEZ VOS FICHIERS CAO POUR DEVIS & DFM SOUS 24H',
+    cadSub: 'Importez vos fichiers .STEP, .STP, .IGES ou .X_T. Analyse directe des épaisseurs, dépouilles, aciers et livraison maritime DDP.',
+    ctaBtn: 'IMPORTER CAO & DEVIS →',
+    brandDesc:
+      'Usine OEM directe de moulage par injection plastique et d’outillage de précision à Dongguan. Parc presses Haitian 90T–1200T pour petites/moyennes séries et conteneurs export.',
+    colServices: 'FABRICATION',
+    colCapabilities: 'INGÉNIERIE & RÉSINES',
+    colCompany: 'USINE & LOGISTIQUE',
+    deskTitle: 'BUREAU TECHNIQUE DIRECT',
+    hqLabel: 'USINE DONGGUAN (CST)',
+    usLabel: 'CÔTE EST US (EST)',
+    emailLabel: 'E-MAIL DIRECT CAO & DEVIS',
+    copyHint: 'COPIER',
+    copiedText: 'COPIÉ',
+    quickRfqBtn: 'OUVRIR LE DEVIS RAPIDE →',
+    shiftActive: 'USINE EN PRODUCTION',
+    shiftNight: 'BUREAU DFM 24H ACTIF',
+    copyright: `© ${new Date().getFullYear()} NXMOLDS PRECISION MANUFACTURING CO., LTD. TOUS DROITS RÉSERVÉS.`,
+    privacy: 'Confidentialité',
+    terms: 'Conditions de Vente',
+    nda: 'NDA Mutuel',
+    metrics: [
+      { label: 'PARC PRESSES', value: '90T – 1200T', sub: '30+ Presses Servo Haitian' },
+      { label: 'DÉLAI T1', value: '7 – 14 JOURS', sub: 'Atelier Outillage CNC & EDM' },
+      { label: 'TOLÉRANCE', value: 'ISO 2768-m', sub: 'Contrôle MMT Zeiss ±0,001mm' },
+      { label: 'LOGISTIQUE', value: 'FOB / DDP', sub: 'Port de Yantian vers US & UE' },
+    ],
+  },
 };
 
 const t = i18n[lang] || i18n.en;
 
-const quickNav = [
-  { name: "Press Fleet Capabilities", href: "#capabilities" },
-  { name: "Engineering & DFM Process", href: "/process" },
-  { name: "Target Industry Solutions", href: "#industries" },
-  { name: "Quality Control & Standards", href: "/quality" }
+const serviceLinks = [
+  { name: 'Rapid Prototype Tooling (T1 7–14d)', href: `${t.pathPrefix}/services/rapid-tooling` },
+  { name: 'Production Steel Molds (P20 / H13 / S136)', href: `${t.pathPrefix}/services/production-tooling` },
+  { name: 'Low-to-Mid Volume OEM Molding', href: `${t.pathPrefix}/services/low-volume-molding` },
+  { name: 'Insert Molding & 2K Overmolding', href: `${t.pathPrefix}/services/overmolding` },
+  { name: 'Ultrasonic Welding & Assembly', href: `${t.pathPrefix}/services/ultrasonic-welding` },
 ];
 
-const credentials = [
-  "DUNS Registered: 554432109",
-  "ISO 9001:2015 Quality System",
-  "IATF 16949 Automotive Compliance",
-  "ISO 2768-m Precision Standard",
-  "Yantian Port / HK Direct Hub",
-  "DDP Duty-Paid US & EU Express"
+const capabilityLinks = [
+  { name: '180+ Polymer Resin Database', href: `${t.pathPrefix}/materials` },
+  { name: 'Free 24h DFM & Moldflow Analysis', href: `${t.pathPrefix}/services/dfm-engineering` },
+  { name: 'Resin Shrinkage Calculator', href: `${t.pathPrefix}/knowledge-hub/calculators-tools/shrinkage-calculator` },
+  { name: 'Clamp Tonnage Calculator', href: `${t.pathPrefix}/knowledge-hub/calculators-tools/clamp-tonnage-calculator` },
+  { name: 'DFM Wall Thickness & Draft Rules', href: `${t.pathPrefix}/knowledge-hub/dfm-tolerances/wall-thickness` },
+];
+
+const companyLinks = [
+  { name: 'Dongguan Facility & 90T–1200T Fleet', href: `${t.pathPrefix}/company/factory-floor` },
+  { name: 'In-House CNC & EDM Toolroom', href: `${t.pathPrefix}/company/toolroom` },
+  { name: 'Zeiss CMM & ISO 2768-m Metrology', href: `${t.pathPrefix}/company/quality-control` },
+  { name: 'Yantian Port DDP Ocean Freight', href: `${t.pathPrefix}/company/ddp-customs` },
+  { name: 'Industry Applications Matrix', href: `${t.pathPrefix}/industries` },
 ];
 ---
 
-<footer class="bg-[#FAFAFA] text-[#0F2B5B] pt-12 sm:pt-16 pb-10 border-t-4 border-[#0F2B5B] relative overflow-hidden select-none" aria-label="NEXMOLD Ecosystem Final Command Control">
-  
-  <!-- 微网格底纹 -->
-  <div class="absolute inset-0 pointer-events-none opacity-[0.03]" 
-       style="background-image: linear-gradient(#0F2B5B 1.5px, transparent 1.5px), linear-gradient(90deg, #0F2B5B 1.5px, transparent 1.5px); background-size: 40px 40px;"
-       aria-hidden="true">
-  </div>
-
-  <div class="max-w-[1650px] mx-auto px-4 sm:px-8 relative z-10">
-    
-    <!-- 💥 1. CAD 引导 Card：当 hideCadBanner 为 false 时才渲染，避免与上方 #rfq 表单撞车 -->
+<footer
+  class="bg-[#0F2B5B] text-white border-t-4 border-[#EA580C] relative select-none"
+  aria-label="NXMOLDS Footer"
+>
+  <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 sm:pt-14 pb-8">
+    <!-- 1. 可选 CAD 转化横幅（仅在无独立 #rfq 区块的内页开启） -->
     {!hideCadBanner && (
-      <div class="mb-12 sm:mb-16 bg-white p-6 sm:p-10 rounded-2xl border-2 border-[#0F2B5B]/20 shadow-xl relative overflow-hidden">
-        <div class="flex flex-col xl:flex-row items-center justify-between gap-8 relative z-10">
-          
-          <div class="space-y-3 text-center xl:text-left max-w-3xl">
-            <div class="inline-flex items-center gap-2 bg-[#EA580C]/10 border border-[#EA580C]/20 px-3 py-1 rounded-xs text-[#EA580C] font-mono text-xs font-black uppercase">
-              <span class="w-2 h-2 rounded-full bg-[#EA580C] animate-ping"></span>
+      <div class="mb-12 bg-white/[0.04] border border-white/15 border-l-4 border-l-[#EA580C] p-6 sm:p-8 rounded-xs">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 bg-[#EA580C] text-white px-2.5 py-0.5 rounded-xs font-mono text-[10px] font-bold tracking-widest uppercase">
               {t.badge}
             </div>
-
-            <h2 class="text-2xl sm:text-4xl font-[1000] font-sans text-[#0F2B5B] italic uppercase tracking-tighter leading-tight">
-              {t.cad_drop_title}
+            <h2 class="text-xl sm:text-2xl lg:text-3xl font-[1000] text-white italic uppercase tracking-tight">
+              {t.cadTitle}
             </h2>
-
-            <p class="font-sans font-bold text-xs sm:text-base text-[#0F2B5B]/70 leading-relaxed">
-              {t.cad_drop_sub}
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              {t.cadSub}
             </p>
           </div>
 
-          <a 
-            href="#rfq" 
-            class="w-full xl:w-auto bg-[#EA580C] hover:bg-[#d94e05] text-white font-sans font-[1000] text-sm sm:text-base px-10 py-5 rounded-full shadow-2xl transition-all duration-300 text-center uppercase tracking-wider shrink-0 border-2 border-white/30 transform hover:-translate-y-1"
+          <a
+            href="#rfq"
+            class="footer-rfq-trigger w-full lg:w-auto px-7 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.98] text-white font-bold text-xs uppercase tracking-[0.14em] rounded-xs transition-all text-center shrink-0"
           >
-            {t.cta_btn}
+            {t.ctaBtn}
           </a>
-
         </div>
       </div>
     )}
 
-    <!-- 💥 2. 导航、合规资质、联系方式三列 Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b-2 border-[#0F2B5B]/15">
+    <!-- 2. 工厂核心参数栏 -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pb-10 mb-10 border-b border-white/10">
+      {t.metrics.map((m) => (
+        <div class="bg-white/[0.03] border border-white/10 hover:border-[#EA580C]/70 transition-colors p-4 rounded-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[9.5px] font-bold text-slate-400 uppercase tracking-widest">
+              {m.label}
+            </span>
+            <span class="w-1.5 h-1.5 bg-[#EA580C]"></span>
+          </div>
+          <div class="font-mono text-base sm:text-lg font-[1000] text-white tracking-tight mt-1.5">
+            {m.value}
+          </div>
+          <div class="text-[11px] text-slate-300/80 mt-0.5 truncate">
+            {m.sub}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- 3. 主体 12 栅格布局：左侧品牌与保障 (4列) + 中间站点导航 (5列) + 右侧直连工程台 (3列) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
       
-      <!-- 快速导航 -->
-      <div class="space-y-4">
-        <h3 class="font-mono text-xs font-black text-[#0F2B5B] uppercase tracking-wider border-b-2 border-[#0F2B5B] pb-2 inline-block">
-          {t.quick_links_title}
-        </h3>
-        <ul class="space-y-2.5 font-mono text-xs font-bold text-[#0F2B5B]/80">
-          {quickNav.map(item => (
-            <li>
-              <a href={item.href} class="hover:text-[#EA580C] transition-colors flex items-center gap-2 group">
-                <span class="text-[#EA580C] font-black group-hover:translate-x-1 transition-transform">›</span>
-                <span>{item.name}</span>
+      <!-- 左侧：NXMOLDS 品牌几何标识 + 工厂定位 + 核心保障 (4列) -->
+      <div class="lg:col-span-4 space-y-5 pr-0 lg:pr-4">
+        <a
+          href={t.pathPrefix || '/'}
+          class="inline-flex items-center gap-3.5 group"
+          aria-label="NXMOLDS Homepage"
+        >
+          <div class="relative w-9 h-9 flex items-center justify-center">
+            <div class="absolute inset-0 border border-white/35 group-hover:border-[#EA580C] transition-colors rounded-xs"></div>
+            <div class="absolute left-1.5 top-1.5 w-[2px] h-4 bg-white"></div>
+            <div class="absolute right-1.5 bottom-1.5 w-[2px] h-4 bg-white"></div>
+            <div class="w-4 h-[2px] bg-[#EA580C] -rotate-45"></div>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl font-[1000] tracking-[-0.05em] text-white leading-none italic uppercase">
+              NX<span class="text-[#EA580C]">MOLDS</span>
+            </span>
+            <span class="text-[8px] font-mono tracking-[0.22em] text-slate-400 font-bold uppercase mt-0.5">
+              Precision Tooling & Molding
+            </span>
+          </div>
+        </a>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          {t.brandDesc}
+        </p>
+
+        <div class="bg-white/[0.03] border border-white/10 border-l-2 border-l-[#EA580C] p-3.5 rounded-xs space-y-1.5 font-mono text-[10.5px]">
+          <div class="flex items-center gap-2 text-slate-200 font-bold">
+            <span class="text-[#EA580C]">✓</span>
+            <span>100% Customer Mold Ownership & Free Storage</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-200 font-bold">
+            <span class="text-[#EA580C]">✓</span>
+            <span>100% Virgin Resins with Lot Traceability</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-200 font-bold">
+            <span class="text-[#EA580C]">✓</span>
+            <span>ISO 9001:2015 & Strict Mutual NDA Protection</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中间 3 列站点地图索引 (共占 5 列) -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="space-y-3">
+          <h3 class="font-mono text-[10.5px] font-black text-white uppercase tracking-[0.14em] border-b border-white/15 pb-2">
+            {t.colServices}
+          </h3>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            {serviceLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="hover:text-[#EA580C] transition-colors flex items-start gap-1.5 leading-snug group"
+                >
+                  <span class="text-[#EA580C] font-mono font-bold group-hover:translate-x-0.5 transition-transform">›</span>
+                  <span>{item.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-[10.5px] font-black text-white uppercase tracking-[0.14em] border-b border-white/15 pb-2">
+            {t.colCapabilities}
+          </h3>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            {capabilityLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="hover:text-[#EA580C] transition-colors flex items-start gap-1.5 leading-snug group"
+                >
+                  <span class="text-[#EA580C] font-mono font-bold group-hover:translate-x-0.5 transition-transform">›</span>
+                  <span>{item.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-[10.5px] font-black text-white uppercase tracking-[0.14em] border-b border-white/15 pb-2">
+            {t.colCompany}
+          </h3>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            {companyLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="hover:text-[#EA580C] transition-colors flex items-start gap-1.5 leading-snug group"
+                >
+                  <span class="text-[#EA580C] font-mono font-bold group-hover:translate-x-0.5 transition-transform">›</span>
+                  <span>{item.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- 右侧：直连工程台 + 动态班次状态 + 一键复制邮箱 + 唤醒询盘 (3列) -->
+      <div class="lg:col-span-3">
+        <div class="bg-[#0A1F44] border border-white/15 border-t-2 border-t-[#EA580C] p-4 rounded-xs space-y-3.5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2">
+            <span class="font-mono text-[10px] font-black text-white uppercase tracking-wider">
+              {t.deskTitle}
+            </span>
+            <span
+              id="plant-shift-badge"
+              data-active={t.shiftActive}
+              data-night={t.shiftNight}
+              class="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded-xs"
+            >
+              <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+              <span id="plant-shift-text">{t.shiftActive}</span>
+            </span>
+          </div>
+
+          <div class="space-y-1.5 font-mono text-[11px]">
+            <div class="flex justify-between items-center bg-white/[0.04] px-2.5 py-1.5 border border-white/10 rounded-xs">
+              <span class="text-slate-400 text-[9.5px] font-bold">{t.hqLabel}</span>
+              <span class="font-bold text-white" id="footer-time-cn">--:--:--</span>
+            </div>
+            <div class="flex justify-between items-center bg-white/[0.04] px-2.5 py-1.5 border border-white/10 rounded-xs">
+              <span class="text-slate-400 text-[9.5px] font-bold">{t.usLabel}</span>
+              <span class="font-bold text-white" id="footer-time-us">--:--:--</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="block font-mono text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+              {t.emailLabel}
+            </span>
+            <div class="flex items-center justify-between gap-2 bg-white/[0.06] border border-white/15 px-3 py-2 rounded-xs">
+              <a
+                href={`mailto:${contactEmail}`}
+                class="font-mono text-xs font-bold text-white hover:text-[#EA580C] transition-colors truncate"
+              >
+                {contactEmail}
               </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- 补齐实体合规资质 -->
-      <div class="space-y-4">
-        <h3 class="font-mono text-xs font-black text-[#0F2B5B] uppercase tracking-wider border-b-2 border-[#0F2B5B] pb-2 inline-block">
-          {t.legal_title}
-        </h3>
-        <ul class="space-y-2.5 font-mono text-xs font-bold text-[#0F2B5B]/80">
-          {credentials.map(item => (
-            <li class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C]"></span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- 补齐官方联系面板 & 双时钟 -->
-      <div class="space-y-4 bg-white p-5 rounded-xl border-2 border-[#0F2B5B]/15 shadow-md">
-        <h3 class="font-mono text-xs font-black text-[#EA580C] uppercase tracking-wider border-b border-[#0F2B5B]/10 pb-2">
-          OFFICIAL DESK & GLOBAL HOURS
-        </h3>
-
-        <div class="space-y-2 font-mono text-xs">
-          <div class="flex justify-between items-center bg-[#FAFAFA] p-2 rounded-md border border-[#0F2B5B]/10">
-            <span class="font-black text-[#0F2B5B]/60 text-[10px]">DONGGUAN HQ</span>
-            <span class="font-black text-[#0F2B5B]" id="footer-time-cn">00:00:00 CST</span>
+              <button
+                type="button"
+                id="copy-footer-email"
+                data-email={contactEmail}
+                data-copied={t.copiedText}
+                data-default={t.copyHint}
+                class="text-[9px] font-mono font-bold uppercase tracking-wider bg-white/15 hover:bg-[#EA580C] text-white px-2 py-0.5 rounded-xs transition-colors cursor-pointer shrink-0"
+              >
+                {t.copyHint}
+              </button>
+            </div>
           </div>
-          <div class="flex justify-between items-center bg-[#FAFAFA] p-2 rounded-md border border-[#0F2B5B]/10">
-            <span class="font-black text-[#0F2B5B]/60 text-[10px]">US EASTERN</span>
-            <span class="font-black text-[#0F2B5B]" id="footer-time-us">00:00:00 EST</span>
-          </div>
-        </div>
 
-        <div class="pt-2 border-t border-[#0F2B5B]/10">
-          <span class="block font-mono text-[9px] font-black text-[#EA580C] uppercase tracking-wider">
-            DIRECT INQUIRY MAIL:
-          </span>
-          <a href="mailto:contact@nexmold.com" class="font-mono text-sm font-[1000] text-[#0F2B5B] hover:text-[#EA580C] transition-colors block truncate mt-0.5">
-            contact@nexmold.com
+          <a
+            href="#rfq"
+            class="footer-rfq-trigger block w-full text-center py-2.5 bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.99] text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded-xs transition-all"
+          >
+            {t.quickRfqBtn}
           </a>
+
+          <div class="text-[9.5px] font-mono text-slate-400 flex items-center justify-between pt-0.5">
+            <span>Dongguan, Guangdong, CN</span>
+            <span class="text-slate-200 font-bold">Yantian FOB / DDP</span>
+          </div>
         </div>
       </div>
 
     </div>
 
-    <!-- 💥 3. 版权线与底衬 -->
-    <div class="pt-8 text-center font-mono">
-      <p class="text-xs font-black text-[#0F2B5B]/80 uppercase tracking-wider">
-        © {new Date().getFullYear()} NXMOLD PRECISION MANUFACTURING CO., LTD. ALL RIGHTS RESERVED.
+    <!-- 4. 底部版权与合规条 -->
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10.5px] text-slate-400">
+      <p class="font-bold text-slate-300 tracking-wide text-center sm:text-left">
+        {t.copyright}
       </p>
-    </div>
 
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+        <a href={`${t.pathPrefix}/company/nda`} class="hover:text-[#EA580C] transition-colors">
+          {t.nda}
+        </a>
+        <span class="text-white/20">|</span>
+        <a href={`${t.pathPrefix}/privacy`} class="hover:text-[#EA580C] transition-colors">
+          {t.privacy}
+        </a>
+        <span class="text-white/20">|</span>
+        <a href={`${t.pathPrefix}/terms`} class="hover:text-[#EA580C] transition-colors">
+          {t.terms}
+        </a>
+      </div>
+    </div>
   </div>
 </footer>
 
-<script type="application/ld+json" is:inline>
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Corporation",
-      "@id": "https://nexmold.com/#corporation",
-      "name": "NxMold Precision Manufacturing Co., Ltd.",
-      "alternateName": "东莞耐思模塑科技有限公司",
-      "url": "https://nexmold.com",
-      "logo": "https://nexmold.com/favicon.svg",
-      "email": "contact@nexmold.com",
-      "description": "Tier-1 Heavy Asset Custom Plastic Injection Molding Facility in Dongguan operating automated servo presses from 90T to 1200T compliant with ISO 2768-m standards.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Dongguan",
-        "addressRegion": "Guangdong",
-        "addressCountry": "CN"
-      }
-    },
-    {
-      "@type": "ContactPoint",
-      "contactType": "sales",
-      "email": "contact@nexmold.com",
-      "areaServed": ["US", "CA", "DE", "FR", "EU"],
-      "availableLanguage": ["en", "de"]
-    }
-  ]
-}
-</script>
-
 <script>
-  function initClocks() {
+  let footerClockInterval: ReturnType<typeof setInterval> | null = null;
+
+  function initFooterLogic() {
+    if (footerClockInterval) {
+      clearInterval(footerClockInterval);
+      footerClockInterval = null;
+    }
+
     const elCn = document.getElementById('footer-time-cn');
     const elUs = document.getElementById('footer-time-us');
-    function update() {
-      const now = new Date();
-      const cnTime = now.toLocaleTimeString('en-US', { timeZone: 'Asia/Shanghai', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      if(elCn) elCn.textContent = cnTime + ' CST';
+    const shiftBadge = document.getElementById('plant-shift-badge');
+    const shiftText = document.getElementById('plant-shift-text');
 
-      const usTime = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      if(elUs) elUs.textContent = usTime + ' EST';
+    const updateClocks = () => {
+      const now = new Date();
+      if (elCn) {
+        elCn.textContent = now.toLocaleTimeString('en-GB', {
+          timeZone: 'Asia/Shanghai',
+          hour12: false,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+      }
+      if (elUs) {
+        elUs.textContent = now.toLocaleTimeString('en-GB', {
+          timeZone: 'America/New_York',
+          hour12: false,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+      }
+
+      if (shiftBadge && shiftText) {
+        const cnHour = Number(
+          now.toLocaleString('en-US', { timeZone: 'Asia/Shanghai', hour: 'numeric', hour12: false })
+        );
+        const isDayShift = cnHour >= 8 && cnHour < 20;
+        const activeLabel = shiftBadge.getAttribute('data-active') || 'PLANT SHIFT ACTIVE';
+        const nightLabel = shiftBadge.getAttribute('data-night') || '24H DFM DESK ON-CALL';
+
+        shiftText.textContent = isDayShift ? activeLabel : nightLabel;
+        if (isDayShift) {
+          shiftBadge.classList.remove('text-amber-300', 'bg-amber-500/15');
+          shiftBadge.classList.add('text-emerald-300', 'bg-emerald-500/15');
+        } else {
+          shiftBadge.classList.remove('text-emerald-300', 'bg-emerald-500/15');
+          shiftBadge.classList.add('text-amber-300', 'bg-amber-500/15');
+        }
+      }
+    };
+
+    if (elCn || elUs) {
+      updateClocks();
+      footerClockInterval = setInterval(updateClocks, 1000);
     }
 
-    const clockInterval = setInterval(update, 1000);
-    update();
-    document.addEventListener('astro:before-swap', () => clearInterval(clockInterval), { once: true });
+    const copyBtn = document.getElementById('copy-footer-email');
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
+        const email = copyBtn.getAttribute('data-email') || 'leo@nxmolds.com';
+        const copiedText = copyBtn.getAttribute('data-copied') || 'COPIED';
+        const defaultText = copyBtn.getAttribute('data-default') || 'COPY';
+
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = copiedText;
+          copyBtn.classList.add('bg-emerald-600');
+          setTimeout(() => {
+            copyBtn.textContent = defaultText;
+            copyBtn.classList.remove('bg-emerald-600');
+          }, 2000);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      };
+    }
+
+    document.querySelectorAll('.footer-rfq-trigger').forEach((btn) => {
+      (btn as HTMLElement).onclick = (e: Event) => {
+        if (typeof (window as any).NEXMOLD_OPEN_LEAD_MODAL === 'function') {
+          e.preventDefault();
+          (window as any).NEXMOLD_OPEN_LEAD_MODAL({});
+        }
+      };
+    });
   }
 
-  initClocks();
-  document.addEventListener('astro:after-swap', initClocks);
+  initFooterLogic();
+  document.addEventListener('astro:after-swap', initFooterLogic);
+  document.addEventListener('astro:before-swap', () => {
+    if (footerClockInterval) {
+      clearInterval(footerClockInterval);
+      footerClockInterval = null;
+    }
+  });
 </script>
