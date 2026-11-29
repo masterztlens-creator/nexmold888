@@ -1,8 +1,9 @@
 ---
 /**
- * TrustAndRFQ.astro - 第八屏：终极 RFQ 询盘底座 (暗光悬浮控制台 - 极致醒目版)
- * 1. 背景：深蓝暗光工程图纸底座 (#081735) + 极细 3D 网格 + 居中橙光烘托
- * 2. 主体：纯白悬浮高对比控制台卡片 + 巨幅 3D CAD 拖拽磁吸框
+ * TrustAndRFQ.astro - 终极 RFQ 询盘控制台 (纯净白底 + Web3Forms 3D CAD 附件直连版)
+ * 1. 背景：纯净白底 (#FFFFFF)，与深蓝页脚 (#081735) 形成清晰明暗分界
+ * 2. 收单：原生接入 Web3Forms API (multipart/form-data)，直接接收 3D CAD 文件并发送至 leo@nxmolds.com
+ * 3. 安全：内置单文件体积校验 (5MB 阈值提醒) + 蜜罐防垃圾机器人字段 (botcheck)
  */
 
 interface Props {
@@ -10,10 +11,14 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const contactEmail = 'leo@nxmolds.com';
+
+// ⚡️ 绑定 leo@nxmolds.com 的 Web3Forms Access Key
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || 'a753122b-1a26-4a6f-a1b6-66d97fedcbb9';
 
 const i18n: Record<string, any> = {
   en: {
-    badge: "NEXDESK™ DIGITAL PORTAL // 24H DFM & QUOTE",
+    badge: "NXMOLDS™ DIGITAL PORTAL // 24H DFM & QUOTE",
     title: "READY TO START YOUR PROJECT?",
     subtitle: "Upload your 3D CAD files (.STEP, .IGES, .X_T) for an instant, confidential DFM engineering review and direct-factory quotation.",
     
@@ -28,15 +33,15 @@ const i18n: Record<string, any> = {
     f_material: "PREFERRED RESIN / MATERIAL",
     f_quantity: "ESTIMATED QUANTITY",
     f_upload_title: "DRAG & DROP 3D CAD FILE HERE, OR CLICK TO BROWSE",
-    f_upload_sub: "Strictly encrypted. Supports .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP (Max 10MB)",
+    f_upload_sub: "Strictly encrypted. Supports .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP (Max 5MB online; larger files email directly)",
     f_btn: "SUBMIT CAD FOR FREE DFM REVIEW →",
-    f_submitting: "SENDING CAD & RFQ TO INBOX...",
+    f_submitting: "UPLOADING CAD & RFQ TO ENGINEERING DESK...",
     f_success_title: "✓ CAD & RFQ SUBMITTED SUCCESSFULLY!",
-    f_success_desc: "Thank you! Our engineering team has safely received your 3D CAD file. We will review your DFM and send a formal quotation within 24 hours.",
-    f_security: "🔒 256-Bit Military Grade Encryption • ISO 27001 & NDA Compliant"
+    f_success_desc: "Thank you! Our engineering team has safely received your inquiry. We will review your DFM and send a formal quotation within 24 hours.",
+    f_security: "🔒 256-Bit SSL Encrypted • ISO 9001:2015 & Mutual NDA Compliant"
   },
   de: {
-    badge: "NEXDESK™ DIGITAL PORTAL // 24H DFM & ANGEBOT",
+    badge: "NXMOLDS™ DIGITAL PORTAL // 24H DFM & ANGEBOT",
     title: "BEREIT FÜR IHR PROJEKT?",
     subtitle: "Laden Sie Ihre 3D-CAD-Dateien (.STEP, .IGES, .X_T) für eine vertrauliche DFM-Prüfung und ein Angebot hoch.",
     
@@ -51,15 +56,15 @@ const i18n: Record<string, any> = {
     f_material: "BEVORZUGTER KUNSTSTOFF",
     f_quantity: "GESCHÄTZTE STÜCKZAHL",
     f_upload_title: "3D-CAD-DATEI HIERHER ZIEHEN ODER DURCHSUCHEN",
-    f_upload_sub: "Streng verschlüsselt. Unterstützt .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP",
+    f_upload_sub: "Streng verschlüsselt. Unterstützt .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP (Max. 5MB)",
     f_btn: "CAD FÜR KOSTENLOSES DFM EINREICHEN →",
-    f_submitting: "WIRD GESENDET...",
-    f_success_title: "✓ CAD & ANFRAGE ERFOLGREICH OVERMITTELT!",
-    f_success_desc: "Vielen Dank! Unser Ingenieurteam hat Ihre CAD-Datei erhalten. Wir senden Ihnen innerhalb von 24 Stunden ein Angebot.",
-    f_security: "🔒 256-Bit-Verschlüsselung • ISO 27001 & NDA-konform"
+    f_submitting: "DATEN WERDEN ÜBERMITTELT...",
+    f_success_title: "✓ CAD & ANFRAGE ERFOLGREICH ÜBERMITTELT!",
+    f_success_desc: "Vielen Dank! Unser Ingenieurteam hat Ihre Anfrage erhalten. Wir senden Ihnen innerhalb von 24 Stunden ein Angebot.",
+    f_security: "🔒 256-Bit-SSL-Verschlüsselung • ISO 9001:2015 & NDA-konform"
   },
   fr: {
-    badge: "PORTAIL NUMÉRIQUE NEXDESK™ // DFM ET DEVIS EN 24H",
+    badge: "PORTAIL NUMÉRIQUE NXMOLDS™ // DFM ET DEVIS EN 24H",
     title: "PRÊT À DÉMARRER VOTRE PROJET ?",
     subtitle: "Téléchargez vos fichiers CAD 3D (.STEP, .IGES, .X_T) pour une étude DFM confidentielle et un devis direct usine.",
     
@@ -74,64 +79,56 @@ const i18n: Record<string, any> = {
     f_material: "MATÉRIAU SOUHAITÉ",
     f_quantity: "QUANTITÉ ESTIMÉE",
     f_upload_title: "GLISSER-DÉPOSER LE FICHIER CAD 3D ICI, OU PARCOURIR",
-    f_upload_sub: "Strictement chiffré. Formats .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP",
+    f_upload_sub: "Strictement chiffré. Formats .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP (Max 5 Mo)",
     f_btn: "ENVOYER CAD POUR ÉTUDE DFM GRATUITE →",
     f_submitting: "ENVOI EN COURS...",
     f_success_title: "✓ CAD ET DEMANDE ENVOYÉS AVEC SUCCÈS !",
-    f_success_desc: "Merci ! Notre équipe a bien reçu votre fichier CAD 3D. Nous vous enverrons un devis sous 24 heures.",
-    f_security: "🔒 Chiffrement 256 bits • Conforme ISO 27001 & NDA"
+    f_success_desc: "Merci ! Notre équipe a bien reçu votre demande. Nous vous enverrons un devis sous 24 heures.",
+    f_security: "🔒 Chiffrement SSL 256 bits • Conforme ISO 9001:2015 & NDA"
   }
 };
 
 const t = i18n[lang] || i18n.en;
 ---
 
-<!-- 💡 深蓝暗光工程底座 (#081735) -->
-<section class="bg-[#081735] text-white py-28 relative overflow-hidden select-none" id="rfq">
-  
-  <!-- 📐 背景 1：高对比 CAD 极细蓝色网格 -->
-  <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e3a8a25_1px,transparent_1px),linear-gradient(to_bottom,#1e3a8a25_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
-
-  <!-- 🌟 背景 2：中央工业橙与荧光蓝强效聚光晕 (Focused Spotlight) -->
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-[#0F2B5B] via-[#EA580C]/15 to-transparent rounded-full blur-[120px] pointer-events-none"></div>
-
+<section class="bg-white text-[#0F2B5B] py-24 sm:py-28 border-t border-[#0F2B5B]/15 relative overflow-hidden select-none" id="rfq">
   <div class="max-w-[1100px] mx-auto px-[clamp(1.5rem,5vw,4rem)] relative z-10">
     
-    <!-- 🎯 1. 居中大标题区 -->
+    <!-- 1. 居中大标题区 -->
     <div class="text-center mb-12">
-      <div class="inline-flex items-center gap-2 bg-[#EA580C]/10 border border-[#EA580C]/30 px-3.5 py-1 rounded-full mb-4 backdrop-blur-md">
+      <div class="inline-flex items-center gap-2 bg-[#EA580C]/10 border border-[#EA580C]/30 px-3.5 py-1 rounded-full mb-4">
         <span class="w-2 h-2 rounded-full bg-[#EA580C] animate-pulse"></span>
         <span class="text-[#EA580C] font-mono text-[10px] font-black uppercase tracking-[0.2em]">
           {t.badge}
         </span>
       </div>
 
-      <h2 class="text-[clamp(2.4rem,4.2vw,3.6rem)] font-[1000] tracking-tight uppercase italic leading-tight mb-4 text-white drop-shadow-md">
+      <h2 class="text-[clamp(2.2rem,4vw,3.4rem)] font-[1000] tracking-tight uppercase italic leading-tight mb-4 text-[#0F2B5B]">
         {t.title}
       </h2>
 
-      <p class="text-white/70 text-xs sm:text-sm font-medium leading-relaxed max-w-2xl mx-auto font-sans mb-8">
+      <p class="text-[#0F2B5B]/75 text-xs sm:text-sm font-medium leading-relaxed max-w-2xl mx-auto font-sans mb-8">
         {t.subtitle}
       </p>
 
-      <!-- 顶端 3 大极细技术标尺 -->
-      <div class="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 border border-white/10 bg-white/5 backdrop-blur-md px-8 py-3 rounded-full shadow-2xl">
-        <span class="font-mono text-[11px] font-bold text-white/90 tracking-wider flex items-center gap-1.5">
+      <!-- 顶端 3 大技术标尺 -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 border border-[#0F2B5B]/15 bg-[#F8FAFC] px-8 py-3 rounded-full shadow-2xs">
+        <span class="font-mono text-[11px] font-bold text-[#0F2B5B] tracking-wider flex items-center gap-1.5">
           {t.tag1}
         </span>
-        <span class="text-white/20 hidden sm:inline">•</span>
-        <span class="font-mono text-[11px] font-bold text-white/90 tracking-wider flex items-center gap-1.5">
+        <span class="text-[#0F2B5B]/20 hidden sm:inline">•</span>
+        <span class="font-mono text-[11px] font-bold text-[#0F2B5B] tracking-wider flex items-center gap-1.5">
           {t.tag2}
         </span>
-        <span class="text-white/20 hidden sm:inline">•</span>
+        <span class="text-[#0F2B5B]/20 hidden sm:inline">•</span>
         <span class="font-mono text-[11px] font-bold text-[#EA580C] tracking-wider flex items-center gap-1.5">
           {t.tag3}
         </span>
       </div>
     </div>
 
-    <!-- 📝 2. 悬浮极纯白高光控制台卡片 -->
-    <div class="bg-white text-[#0F2B5B] border-2 border-white/20 rounded-xs p-8 sm:p-14 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] relative">
+    <!-- 2. 精密白框控制台卡片 -->
+    <div class="bg-[#F8FAFC] text-[#0F2B5B] border-2 border-[#0F2B5B]/20 border-t-4 border-t-[#EA580C] rounded-xs p-8 sm:p-14 shadow-[0_20px_50px_-15px_rgba(15,43,91,0.12)] relative">
       
       <!-- 控制台顶部 Status Bar -->
       <div class="flex items-center justify-between mb-8 pb-5 border-b-2 border-[#0F2B5B]/10">
@@ -147,7 +144,7 @@ const t = i18n[lang] || i18n.en;
       </div>
 
       <!-- 成功发送提示卡片 (默认隐藏) -->
-      <div id="form-success-msg" class="hidden bg-[#EA580C]/10 border-2 border-[#EA580C] p-8 rounded-xs text-center my-6">
+      <div id="form-success-msg" class="hidden bg-white border-2 border-[#EA580C] p-8 rounded-xs text-center my-6 shadow-xs">
         <h4 class="font-black text-[#EA580C] text-xl uppercase italic mb-2">
           {t.f_success_title}
         </h4>
@@ -156,9 +153,20 @@ const t = i18n[lang] || i18n.en;
         </p>
       </div>
 
-      <!-- 表单主体 -->
-      <form id="rfq-form" class="space-y-6">
-        
+      <!-- Web3Forms 表单主体 -->
+      <form
+        id="rfq-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        enctype="multipart/form-data"
+        class="space-y-6"
+      >
+        <!-- Web3Forms 核心路由与邮件标头隐藏域 -->
+        <input type="hidden" name="access_key" value={web3formsKey} />
+        <input type="hidden" name="from_name" value="NXMOLDS Website RFQ" />
+        <input type="hidden" name="subject" value="[New RFQ] Plastic Injection Molding & Tooling Inquiry - nxmolds.com" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
         <!-- 姓名与邮箱 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
@@ -167,10 +175,10 @@ const t = i18n[lang] || i18n.en;
             </label>
             <input 
               type="text" 
-              name="from_name" 
+              name="name" 
               required 
               placeholder="e.g. Alex Wright"
-              class="w-full bg-[#0F2B5B]/[0.03] border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:bg-white focus:outline-none transition-all shadow-inner"
+              class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
             />
           </div>
 
@@ -180,10 +188,10 @@ const t = i18n[lang] || i18n.en;
             </label>
             <input 
               type="email" 
-              name="reply_to" 
+              name="email" 
               required 
               placeholder="alex@company.com"
-              class="w-full bg-[#0F2B5B]/[0.03] border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:bg-white focus:outline-none transition-all shadow-inner"
+              class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
             />
           </div>
         </div>
@@ -198,7 +206,7 @@ const t = i18n[lang] || i18n.en;
               type="text" 
               name="company" 
               placeholder="e.g. NexDynamics Inc."
-              class="w-full bg-[#0F2B5B]/[0.03] border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:bg-white focus:outline-none transition-all shadow-inner"
+              class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
             />
           </div>
 
@@ -209,8 +217,8 @@ const t = i18n[lang] || i18n.en;
             <input 
               type="text" 
               name="material" 
-              placeholder="e.g. ABS, PC, PA66+30%GF, PEEK"
-              class="w-full bg-[#0F2B5B]/[0.03] border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:bg-white focus:outline-none transition-all shadow-inner"
+              placeholder="e.g. GPPS, ABS, PC, PA66+30%GF, PEEK"
+              class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
             />
           </div>
         </div>
@@ -224,11 +232,11 @@ const t = i18n[lang] || i18n.en;
             type="text" 
             name="quantity" 
             placeholder="e.g. 500 pcs (Prototype) or 50,000 pcs (Mass Production)"
-            class="w-full bg-[#0F2B5B]/[0.03] border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:bg-white focus:outline-none transition-all shadow-inner"
+            class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
           />
         </div>
 
-        <!-- 📁 巨幅 3D CAD 文件拖拽“磁吸”框 -->
+        <!-- 巨幅 3D CAD 文件拖拽“磁吸”框 -->
         <div>
           <label class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
             ATTACH 3D CAD FILE (STEP, IGES, X_T)
@@ -236,16 +244,16 @@ const t = i18n[lang] || i18n.en;
           
           <label 
             id="drop-zone"
-            class="border-3 border-dashed border-[#0F2B5B]/25 hover:border-[#EA580C] rounded-xs p-10 text-center cursor-pointer bg-[#0F2B5B]/[0.015] hover:bg-[#EA580C]/[0.02] transition-all block relative group shadow-inner"
+            class="border-2 border-dashed border-[#0F2B5B]/30 hover:border-[#EA580C] rounded-xs p-10 text-center cursor-pointer bg-white hover:bg-[#EA580C]/[0.03] transition-all block relative group"
           >
             <input 
               type="file" 
+              name="attachment"
               id="cad-file-input" 
               accept=".step,.stp,.iges,.igs,.x_t,.sldprt,.zip,.rar" 
               class="hidden" 
             />
 
-            <!-- 动态上传图标 -->
             <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[#0F2B5B]/5 group-hover:bg-[#EA580C] flex items-center justify-center transition-all duration-300">
               <svg class="w-7 h-7 text-[#0F2B5B] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
@@ -256,7 +264,7 @@ const t = i18n[lang] || i18n.en;
               {t.f_upload_title}
             </p>
 
-            <p class="font-sans text-[11px] text-[#0F2B5B]/60 mt-1.5 font-medium" id="file-sub">
+            <p class="font-sans text-[11px] text-[#0F2B5B]/65 mt-1.5 font-medium" id="file-sub">
               {t.f_upload_sub}
             </p>
           </label>
@@ -267,12 +275,12 @@ const t = i18n[lang] || i18n.en;
           <button 
             type="submit"
             id="submit-btn"
-            class="w-full bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-sm font-black py-4 rounded-xs uppercase tracking-widest transition-all shadow-lg shadow-[#EA580C]/30 hover:shadow-xl hover:shadow-[#EA580C]/40 cursor-pointer active:scale-[0.99]"
+            class="w-full bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-sm font-black py-4 rounded-xs uppercase tracking-widest transition-all shadow-lg shadow-[#EA580C]/25 hover:shadow-xl hover:shadow-[#EA580C]/35 cursor-pointer active:scale-[0.99]"
           >
             {t.f_btn}
           </button>
           
-          <p class="text-center font-mono text-[10px] text-[#0F2B5B]/50 mt-3 font-bold">
+          <p class="text-center font-mono text-[10px] text-[#0F2B5B]/60 mt-3 font-bold">
             {t.f_security}
           </p>
         </div>
@@ -284,34 +292,32 @@ const t = i18n[lang] || i18n.en;
   </div>
 </section>
 
-<!-- 引入 EmailJS SDK -->
-<script is:inline src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-
-<script>
-  declare const emailjs: any;
-
+<script define:vars={{ contactEmail, submittingLabel: t.f_submitting }}>
   function initRFQForm() {
-    if (typeof emailjs !== 'undefined') {
-      emailjs.init("YOUR_PUBLIC_KEY");
-    }
-
-    const form = document.getElementById('rfq-form') as HTMLFormElement;
-    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+    const form = document.getElementById('rfq-form');
+    const submitBtn = document.getElementById('submit-btn');
     const successMsg = document.getElementById('form-success-msg');
-    const fileInput = document.getElementById('cad-file-input') as HTMLInputElement;
+    const fileInput = document.getElementById('cad-file-input');
     const dropZone = document.getElementById('drop-zone');
     const fileTitle = document.getElementById('file-title');
     const fileSub = document.getElementById('file-sub');
 
     if (!form || !fileInput || !dropZone || !fileTitle || !fileSub) return;
 
-    let selectedFile: File | null = null;
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB Web3Forms attachment limit
 
-    const updateFileDisplay = (files: FileList | null) => {
+    const updateFileDisplay = (files) => {
       if (files && files.length > 0) {
-        selectedFile = files[0];
-        const fileSizeMB = (selectedFile.size / (1024 * 1024)).toFixed(2);
-        fileTitle.textContent = `SELECTED: ${selectedFile.name}`;
+        const file = files[0];
+        const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
+
+        if (file.size > MAX_FILE_SIZE) {
+          alert(`File size (${fileSizeMB} MB) exceeds the 5MB web upload limit. Please email large CAD assemblies directly to ${contactEmail}.`);
+          fileInput.value = '';
+          return;
+        }
+
+        fileTitle.textContent = `SELECTED: ${file.name}`;
         fileTitle.style.color = '#EA580C';
         fileSub.textContent = `File Size: ${fileSizeMB} MB • Ready for encrypted submission`;
         dropZone.style.borderColor = '#EA580C';
@@ -319,10 +325,9 @@ const t = i18n[lang] || i18n.en;
       }
     };
 
-    fileInput.addEventListener('change', (e) => {
-      const target = e.target as HTMLInputElement;
-      updateFileDisplay(target.files);
-    });
+    fileInput.onchange = (e) => {
+      updateFileDisplay(e.target.files);
+    };
 
     ['dragenter', 'dragover'].forEach(eventName => {
       dropZone.addEventListener(eventName, (e) => {
@@ -342,73 +347,52 @@ const t = i18n[lang] || i18n.en;
       }, false);
     });
 
-    dropZone.addEventListener('drop', (e: DragEvent) => {
+    dropZone.ondrop = (e) => {
       const dt = e.dataTransfer;
       if (dt && dt.files.length > 0) {
         fileInput.files = dt.files;
         updateFileDisplay(dt.files);
       }
-    }, false);
+    };
 
-    form.addEventListener('submit', async (e) => {
+    form.onsubmit = async (e) => {
       e.preventDefault();
-      
+
       submitBtn.disabled = true;
       const originalBtnText = submitBtn.textContent;
-      submitBtn.textContent = 'SENDING CAD & RFQ TO INBOX...';
-      submitBtn.style.opacity = '0.7';
+      submitBtn.textContent = submittingLabel;
+      submitBtn.style.opacity = '0.75';
 
       try {
-        let attachmentBase64 = '';
-        
-        if (selectedFile) {
-          attachmentBase64 = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.readAsDataURL(selectedFile!);
-            reader.onload = () => resolve(reader.result as string);
-            reader.onerror = error => reject(error);
-          });
+        const formData = new FormData(form);
+        if (!fileInput.files || fileInput.files.length === 0) {
+          formData.delete('attachment');
         }
 
-        const templateParams = {
-          from_name: (form.querySelector('[name="from_name"]') as HTMLInputElement).value,
-          reply_to: (form.querySelector('[name="reply_to"]') as HTMLInputElement).value,
-          company: (form.querySelector('[name="company"]') as HTMLInputElement).value,
-          material: (form.querySelector('[name="material"]') as HTMLInputElement).value,
-          quantity: (form.querySelector('[name="quantity"]') as HTMLInputElement).value,
-          file_name: selectedFile ? selectedFile.name : 'No file attached',
-          content: attachmentBase64
-        };
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
 
-        await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams);
+        const result = await response.json();
 
-        form.reset();
-        form.classList.add('hidden');
-        if (successMsg) successMsg.classList.remove('hidden');
-
+        if (response.ok && result.success) {
+          form.reset();
+          form.classList.add('hidden');
+          if (successMsg) successMsg.classList.remove('hidden');
+        } else {
+          throw new Error(result.message || 'Web3Forms submission failed');
+        }
       } catch (error) {
-        console.error('EmailJS Error:', error);
-        alert('Submission error. Please send your CAD file directly to our quote email.');
+        console.error('RFQ Submit Error:', error);
+        alert(`Online upload encountered an issue. Please send your CAD file directly to ${contactEmail}`);
         submitBtn.disabled = false;
         submitBtn.textContent = originalBtnText;
         submitBtn.style.opacity = '1';
       }
-    });
+    };
   }
 
   document.addEventListener('DOMContentLoaded', initRFQForm);
   document.addEventListener('astro:after-swap', initRFQForm);
-</script>
-
-<!-- 💬 全局挂载 Crisp 在线客服 SDK -->
-<script is:inline>
-  window.$crisp = [];
-  window.CRISP_WEBSITE_ID = "YOUR_CRISP_WEBSITE_ID";
-  (function() {
-    var d = document;
-    var s = d.createElement("script");
-    s.src = "https://client.crisp.chat/l.js";
-    s.async = 1;
-    d.getElementsByTagName("head")[0].appendChild(s);
-  })();
 </script>
