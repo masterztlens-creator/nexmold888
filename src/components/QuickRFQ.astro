@@ -1,8 +1,8 @@
 ---
 /**
- * QuickRFQ.astro - 移动端专属悬浮 RFQ 极速按钮
- * 1. 色彩统一：100% 采用 NEXMOLD 标准亮橙 (#EA580C) + 工业深蓝 (#0F2B5B)
- * 2. 交互体验：自带呼吸灯动效，滑到 #rfq 表单区时自动智能隐藏
+ * QuickRFQ.astro - NXMOLDS 移动端专属悬浮 RFQ 极速按钮
+ * 1. 色彩统一：100% 采用 NXMOLDS 标准工业橙 (#EA580C) + 深海蓝 (#0F2B5B)
+ * 2. 智能兜底：当前页存在 #rfq 时平滑滚动并到达后自动隐藏；无 #rfq 的内页点击直接唤醒 LeadModal 弹窗
  */
 
 interface Props {
@@ -34,6 +34,7 @@ const t = (i18n as any)[lang] || i18n.en;
   <div class="absolute inset-0 bg-[#EA580C] rounded-full blur-xl opacity-40 animate-pulse-slow" aria-hidden="true"></div>
   
   <a 
+    id="quick-rfq-trigger"
     href="#rfq" 
     class="relative flex flex-col items-center justify-center w-16 h-16 bg-[#EA580C] active:bg-[#d94e05] rounded-full shadow-2xl border-2 border-white/30 active:scale-90 transition-all duration-300"
     aria-label={t.aria}
@@ -48,7 +49,6 @@ const t = (i18n as any)[lang] || i18n.en;
 </div>
 
 <style>
-  /* 慢速呼吸灯动画 */
   @keyframes pulse-slow {
     0%, 100% { transform: scale(1); opacity: 0.3; }
     50% { transform: scale(1.35); opacity: 0.6; }
@@ -57,7 +57,6 @@ const t = (i18n as any)[lang] || i18n.en;
     animation: pulse-slow 3s ease-in-out infinite;
   }
 
-  /* 入场动画 */
   #quick-rfq-container {
     animation: slide-up 0.8s cubic-bezier(0.2, 1, 0.3, 1) backwards;
     animation-delay: 1.2s;
@@ -68,7 +67,6 @@ const t = (i18n as any)[lang] || i18n.en;
     to { transform: translateY(0) scale(1); opacity: 1; }
   }
 
-  /* 隐藏状态：到达 #rfq 区域后自动消失 */
   .quick-rfq-hidden {
     opacity: 0 !important;
     pointer-events: none !important;
@@ -77,24 +75,57 @@ const t = (i18n as any)[lang] || i18n.en;
 </style>
 
 <script>
+  let rfqObserver: IntersectionObserver | null = null;
+
   function setupQuickRFQ() {
+    if (rfqObserver) {
+      rfqObserver.disconnect();
+      rfqObserver = null;
+    }
+
     const rfqSection = document.querySelector('#rfq');
-    const quickBtn = document.getElementById('quick-rfq-container');
-    if (!rfqSection || !quickBtn) return;
+    const quickContainer = document.getElementById('quick-rfq-container');
+    const quickTrigger = document.getElementById('quick-rfq-trigger');
+    if (!quickContainer || !quickTrigger) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          quickBtn.classList.add('quick-rfq-hidden');
-        } else {
-          quickBtn.classList.remove('quick-rfq-hidden');
-        }
-      });
-    }, { threshold: 0.1 });
+    // 1. 若当前页面包含 #rfq 区块，滑入可视区时自动隐藏按钮
+    if (rfqSection) {
+      quickContainer.classList.remove('quick-rfq-hidden');
+      rfqObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            quickContainer.classList.add('quick-rfq-hidden');
+          } else {
+            quickContainer.classList.remove('quick-rfq-hidden');
+          }
+        });
+      }, { threshold: 0.1 });
 
-    observer.observe(rfqSection);
+      rfqObserver.observe(rfqSection);
+    }
+
+    // 2. 点击事件：有 #rfq 则平滑滚动，无 #rfq 的内页直接唤醒全局询盘弹窗
+    quickTrigger.onclick = (e: Event) => {
+      const targetRfq = document.querySelector('#rfq');
+      if (targetRfq) {
+        e.preventDefault();
+        targetRfq.scrollIntoView({ behavior: 'smooth' });
+      } else if (typeof (window as any).NXMOLDS_OPEN_LEAD_MODAL === 'function') {
+        e.preventDefault();
+        (window as any).NXMOLDS_OPEN_LEAD_MODAL({});
+      } else if (typeof (window as any).NEXMOLD_OPEN_LEAD_MODAL === 'function') {
+        e.preventDefault();
+        (window as any).NEXMOLD_OPEN_LEAD_MODAL({});
+      }
+    };
   }
 
   setupQuickRFQ();
   document.addEventListener('astro:after-swap', setupQuickRFQ);
+  document.addEventListener('astro:before-swap', () => {
+    if (rfqObserver) {
+      rfqObserver.disconnect();
+      rfqObserver = null;
+    }
+  });
 </script>
