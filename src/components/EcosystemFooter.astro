@@ -1,8 +1,11 @@
 ---
 /**
- * EcosystemFooter.astro - NXMOLDS 工业级旗舰页脚 (纯净深海蓝沉底版)
- * 视觉语言：无网格、无底纹，采用品牌主色深海蓝 (#0F2B5B) 纯净实体收口 + 工业橙 (#EA580C) 顶边线
- * 完整保留：NXMOLDS 品牌、leo@nxmolds.com 一键复制、三语导航、工厂参数与班次状态
+ * EcosystemFooter.astro - NXMOLDS 旗舰级工业数字终端页脚 (V3.0 全维升级版)
+ * 核心亮点：
+ * 1. 顶部实时 X 轴数控游标卡尺分割轨 (鼠标左右移动实时显示 X 坐标 mm，与页面左侧游标正交呼应)
+ * 2. CNC 方向性拉丝钢 + 3D 光照法线 VDI 3400 模具晒纹 + 鼠标动态金属反光三层物理材质
+ * 3. 工程直连调度台：东莞/美东双时钟 + 实时班次状态 + 一键复制 leo@nxmolds.com + 一键生成标准询盘邮件
+ * 4. 完整保留 NXMOLDS 品牌、EN / DE / FR 三语路由与全站 #081735 深蓝底座一致性
  */
 
 interface Props {
@@ -29,14 +32,17 @@ interface FooterTranslation {
   emailLabel: string;
   copyHint: string;
   copiedText: string;
+  quickResinPlaceholder: string;
+  directMailBtn: string;
   quickRfqBtn: string;
   shiftActive: string;
   shiftNight: string;
+  backToTop: string;
   copyright: string;
   privacy: string;
   terms: string;
   nda: string;
-  metrics: { label: string; value: string; sub: string }[];
+  metrics: { code: string; label: string; value: string; sub: string }[];
 }
 
 const i18n: Record<string, FooterTranslation> = {
@@ -48,27 +54,30 @@ const i18n: Record<string, FooterTranslation> = {
     ctaBtn: 'UPLOAD CAD & GET QUOTE →',
     brandDesc:
       'Direct OEM plastic injection molding & precision mold tooling facility in Dongguan. Operating 90T–1200T Haitian presses for agile low-to-mid volume and container-level export programs.',
-    colServices: 'MANUFACTURING',
-    colCapabilities: 'ENGINEERING & RESINS',
-    colCompany: 'FACILITY & LOGISTICS',
+    colServices: '01 // MANUFACTURING',
+    colCapabilities: '02 // ENGINEERING & RESINS',
+    colCompany: '03 // FACILITY & LOGISTICS',
     deskTitle: 'ENGINEERING DISPATCH DESK',
     hqLabel: 'DONGGUAN PLANT (CST)',
     usLabel: 'US EASTERN (EST)',
     emailLabel: 'DIRECT CAD & RFQ EMAIL',
     copyHint: 'COPY',
     copiedText: 'COPIED',
-    quickRfqBtn: 'OPEN INSTANT RFQ CONSOLE →',
+    quickResinPlaceholder: 'Select target resin for quick email...',
+    directMailBtn: 'DRAFT DIRECT EMAIL ↗',
+    quickRfqBtn: 'OPEN 3D CAD UPLOAD CONSOLE →',
     shiftActive: 'PLANT SHIFT ACTIVE',
     shiftNight: '24H DFM DESK ON-CALL',
+    backToTop: 'DATUM 0.00 // TOP ↑',
     copyright: `© ${new Date().getFullYear()} NXMOLDS PRECISION MANUFACTURING CO., LTD. ALL RIGHTS RESERVED.`,
     privacy: 'Privacy Policy',
     terms: 'Terms of Sale',
     nda: 'Mutual NDA',
     metrics: [
-      { label: 'PRESS FLEET', value: '90T – 1200T', sub: '30+ Haitian Servo Presses' },
-      { label: 'T1 LEAD TIME', value: '7 – 14 DAYS', sub: 'In-House CNC & EDM Toolroom' },
-      { label: 'TOLERANCE STD', value: 'ISO 2768-m', sub: 'Zeiss CMM ±0.001mm Audit' },
-      { label: 'EXPORT LOGISTICS', value: 'FOB / DDP', sub: 'Yantian Port to US & EU Door' },
+      { code: 'SPEC-01', label: 'PRESS FLEET', value: '90T – 1200T', sub: '30+ Haitian Servo Presses' },
+      { code: 'SPEC-02', label: 'T1 LEAD TIME', value: '7 – 14 DAYS', sub: 'In-House CNC & EDM Toolroom' },
+      { code: 'SPEC-03', label: 'TOLERANCE STD', value: 'ISO 2768-m', sub: 'Zeiss CMM ±0.001mm Audit' },
+      { code: 'SPEC-04', label: 'EXPORT LOGISTICS', value: 'FOB / DDP', sub: 'Yantian Port to US & EU Door' },
     ],
   },
   de: {
@@ -79,27 +88,30 @@ const i18n: Record<string, FooterTranslation> = {
     ctaBtn: 'CAD HOCHLADEN & ANGEBOT →',
     brandDesc:
       'Direkter OEM-Hersteller für Kunststoff-Spritzguss & Präzisionsformenbau in Dongguan. 90T–1200T Haitian-Maschinenpark für Klein- bis Mittelserien und Container-Export.',
-    colServices: 'FERTIGUNG',
-    colCapabilities: 'ENGINEERING & HARZE',
-    colCompany: 'WERK & LOGISTIK',
+    colServices: '01 // FERTIGUNG',
+    colCapabilities: '02 // ENGINEERING & HARZE',
+    colCompany: '03 // WERK & LOGISTIK',
     deskTitle: 'INGENIEUR-LEITSTAND',
     hqLabel: 'WERK DONGGUAN (CST)',
     usLabel: 'US OSTKÜSTE (EST)',
     emailLabel: 'DIREKTE CAD- & ANFRAGE-MAIL',
     copyHint: 'KOPIEREN',
     copiedText: 'KOPIERT',
-    quickRfqBtn: 'SCHNELLANFRAGE STARTEN →',
+    quickResinPlaceholder: 'Kunststoff für Direkt-Mail wählen...',
+    directMailBtn: 'E-MAIL-VORLAGE ÖFFNEN ↗',
+    quickRfqBtn: '3D-CAD UPLOAD STARTEN →',
     shiftActive: 'WERK IM BETRIEB',
     shiftNight: '24H DFM-BEREITSCHAFT',
+    backToTop: 'DATUM 0.00 // OBEN ↑',
     copyright: `© ${new Date().getFullYear()} NXMOLDS PRECISION MANUFACTURING CO., LTD. ALLE RECHTE VORBEHALTEN.`,
     privacy: 'Datenschutz',
     terms: 'AGB',
     nda: 'NDA-Schutz',
     metrics: [
-      { label: 'MASCHINENPARK', value: '90T – 1200T', sub: '30+ Haitian Servo-Pressen' },
-      { label: 'T1-LIEFERZEIT', value: '7 – 14 TAGE', sub: 'Eigener CNC- & EDM-Formenbau' },
-      { label: 'TOLERANZNORM', value: 'ISO 2768-m', sub: 'Zeiss KMG ±0,001mm Prüfung' },
-      { label: 'EXPORTLOGISTIK', value: 'FOB / DDP', sub: 'Yantian Hafen bis US & EU Tür' },
+      { code: 'SPEC-01', label: 'MASCHINENPARK', value: '90T – 1200T', sub: '30+ Haitian Servo-Pressen' },
+      { code: 'SPEC-02', label: 'T1-LIEFERZEIT', value: '7 – 14 TAGE', sub: 'Eigener CNC- & EDM-Formenbau' },
+      { code: 'SPEC-03', label: 'TOLERANZNORM', value: 'ISO 2768-m', sub: 'Zeiss KMG ±0,001mm Prüfung' },
+      { code: 'SPEC-04', label: 'EXPORTLOGISTIK', value: 'FOB / DDP', sub: 'Yantian Hafen bis US & EU Tür' },
     ],
   },
   fr: {
@@ -110,27 +122,30 @@ const i18n: Record<string, FooterTranslation> = {
     ctaBtn: 'IMPORTER CAO & DEVIS →',
     brandDesc:
       'Usine OEM directe de moulage par injection plastique et d’outillage de précision à Dongguan. Parc presses Haitian 90T–1200T pour petites/moyennes séries et conteneurs export.',
-    colServices: 'FABRICATION',
-    colCapabilities: 'INGÉNIERIE & RÉSINES',
-    colCompany: 'USINE & LOGISTIQUE',
+    colServices: '01 // FABRICATION',
+    colCapabilities: '02 // INGÉNIERIE & RÉSINES',
+    colCompany: '03 // USINE & LOGISTIQUE',
     deskTitle: 'BUREAU TECHNIQUE DIRECT',
     hqLabel: 'USINE DONGGUAN (CST)',
     usLabel: 'CÔTE EST US (EST)',
     emailLabel: 'E-MAIL DIRECT CAO & DEVIS',
     copyHint: 'COPIER',
     copiedText: 'COPIÉ',
-    quickRfqBtn: 'OUVRIR LE DEVIS RAPIDE →',
+    quickResinPlaceholder: 'Choisir une résine pour e-mail...',
+    directMailBtn: 'PRÉPARER E-MAIL DIRECT ↗',
+    quickRfqBtn: 'CONSOLE DE DÉPÔT CAO 3D →',
     shiftActive: 'USINE EN PRODUCTION',
     shiftNight: 'BUREAU DFM 24H ACTIF',
+    backToTop: 'DATUM 0.00 // HAUT ↑',
     copyright: `© ${new Date().getFullYear()} NXMOLDS PRECISION MANUFACTURING CO., LTD. TOUS DROITS RÉSERVÉS.`,
     privacy: 'Confidentialité',
     terms: 'Conditions de Vente',
     nda: 'NDA Mutuel',
     metrics: [
-      { label: 'PARC PRESSES', value: '90T – 1200T', sub: '30+ Presses Servo Haitian' },
-      { label: 'DÉLAI T1', value: '7 – 14 JOURS', sub: 'Atelier Outillage CNC & EDM' },
-      { label: 'TOLÉRANCE', value: 'ISO 2768-m', sub: 'Contrôle MMT Zeiss ±0,001mm' },
-      { label: 'LOGISTIQUE', value: 'FOB / DDP', sub: 'Port de Yantian vers US & UE' },
+      { code: 'SPEC-01', label: 'PARC PRESSES', value: '90T – 1200T', sub: '30+ Presses Servo Haitian' },
+      { code: 'SPEC-02', label: 'DÉLAI T1', value: '7 – 14 JOURS', sub: 'Atelier Outillage CNC & EDM' },
+      { code: 'SPEC-03', label: 'TOLÉRANCE', value: 'ISO 2768-m', sub: 'Contrôle MMT Zeiss ±0,001mm' },
+      { code: 'SPEC-04', label: 'LOGISTIQUE', value: 'FOB / DDP', sub: 'Port de Yantian vers US & UE' },
     ],
   },
 };
@@ -163,13 +178,88 @@ const companyLinks = [
 ---
 
 <footer
-  class="bg-[#0F2B5B] text-white border-t-4 border-[#EA580C] relative select-none"
+  id="nxmolds-footer"
+  class="footer-steel-casing bg-[#081735] text-white border-t border-white/20 relative overflow-hidden select-none"
   aria-label="NXMOLDS Footer"
 >
-  <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 sm:pt-14 pb-8">
+  <!-- 0. 顶部精密数控游标卡尺分割轨（实时追踪鼠标 X 轴位置） -->
+  <div class="w-full h-8 bg-[#050F24] border-b border-white/15 relative overflow-hidden flex items-center justify-between px-4 sm:px-6 lg:px-10 z-20" aria-hidden="true">
+    <div class="flex items-center gap-2 font-mono text-[9.5px] font-bold tracking-[0.18em] text-white/60 uppercase">
+      <span class="w-2 h-2 bg-[#EA580C]"></span>
+      <span>NXMOLDS // MOLD BASE DATUM</span>
+    </div>
+
+    <!-- 游标刻度轨 -->
+    <div class="hidden md:block flex-1 mx-8 h-full relative">
+      <div
+        class="w-full h-2.5 mt-2.5 opacity-30"
+        style="background-image: repeating-linear-gradient(90deg, #93c5fd 0px, #93c5fd 1px, transparent 1px, transparent 14px);"
+      ></div>
+      <!-- 实时跟随游标滑块 -->
+      <div
+        id="footer-x-vernier"
+        class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-1.5 pointer-events-none transition-transform duration-75"
+      >
+        <div class="w-[2px] h-full bg-[#EA580C] shadow-[0_0_8px_#EA580C]"></div>
+        <span class="bg-[#081735] border border-[#EA580C]/60 px-1.5 py-0.5 rounded-xs font-mono text-[9px] font-black text-[#EA580C] whitespace-nowrap">
+          X: <span id="footer-x-coord">000.00</span> mm
+        </span>
+      </div>
+    </div>
+
+    <div class="font-mono text-[9.5px] font-bold tracking-[0.16em] text-white/60 uppercase">
+      VDI 3400 // ISO 2768-m
+    </div>
+  </div>
+
+  <!-- 1. CNC 精密方向性拉丝金属肌理层 -->
+  <div class="cnc-brushed-layer pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <!-- 2. 3D 光照法线模具型腔晒纹 (VDI 3400 / Mold-Tech 蚀刻咬花凹凸质感) -->
+  <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.26]" aria-hidden="true">
+    <defs>
+      <filter id="mold-etch-vdi" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.42"
+          numOctaves="3"
+          seed="18"
+          result="noise"
+        />
+        <feDiffuseLighting
+          in="noise"
+          lighting-color="#bae6fd"
+          surfaceScale="2.8"
+          diffuseConstant="1.2"
+          result="lit"
+        >
+          <feDistantLight azimuth="45" elevation="50" />
+        </feDiffuseLighting>
+      </filter>
+      <pattern id="mold-cavity-tile" width="240" height="240" patternUnits="userSpaceOnUse">
+        <rect width="240" height="240" filter="url(#mold-etch-vdi)" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#mold-cavity-tile)" />
+  </svg>
+
+  <!-- 3. 鼠标实时动态金属镜面反光追踪层 (Specular Sheen) -->
+  <div
+    id="footer-specular-light"
+    class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
+    aria-hidden="true"
+  ></div>
+
+  <!-- 4. 模具钢板边缘重工业立体压暗暗角 -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_65%_at_50%_0%,rgba(30,64,175,0.22),rgba(4,12,30,0.72)_85%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 sm:pt-12 pb-8 relative z-10">
     <!-- 1. 可选 CAD 转化横幅（仅在无独立 #rfq 区块的内页开启） -->
     {!hideCadBanner && (
-      <div class="mb-12 bg-white/[0.04] border border-white/15 border-l-4 border-l-[#EA580C] p-6 sm:p-8 rounded-xs">
+      <div class="mb-10 steel-panel border-l-4 border-l-[#EA580C] p-6 sm:p-8 rounded-xs">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div class="space-y-2 max-w-3xl">
             <div class="inline-flex items-center gap-2 bg-[#EA580C] text-white px-2.5 py-0.5 rounded-xs font-mono text-[10px] font-bold tracking-widest uppercase">
@@ -178,14 +268,14 @@ const companyLinks = [
             <h2 class="text-xl sm:text-2xl lg:text-3xl font-[1000] text-white italic uppercase tracking-tight">
               {t.cadTitle}
             </h2>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p class="text-xs sm:text-sm text-white/70 leading-relaxed">
               {t.cadSub}
             </p>
           </div>
 
           <a
             href="#rfq"
-            class="footer-rfq-trigger w-full lg:w-auto px-7 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.98] text-white font-bold text-xs uppercase tracking-[0.14em] rounded-xs transition-all text-center shrink-0"
+            class="footer-rfq-trigger w-full lg:w-auto px-7 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.98] text-white font-bold text-xs uppercase tracking-[0.14em] rounded-xs transition-all text-center shrink-0 shadow-lg shadow-[#EA580C]/20"
           >
             {t.ctaBtn}
           </a>
@@ -193,27 +283,29 @@ const companyLinks = [
       </div>
     )}
 
-    <!-- 2. 工厂核心参数栏 -->
+    <!-- 2. 工厂核心参数铭牌栏 -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pb-10 mb-10 border-b border-white/10">
       {t.metrics.map((m) => (
-        <div class="bg-white/[0.03] border border-white/10 hover:border-[#EA580C]/70 transition-colors p-4 rounded-xs">
+        <div class="steel-panel hover:border-[#EA580C]/80 transition-all p-4 rounded-xs group relative overflow-hidden">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[9.5px] font-bold text-slate-400 uppercase tracking-widest">
+            <span class="font-mono text-[9.5px] font-bold text-white/55 uppercase tracking-widest">
               {m.label}
             </span>
-            <span class="w-1.5 h-1.5 bg-[#EA580C]"></span>
+            <span class="font-mono text-[8.5px] font-bold text-[#EA580C] bg-[#EA580C]/10 border border-[#EA580C]/30 px-1.5 py-0.2 rounded-xs">
+              {m.code}
+            </span>
           </div>
-          <div class="font-mono text-base sm:text-lg font-[1000] text-white tracking-tight mt-1.5">
+          <div class="font-mono text-base sm:text-lg font-[1000] text-white tracking-tight mt-2 group-hover:text-sky-200 transition-colors">
             {m.value}
           </div>
-          <div class="text-[11px] text-slate-300/80 mt-0.5 truncate">
+          <div class="text-[11px] text-white/70 mt-0.5 truncate">
             {m.sub}
           </div>
         </div>
       ))}
     </div>
 
-    <!-- 3. 主体 12 栅格布局：左侧品牌与保障 (4列) + 中间站点导航 (5列) + 右侧直连工程台 (3列) -->
+    <!-- 3. 主体 12 栅格布局：左侧品牌与保障 (4列) + 中间站点导航 (5列) + 右侧工程调度台 (3列) -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
       
       <!-- 左侧：NXMOLDS 品牌几何标识 + 工厂定位 + 核心保障 (4列) -->
@@ -223,36 +315,36 @@ const companyLinks = [
           class="inline-flex items-center gap-3.5 group"
           aria-label="NXMOLDS Homepage"
         >
-          <div class="relative w-9 h-9 flex items-center justify-center">
-            <div class="absolute inset-0 border border-white/35 group-hover:border-[#EA580C] transition-colors rounded-xs"></div>
-            <div class="absolute left-1.5 top-1.5 w-[2px] h-4 bg-white"></div>
-            <div class="absolute right-1.5 bottom-1.5 w-[2px] h-4 bg-white"></div>
-            <div class="w-4 h-[2px] bg-[#EA580C] -rotate-45"></div>
+          <div class="relative w-10 h-10 flex items-center justify-center bg-[#050F24]/70 rounded-xs">
+            <div class="absolute inset-0 border border-white/30 group-hover:border-[#EA580C] transition-colors rounded-xs"></div>
+            <div class="absolute left-2 top-2 w-[2px] h-4 bg-white"></div>
+            <div class="absolute right-2 bottom-2 w-[2px] h-4 bg-white"></div>
+            <div class="w-4 h-[2px] bg-[#EA580C] -rotate-45 group-hover:rotate-45 transition-transform duration-500"></div>
           </div>
           <div class="flex flex-col">
             <span class="text-2xl font-[1000] tracking-[-0.05em] text-white leading-none italic uppercase">
               NX<span class="text-[#EA580C]">MOLDS</span>
             </span>
-            <span class="text-[8px] font-mono tracking-[0.22em] text-slate-400 font-bold uppercase mt-0.5">
+            <span class="text-[8px] font-mono tracking-[0.22em] text-white/60 font-bold uppercase mt-1">
               Precision Tooling & Molding
             </span>
           </div>
         </a>
 
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <p class="text-xs text-white/75 leading-relaxed">
           {t.brandDesc}
         </p>
 
-        <div class="bg-white/[0.03] border border-white/10 border-l-2 border-l-[#EA580C] p-3.5 rounded-xs space-y-1.5 font-mono text-[10.5px]">
-          <div class="flex items-center gap-2 text-slate-200 font-bold">
+        <div class="steel-panel border-l-2 border-l-[#EA580C] p-3.5 rounded-xs space-y-2 font-mono text-[10.5px]">
+          <div class="flex items-center gap-2 text-white/95 font-bold">
             <span class="text-[#EA580C]">✓</span>
             <span>100% Customer Mold Ownership & Free Storage</span>
           </div>
-          <div class="flex items-center gap-2 text-slate-200 font-bold">
+          <div class="flex items-center gap-2 text-white/95 font-bold">
             <span class="text-[#EA580C]">✓</span>
             <span>100% Virgin Resins with Lot Traceability</span>
           </div>
-          <div class="flex items-center gap-2 text-slate-200 font-bold">
+          <div class="flex items-center gap-2 text-white/95 font-bold">
             <span class="text-[#EA580C]">✓</span>
             <span>ISO 9001:2015 & Strict Mutual NDA Protection</span>
           </div>
@@ -265,7 +357,7 @@ const companyLinks = [
           <h3 class="font-mono text-[10.5px] font-black text-white uppercase tracking-[0.14em] border-b border-white/15 pb-2">
             {t.colServices}
           </h3>
-          <ul class="space-y-2.5 text-xs text-slate-300">
+          <ul class="space-y-2.5 text-xs text-white/75">
             {serviceLinks.map((item) => (
               <li>
                 <a
@@ -273,7 +365,7 @@ const companyLinks = [
                   class="hover:text-[#EA580C] transition-colors flex items-start gap-1.5 leading-snug group"
                 >
                   <span class="text-[#EA580C] font-mono font-bold group-hover:translate-x-0.5 transition-transform">›</span>
-                  <span>{item.name}</span>
+                  <span class="group-hover:translate-x-0.5 transition-transform">{item.name}</span>
                 </a>
               </li>
             ))}
@@ -284,7 +376,7 @@ const companyLinks = [
           <h3 class="font-mono text-[10.5px] font-black text-white uppercase tracking-[0.14em] border-b border-white/15 pb-2">
             {t.colCapabilities}
           </h3>
-          <ul class="space-y-2.5 text-xs text-slate-300">
+          <ul class="space-y-2.5 text-xs text-white/75">
             {capabilityLinks.map((item) => (
               <li>
                 <a
@@ -292,7 +384,7 @@ const companyLinks = [
                   class="hover:text-[#EA580C] transition-colors flex items-start gap-1.5 leading-snug group"
                 >
                   <span class="text-[#EA580C] font-mono font-bold group-hover:translate-x-0.5 transition-transform">›</span>
-                  <span>{item.name}</span>
+                  <span class="group-hover:translate-x-0.5 transition-transform">{item.name}</span>
                 </a>
               </li>
             ))}
@@ -303,7 +395,7 @@ const companyLinks = [
           <h3 class="font-mono text-[10.5px] font-black text-white uppercase tracking-[0.14em] border-b border-white/15 pb-2">
             {t.colCompany}
           </h3>
-          <ul class="space-y-2.5 text-xs text-slate-300">
+          <ul class="space-y-2.5 text-xs text-white/75">
             {companyLinks.map((item) => (
               <li>
                 <a
@@ -311,7 +403,7 @@ const companyLinks = [
                   class="hover:text-[#EA580C] transition-colors flex items-start gap-1.5 leading-snug group"
                 >
                   <span class="text-[#EA580C] font-mono font-bold group-hover:translate-x-0.5 transition-transform">›</span>
-                  <span>{item.name}</span>
+                  <span class="group-hover:translate-x-0.5 transition-transform">{item.name}</span>
                 </a>
               </li>
             ))}
@@ -319,9 +411,9 @@ const companyLinks = [
         </div>
       </div>
 
-      <!-- 右侧：直连工程台 + 动态班次状态 + 一键复制邮箱 + 唤醒询盘 (3列) -->
+      <!-- 右侧：工程调度台 + 动态班次 + 一键复制邮箱 + 一键生成询盘邮件 (3列) -->
       <div class="lg:col-span-3">
-        <div class="bg-[#0A1F44] border border-white/15 border-t-2 border-t-[#EA580C] p-4 rounded-xs space-y-3.5">
+        <div class="steel-panel border-t-2 border-t-[#EA580C] p-4 rounded-xs space-y-3.5">
           <div class="flex items-center justify-between border-b border-white/10 pb-2">
             <span class="font-mono text-[10px] font-black text-white uppercase tracking-wider">
               {t.deskTitle}
@@ -337,22 +429,24 @@ const companyLinks = [
             </span>
           </div>
 
-          <div class="space-y-1.5 font-mono text-[11px]">
-            <div class="flex justify-between items-center bg-white/[0.04] px-2.5 py-1.5 border border-white/10 rounded-xs">
-              <span class="text-slate-400 text-[9.5px] font-bold">{t.hqLabel}</span>
-              <span class="font-bold text-white" id="footer-time-cn">--:--:--</span>
+          <!-- 双时区实时时钟 -->
+          <div class="grid grid-cols-2 gap-2 font-mono text-[10.5px]">
+            <div class="bg-[#040C1E]/90 px-2.5 py-1.5 border border-white/10 rounded-xs">
+              <span class="block text-white/50 text-[8.5px] font-bold">{t.hqLabel}</span>
+              <span class="font-bold text-white text-xs" id="footer-time-cn">--:--:--</span>
             </div>
-            <div class="flex justify-between items-center bg-white/[0.04] px-2.5 py-1.5 border border-white/10 rounded-xs">
-              <span class="text-slate-400 text-[9.5px] font-bold">{t.usLabel}</span>
-              <span class="font-bold text-white" id="footer-time-us">--:--:--</span>
+            <div class="bg-[#040C1E]/90 px-2.5 py-1.5 border border-white/10 rounded-xs">
+              <span class="block text-white/50 text-[8.5px] font-bold">{t.usLabel}</span>
+              <span class="font-bold text-white text-xs" id="footer-time-us">--:--:--</span>
             </div>
           </div>
 
+          <!-- 直连邮箱 + 一键复制 -->
           <div>
-            <span class="block font-mono text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+            <span class="block font-mono text-[9px] font-bold text-white/55 uppercase tracking-wider mb-1">
               {t.emailLabel}
             </span>
-            <div class="flex items-center justify-between gap-2 bg-white/[0.06] border border-white/15 px-3 py-2 rounded-xs">
+            <div class="flex items-center justify-between gap-2 bg-[#040C1E] border border-white/15 px-3 py-2 rounded-xs">
               <a
                 href={`mailto:${contactEmail}`}
                 class="font-mono text-xs font-bold text-white hover:text-[#EA580C] transition-colors truncate"
@@ -372,29 +466,55 @@ const companyLinks = [
             </div>
           </div>
 
-          <a
-            href="#rfq"
-            class="footer-rfq-trigger block w-full text-center py-2.5 bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.99] text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded-xs transition-all"
-          >
-            {t.quickRfqBtn}
-          </a>
+          <!-- 快捷选材直发邮件小工具 -->
+          <div class="pt-0.5 space-y-2">
+            <select
+              id="footer-quick-resin"
+              aria-label="Quick Resin Selector"
+              class="w-full bg-[#040C1E] border border-white/15 focus:border-[#EA580C] text-white/85 font-mono text-[10px] px-2.5 py-2 rounded-xs focus:outline-none"
+            >
+              <option value="General Plastic Resin">{t.quickResinPlaceholder}</option>
+              <option value="GPPS (Crystal Clear Water Tank)">GPPS — Clear Optical / Tanks</option>
+              <option value="ABS / FR-ABS (UL94 V-0)">ABS / FR-ABS — Enclosures</option>
+              <option value="PP (Homopolymer / Copolymer)">PP — Food Grade / Living Hinge</option>
+              <option value="PA66-GF30 (30% Glass Filled)">PA66-GF30 — Structural Brackets</option>
+              <option value="PC (Polycarbonate)">PC — High Impact / Light Guides</option>
+              <option value="POM / Delrin">POM / Delrin — Precision Gears</option>
+              <option value="TPE / TPU Overmolding">TPE / TPU — Soft-Touch Overmold</option>
+            </select>
 
-          <div class="text-[9.5px] font-mono text-slate-400 flex items-center justify-between pt-0.5">
+            <a
+              id="footer-direct-mailto"
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent('[RFQ] Custom Injection Molding & Tooling Inquiry - NXMOLDS')}`}
+              class="block w-full text-center py-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded-xs transition-all"
+            >
+              {t.directMailBtn}
+            </a>
+
+            <a
+              href="#rfq"
+              class="footer-rfq-trigger block w-full text-center py-2.5 bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.99] text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded-xs transition-all shadow-md shadow-[#EA580C]/25"
+            >
+              {t.quickRfqBtn}
+            </a>
+          </div>
+
+          <div class="text-[9.5px] font-mono text-white/55 flex items-center justify-between pt-0.5">
             <span>Dongguan, Guangdong, CN</span>
-            <span class="text-slate-200 font-bold">Yantian FOB / DDP</span>
+            <span class="text-white/85 font-bold">Yantian FOB / DDP</span>
           </div>
         </div>
       </div>
 
     </div>
 
-    <!-- 4. 底部版权与合规条 -->
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10.5px] text-slate-400">
-      <p class="font-bold text-slate-300 tracking-wide text-center sm:text-left">
+    <!-- 4. 底部版权、合规条与回顶控制 -->
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10.5px] text-white/60">
+      <p class="font-bold text-white/80 tracking-wide text-center sm:text-left">
         {t.copyright}
       </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
         <a href={`${t.pathPrefix}/company/nda`} class="hover:text-[#EA580C] transition-colors">
           {t.nda}
         </a>
@@ -406,10 +526,52 @@ const companyLinks = [
         <a href={`${t.pathPrefix}/terms`} class="hover:text-[#EA580C] transition-colors">
           {t.terms}
         </a>
+        <span class="text-white/20 hidden sm:inline">|</span>
+        <button
+          type="button"
+          id="footer-back-to-top"
+          class="text-[#EA580C] hover:text-white font-bold tracking-wider uppercase transition-colors cursor-pointer"
+        >
+          {t.backToTop}
+        </button>
       </div>
     </div>
   </div>
 </footer>
+
+<style>
+  /* CNC 精密方向性拉丝金属肌理 */
+  .cnc-brushed-layer {
+    opacity: 0.45;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  /* 磨砂深钢玻璃控制台面板（带顶部 1px 受光高光边） */
+  .steel-panel {
+    background: linear-gradient(180deg, rgba(15, 43, 91, 0.58) 0%, rgba(8, 23, 53, 0.82) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      inset 0 1px 0 0 rgba(186, 230, 253, 0.18),
+      0 8px 24px -8px rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(4px);
+  }
+
+  /* 鼠标追踪金属镜面光斑 */
+  #footer-specular-light {
+    background: radial-gradient(
+      540px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(125, 211, 252, 0.13) 0%,
+      rgba(234, 88, 12, 0.05) 38%,
+      transparent 70%
+    );
+  }
+</style>
 
 <script>
   let footerClockInterval: ReturnType<typeof setInterval> | null = null;
@@ -470,6 +632,51 @@ const companyLinks = [
       footerClockInterval = setInterval(updateClocks, 1000);
     }
 
+    // 鼠标移动：1. 金属镜面漫反射追踪 + 2. 顶部 X 轴数控游标卡尺联动
+    const footerEl = document.getElementById('nxmolds-footer');
+    const specularEl = document.getElementById('footer-specular-light');
+    const xVernier = document.getElementById('footer-x-vernier');
+    const xCoord = document.getElementById('footer-x-coord');
+
+    if (footerEl) {
+      footerEl.onmousemove = (e: MouseEvent) => {
+        const rect = footerEl.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        if (specularEl) {
+          specularEl.style.setProperty('--mx', `${x}px`);
+          specularEl.style.setProperty('--my', `${y}px`);
+          specularEl.style.opacity = '1';
+        }
+
+        if (xVernier && xCoord && rect.width > 0) {
+          const ratio = Math.max(0.05, Math.min(0.95, x / rect.width));
+          xVernier.style.left = `${(ratio * 100).toFixed(2)}%`;
+          xCoord.textContent = (ratio * 850).toFixed(2).padStart(6, '0');
+        }
+      };
+
+      footerEl.onmouseleave = () => {
+        if (specularEl) {
+          specularEl.style.opacity = '0';
+        }
+      };
+    }
+
+    // 快捷选材动态更新直发邮件主题与正文
+    const resinSelect = document.getElementById('footer-quick-resin') as HTMLSelectElement | null;
+    const directMailto = document.getElementById('footer-direct-mailto') as HTMLAnchorElement | null;
+    if (resinSelect && directMailto) {
+      resinSelect.onchange = () => {
+        const resin = resinSelect.value;
+        const subject = `[RFQ - ${resin}] Custom Injection Molding & Tooling Quote - NXMOLDS`;
+        const body = `Hi Leo,\n\nWe are looking for a tooling & injection molding quote from NXMOLDS:\n- Target Resin: ${resin}\n- Estimated Quantity: \n- Target Delivery (FOB Yantian / DDP): \n\n(3D STEP/IGES file attached)\n\nBest regards,`;
+        directMailto.href = `mailto:leo@nxmolds.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      };
+    }
+
+    // 一键复制邮箱
     const copyBtn = document.getElementById('copy-footer-email');
     if (copyBtn) {
       copyBtn.onclick = async () => {
@@ -491,6 +698,7 @@ const companyLinks = [
       };
     }
 
+    // 快捷唤醒 RFQ 弹窗
     document.querySelectorAll('.footer-rfq-trigger').forEach((btn) => {
       (btn as HTMLElement).onclick = (e: Event) => {
         if (typeof (window as any).NEXMOLD_OPEN_LEAD_MODAL === 'function') {
@@ -499,6 +707,14 @@ const companyLinks = [
         }
       };
     });
+
+    // 平滑回顶
+    const backToTopBtn = document.getElementById('footer-back-to-top');
+    if (backToTopBtn) {
+      backToTopBtn.onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    }
   }
 
   initFooterLogic();
