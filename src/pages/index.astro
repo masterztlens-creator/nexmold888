@@ -23,8 +23,8 @@ export interface Props {
 const { lang = 'en' } = Astro.props;
 const location = 'North America & Europe';
 
-// ⚡️ 动态对齐主域名与品牌配置（与 nxmolds.com 严格一致）
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://nxmolds.com';
+// ⚡️ 强制对齐主域名与品牌配置（nxmolds.com）
+const siteUrl = 'https://nxmolds.com';
 const brandName = 'NXMOLDS';
 const contactEmail = 'leo@nxmolds.com';
 const logoUrl = `${siteUrl}/logo-nxmolds.png`;
@@ -47,7 +47,7 @@ import InsightsAndPlatform from '../components/InsightsAndPlatform.astro'; // �
 import HowToWorkWithUs from '../components/HowToWorkWithUs.astro';       // 🤝 屏 9：4步合作流程
 import Testimonials from '../components/Testimonials.astro';             // 🟢 屏 10：Trustpilot 第三方评价背书
 import GlobalPresence from '../components/GlobalPresence.astro';         // 🌐 屏 11：全球交付与工厂实力指标
-import TrustAndRFQ from '../components/TrustAndRFQ.astro';               // ⚡️ 屏 12：终极 RFQ 控制台
+import TrustAndRFQ from '../components/TrustAndRFQ.astro';               // ⚡️ 屏 12：终极 RFQ 询盘控制台
 import EcosystemFooter from '../components/EcosystemFooter.astro';
 import LeadModal from '../components/LeadModal.astro';
 import QuickRFQ from '../components/QuickRFQ.astro';
@@ -184,7 +184,7 @@ const schemaData = {
 };
 ---
 
-<MainLayout title={title} description={description} lang={lang} location={location}>
+<MainLayout title={title} description={description} canonical={`${siteUrl}/`} lang={lang} location={location}>
   <!-- 🤖 注入 GEO / SEO 实体结构化标签 (不显示在前端，专门供 AI/Search 爬虫抓取) -->
   <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
 
@@ -225,11 +225,11 @@ const schemaData = {
     </div>
   </aside>
 
-  <!-- 🎯 Header 顶部导航栏 (请确保 Header.astro 内部 Logo 图片与文字已更新为 NXMOLDS) -->
+  <!-- 🎯 Header 顶部导航栏 -->
   <Header lang={lang} />
 
-  <!-- 🎯 主业务视角与结构层级（12 屏全量保留） -->
-  <main class="bg-white text-[#0F2B5B] lg:pl-[100px] relative">
+  <!-- 🎯 主业务视角与结构层级（12 屏全量保留，避免嵌套 <main>） -->
+  <div class="bg-white text-[#0F2B5B] lg:pl-[100px] relative">
     <!-- 1. 第一屏：Hero (转询盘钩子 + 品牌信任墙) -->
     <Hero lang={lang} location={location} />
 
@@ -265,7 +265,7 @@ const schemaData = {
 
     <!-- ⚡️ 12. 第十二屏：终极 RFQ 询盘控制台 -->
     <TrustAndRFQ lang={lang} />
-  </main>
+  </div>
 
   <!-- ⚡️ 生态页脚：传入 hideCadBanner={true} 隐藏顶部 Banner，彻底消除撞车与重复卡片 -->
   <EcosystemFooter lang={lang} hideCadBanner={true} />
