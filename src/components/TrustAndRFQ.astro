@@ -1,8 +1,8 @@
 ---
 /**
- * TrustAndRFQ.astro - 终极 RFQ 询盘控制台 (纯净白底 + Web3Forms 3D CAD 附件直连版)
- * 1. 背景：纯净白底 (#FFFFFF)，与深蓝页脚 (#081735) 形成清晰明暗分界
- * 2. 收单：原生接入 Web3Forms API (multipart/form-data)，直接接收 3D CAD 文件并发送至 leo@nxmolds.com
+ * TrustAndRFQ.astro - 第十二屏：NXMOLDS 终极 RFQ 询盘控制台
+ * 1. 背景：纯净白底 (#FFFFFF)，与深蓝页脚形成清晰明暗分界
+ * 2. 收单：原生接入 Web3Forms API (multipart/form-data)，发送至 leo@nxmolds.com
  * 3. 安全：内置单文件体积校验 (5MB 阈值提醒) + 蜜罐防垃圾机器人字段 (botcheck)
  */
 
@@ -13,7 +13,6 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const contactEmail = 'leo@nxmolds.com';
 
-// ⚡️ 绑定 leo@nxmolds.com 的 Web3Forms Access Key
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || 'a753122b-1a26-4a6f-a1b6-66d97fedcbb9';
 
 const i18n: Record<string, any> = {
@@ -28,10 +27,16 @@ const i18n: Record<string, any> = {
 
     form_title: "3D CAD UPLOAD & RFQ CONSOLE",
     f_name: "FULL NAME *",
+    f_name_ph: "e.g. Alex Wright",
     f_email: "WORK EMAIL *",
+    f_email_ph: "alex@company.com",
     f_company: "COMPANY NAME",
+    f_company_ph: "e.g. NexDynamics Inc.",
     f_material: "PREFERRED RESIN / MATERIAL",
+    f_material_ph: "e.g. GPPS, ABS, PC, PA66+30%GF, PEEK",
     f_quantity: "ESTIMATED QUANTITY",
+    f_quantity_ph: "e.g. 500 pcs (Prototype) or 50,000 pcs (Mass Production)",
+    f_attach_label: "ATTACH 3D CAD FILE (STEP, IGES, X_T)",
     f_upload_title: "DRAG & DROP 3D CAD FILE HERE, OR CLICK TO BROWSE",
     f_upload_sub: "Strictly encrypted. Supports .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP (Max 5MB online; larger files email directly)",
     f_btn: "SUBMIT CAD FOR FREE DFM REVIEW →",
@@ -51,10 +56,16 @@ const i18n: Record<string, any> = {
 
     form_title: "3D-CAD-UPLOAD & ANGEBOTS-KONSOLE",
     f_name: "VOLLSTÄNDIGER NAME *",
+    f_name_ph: "z.B. Markus Becker",
     f_email: "GESCHÄFTLICHE E-MAIL *",
+    f_email_ph: "m.becker@firma.de",
     f_company: "FIRMENNAME",
+    f_company_ph: "z.B. Becker Technik GmbH",
     f_material: "BEVORZUGTER KUNSTSTOFF",
+    f_material_ph: "z.B. GPPS, ABS, PC, PA66+30%GF, PEEK",
     f_quantity: "GESCHÄTZTE STÜCKZAHL",
+    f_quantity_ph: "z.B. 500 Stück (Muster) oder 50.000 Stück (Serie)",
+    f_attach_label: "3D-CAD-DATEI ANHÄNGEN (STEP, IGES, X_T)",
     f_upload_title: "3D-CAD-DATEI HIERHER ZIEHEN ODER DURCHSUCHEN",
     f_upload_sub: "Streng verschlüsselt. Unterstützt .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP (Max. 5MB)",
     f_btn: "CAD FÜR KOSTENLOSES DFM EINREICHEN →",
@@ -74,10 +85,16 @@ const i18n: Record<string, any> = {
 
     form_title: "CONSOLE DE DÉPÔT CAD 3D & DEVIS",
     f_name: "NOM COMPLET *",
+    f_name_ph: "ex. Jean-Pierre Laurent",
     f_email: "E-MAIL PROFESSIONNEL *",
+    f_email_ph: "jp.laurent@entreprise.fr",
     f_company: "NOM DE L'ENTREPRISE",
+    f_company_ph: "ex. Laurent Industrie SAS",
     f_material: "MATÉRIAU SOUHAITÉ",
+    f_material_ph: "ex. GPPS, ABS, PC, PA66+30%GF, PEEK",
     f_quantity: "QUANTITÉ ESTIMÉE",
+    f_quantity_ph: "ex. 500 pcs (Prototype) ou 50 000 pcs (Série)",
+    f_attach_label: "JOINDRE UN FICHIER CAD 3D (STEP, IGES, X_T)",
     f_upload_title: "GLISSER-DÉPOSER LE FICHIER CAD 3D ICI, OU PARCOURIR",
     f_upload_sub: "Strictement chiffré. Formats .STEP, .STP, .IGES, .X_T, .SLDPRT, .ZIP (Max 5 Mo)",
     f_btn: "ENVOYER CAD POUR ÉTUDE DFM GRATUITE →",
@@ -91,7 +108,7 @@ const i18n: Record<string, any> = {
 const t = i18n[lang] || i18n.en;
 ---
 
-<section class="bg-white text-[#0F2B5B] py-24 sm:py-28 border-t border-[#0F2B5B]/15 relative overflow-hidden select-none" id="rfq">
+<section class="bg-white text-[#0F2B5B] py-24 sm:py-28 border-t border-[#0F2B5B]/15 relative overflow-hidden" id="rfq">
   <div class="max-w-[1100px] mx-auto px-[clamp(1.5rem,5vw,4rem)] relative z-10">
     
     <!-- 1. 居中大标题区 -->
@@ -161,7 +178,6 @@ const t = i18n[lang] || i18n.en;
         enctype="multipart/form-data"
         class="space-y-6"
       >
-        <!-- Web3Forms 核心路由与邮件标头隐藏域 -->
         <input type="hidden" name="access_key" value={web3formsKey} />
         <input type="hidden" name="from_name" value="NXMOLDS Website RFQ" />
         <input type="hidden" name="subject" value="[New RFQ] Plastic Injection Molding & Tooling Inquiry - nxmolds.com" />
@@ -170,27 +186,29 @@ const t = i18n[lang] || i18n.en;
         <!-- 姓名与邮箱 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
+            <label for="rfq-name" class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
               {t.f_name}
             </label>
             <input 
+              id="rfq-name"
               type="text" 
               name="name" 
               required 
-              placeholder="e.g. Alex Wright"
+              placeholder={t.f_name_ph}
               class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
             />
           </div>
 
           <div>
-            <label class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
+            <label for="rfq-email" class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
               {t.f_email}
             </label>
             <input 
+              id="rfq-email"
               type="email" 
               name="email" 
               required 
-              placeholder="alex@company.com"
+              placeholder={t.f_email_ph}
               class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
             />
           </div>
@@ -199,25 +217,27 @@ const t = i18n[lang] || i18n.en;
         <!-- 公司与材料选择 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
+            <label for="rfq-company" class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
               {t.f_company}
             </label>
             <input 
+              id="rfq-company"
               type="text" 
               name="company" 
-              placeholder="e.g. NexDynamics Inc."
+              placeholder={t.f_company_ph}
               class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
             />
           </div>
 
           <div>
-            <label class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
+            <label for="rfq-material" class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
               {t.f_material}
             </label>
             <input 
+              id="rfq-material"
               type="text" 
               name="material" 
-              placeholder="e.g. GPPS, ABS, PC, PA66+30%GF, PEEK"
+              placeholder={t.f_material_ph}
               class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
             />
           </div>
@@ -225,22 +245,23 @@ const t = i18n[lang] || i18n.en;
 
         <!-- 估算数量 -->
         <div>
-          <label class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
+          <label for="rfq-quantity" class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
             {t.f_quantity}
           </label>
           <input 
+            id="rfq-quantity"
             type="text" 
             name="quantity" 
-            placeholder="e.g. 500 pcs (Prototype) or 50,000 pcs (Mass Production)"
+            placeholder={t.f_quantity_ph}
             class="w-full bg-white border-2 border-[#0F2B5B]/20 rounded-xs px-4 py-3.5 text-xs font-sans font-medium text-[#0F2B5B] focus:border-[#EA580C] focus:outline-none transition-all"
           />
         </div>
 
-        <!-- 巨幅 3D CAD 文件拖拽“磁吸”框 -->
+        <!-- 3D CAD 文件拖拽框 -->
         <div>
-          <label class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
-            ATTACH 3D CAD FILE (STEP, IGES, X_T)
-          </label>
+          <span class="block font-mono text-[11px] font-black uppercase text-[#0F2B5B] mb-2 tracking-wide">
+            {t.f_attach_label}
+          </span>
           
           <label 
             id="drop-zone"
@@ -270,7 +291,7 @@ const t = i18n[lang] || i18n.en;
           </label>
         </div>
 
-        <!-- 高亮橙色提交按钮 -->
+        <!-- 提交按钮 -->
         <div class="pt-4">
           <button 
             type="submit"
@@ -292,7 +313,7 @@ const t = i18n[lang] || i18n.en;
   </div>
 </section>
 
-<script define:vars={{ contactEmail, submittingLabel: t.f_submitting }}>
+<script define:vars={{ contactEmail, submittingLabel: t.f_submitting, defaultUploadTitle: t.f_upload_title, defaultUploadSub: t.f_upload_sub }}>
   function initRFQForm() {
     const form = document.getElementById('rfq-form');
     const submitBtn = document.getElementById('submit-btn');
@@ -304,7 +325,15 @@ const t = i18n[lang] || i18n.en;
 
     if (!form || !fileInput || !dropZone || !fileTitle || !fileSub) return;
 
-    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB Web3Forms attachment limit
+    const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+    const resetFileDisplay = () => {
+      fileTitle.textContent = defaultUploadTitle;
+      fileTitle.style.color = '';
+      fileSub.textContent = defaultUploadSub;
+      dropZone.style.borderColor = '';
+      dropZone.style.backgroundColor = '';
+    };
 
     const updateFileDisplay = (files) => {
       if (files && files.length > 0) {
@@ -314,6 +343,7 @@ const t = i18n[lang] || i18n.en;
         if (file.size > MAX_FILE_SIZE) {
           alert(`File size (${fileSizeMB} MB) exceeds the 5MB web upload limit. Please email large CAD assemblies directly to ${contactEmail}.`);
           fileInput.value = '';
+          resetFileDisplay();
           return;
         }
 
@@ -378,6 +408,7 @@ const t = i18n[lang] || i18n.en;
 
         if (response.ok && result.success) {
           form.reset();
+          resetFileDisplay();
           form.classList.add('hidden');
           if (successMsg) successMsg.classList.remove('hidden');
         } else {
