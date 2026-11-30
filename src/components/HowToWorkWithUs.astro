@@ -1,9 +1,8 @@
 ---
 /**
- * HowToWorkWithUs.astro - 4 步极速合作流程 (工业控制台色调与字形满载版)
- * 1. 色调升级：钛白 (#FAFAFA) 底衬 + 强对比工业深蓝 (#0F2B5B) 边框骨架 + 亮橙 (#EA580C) 激活点
- * 2. 字体升级：主标题 1:1 对齐强粗斜体 (font-[1000] font-sans italic uppercase tracking-tighter)
- * 3. 细节满载：等宽 Mono 字体数显角标 + 工业微网格底纹 + 强实体边界
+ * HowToWorkWithUs.astro - 第九屏：NXMOLDS 4 步合作流程
+ * 1. 色调：钛白 (#FAFAFA) 底衬 + 工业深蓝 (#0F2B5B) 边框 + 工业橙 (#EA580C) 激活点
+ * 2. 字体：主标题 1:1 对齐强粗斜体 (font-[1000] font-sans italic uppercase tracking-tighter)
  */
 
 interface Props {
@@ -50,15 +49,34 @@ const i18n: Record<string, any> = {
     step4_desc: "T1-Muster oder Serienbauteile werden per CMM geprüft und schnell geliefert.",
 
     cta_btn: "PROJEKT JETZT STARTEN →"
+  },
+  fr: {
+    badge: "PROCESSUS TRANSPARENT",
+    title: "COMMENT COLLABORER AVEC NOUS",
+    subtitle: "Du téléchargement CAO 3D à l'outillage T1 rapide et à la production automatisée en quatre étapes fluides.",
+    
+    step1_title: "1. Télécharger le fichier CAO 3D",
+    step1_desc: "Sélectionnez le moulage ou l'outillage et importez votre modèle 3D (.STEP, .STP, .IGS).",
+
+    step2_title: "2. Recevoir DFM 24h & Devis",
+    step2_desc: "Notre équipe technique fournit une analyse de moulabilité, l'étude des seuils et un devis sous 24 heures.",
+
+    step3_title: "3. Outillage & Fabrication",
+    step3_desc: "Dès validation, l'usinage CNC du moule et le réglage des presses Haitian démarrent immédiatement.",
+
+    step4_title: "4. Contrôle Qualité & Expédition",
+    step4_desc: "Les échantillons T1 ou pièces de série sont contrôlés par MMT et expédiés en express aérien ou fret maritime DDP.",
+
+    cta_btn: "DÉMARRER VOTRE PROJET →"
   }
 };
 
 const t = i18n[lang] || i18n.en;
 ---
 
-<section class="bg-[#FAFAFA] text-[#0F2B5B] py-20 sm:py-24 border-b-2 border-[#0F2B5B]/15 relative select-none" id="how-it-works">
+<section class="bg-[#FAFAFA] text-[#0F2B5B] py-20 sm:py-24 border-b-2 border-[#0F2B5B]/15 relative" id="how-it-works">
   
-  <!-- 工厂微网格纹理底纹 (增加工业背景密度) -->
+  <!-- 工厂微网格纹理底纹 -->
   <div class="absolute inset-0 pointer-events-none opacity-[0.03]" 
        style="background-image: linear-gradient(#0F2B5B 1.5px, transparent 1.5px), linear-gradient(90deg, #0F2B5B 1.5px, transparent 1.5px); background-size: 40px 40px;"
        aria-hidden="true">
@@ -66,7 +84,7 @@ const t = i18n[lang] || i18n.en;
 
   <div class="max-w-[1650px] mx-auto px-4 sm:px-8 relative z-10">
     
-    <!-- 🎯 1. 强视觉对比主标题区 (font-[1000] font-sans italic uppercase) -->
+    <!-- 1. 主标题区 -->
     <div class="max-w-4xl mx-auto text-center mb-16 space-y-3">
       <div class="inline-flex items-center gap-2 bg-[#0F2B5B] text-white px-3.5 py-1 rounded-xs shadow-md">
         <span class="w-2 h-2 rounded-full bg-[#EA580C] animate-ping"></span>
@@ -84,10 +102,10 @@ const t = i18n[lang] || i18n.en;
       </p>
     </div>
 
-    <!-- ⚙️ 2. 4 列高密度数控卡片矩阵 -->
+    <!-- 2. 4 列流程卡片矩阵 -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
       
-      <!-- 🔷 步骤 1 -->
+      <!-- 步骤 1 -->
       <div class="bg-white p-6 sm:p-8 rounded-xl border-2 border-[#0F2B5B]/15 hover:border-[#EA580C] transition-all duration-300 shadow-md hover:shadow-xl group relative flex flex-col justify-between">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
@@ -113,7 +131,7 @@ const t = i18n[lang] || i18n.en;
         </div>
       </div>
 
-      <!-- 🔷 步骤 2 -->
+      <!-- 步骤 2 -->
       <div class="bg-white p-6 sm:p-8 rounded-xl border-2 border-[#0F2B5B]/15 hover:border-[#EA580C] transition-all duration-300 shadow-md hover:shadow-xl group relative flex flex-col justify-between">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
@@ -139,7 +157,7 @@ const t = i18n[lang] || i18n.en;
         </div>
       </div>
 
-      <!-- 🔷 步骤 3 -->
+      <!-- 步骤 3 -->
       <div class="bg-white p-6 sm:p-8 rounded-xl border-2 border-[#0F2B5B]/15 hover:border-[#EA580C] transition-all duration-300 shadow-md hover:shadow-xl group relative flex flex-col justify-between">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
@@ -165,7 +183,7 @@ const t = i18n[lang] || i18n.en;
         </div>
       </div>
 
-      <!-- 🔷 步骤 4 -->
+      <!-- 步骤 4 -->
       <div class="bg-white p-6 sm:p-8 rounded-xl border-2 border-[#0F2B5B]/15 hover:border-[#EA580C] transition-all duration-300 shadow-md hover:shadow-xl group relative flex flex-col justify-between">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
@@ -193,7 +211,7 @@ const t = i18n[lang] || i18n.en;
 
     </div>
 
-    <!-- 🚀 3. 居中 NEXMOLD 霸气亮橙 CTA 按钮 -->
+    <!-- 3. 居中 NXMOLDS CTA 按钮 -->
     <div class="text-center pt-2">
       <a 
         href="#rfq"
