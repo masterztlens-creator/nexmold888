@@ -1,11 +1,10 @@
 ---
 /**
- * EcosystemFooter.astro - NXMOLDS 旗舰级工业数字终端页脚 (V3.0 全维升级版)
- * 核心亮点：
- * 1. 顶部实时 X 轴数控游标卡尺分割轨 (鼠标左右移动实时显示 X 坐标 mm，与页面左侧游标正交呼应)
- * 2. CNC 方向性拉丝钢 + 3D 光照法线 VDI 3400 模具晒纹 + 鼠标动态金属反光三层物理材质
- * 3. 工程直连调度台：东莞/美东双时钟 + 实时班次状态 + 一键复制 leo@nxmolds.com + 一键生成标准询盘邮件
- * 4. 完整保留 NXMOLDS 品牌、EN / DE / FR 三语路由与全站 #081735 深蓝底座一致性
+ * EcosystemFooter.astro - NXMOLDS 工业数字终端页脚
+ * 1. 顶部实时 X 轴数控游标卡尺分割轨 (鼠标左右移动实时显示 X 坐标 mm)
+ * 2. CNC 拉丝钢 + VDI 3400 模具晒纹 + 鼠标动态金属反光层
+ * 3. 工程直连调度台：东莞/美东双时钟 + 实时班次状态 + 一键复制 leo@nxmolds.com + 一键生成询盘邮件
+ * 4. 完整保留 NXMOLDS 品牌、EN / DE / FR 三语路由与 #081735 深蓝底座
  */
 
 interface Props {
@@ -15,6 +14,11 @@ interface Props {
 
 const { lang = 'en', hideCadBanner = false } = Astro.props;
 const contactEmail = 'leo@nxmolds.com';
+
+interface NavLinkItem {
+  name: string;
+  href: string;
+}
 
 interface FooterTranslation {
   pathPrefix: string;
@@ -26,6 +30,9 @@ interface FooterTranslation {
   colServices: string;
   colCapabilities: string;
   colCompany: string;
+  serviceLinks: NavLinkItem[];
+  capabilityLinks: NavLinkItem[];
+  companyLinks: NavLinkItem[];
   deskTitle: string;
   hqLabel: string;
   usLabel: string;
@@ -57,6 +64,27 @@ const i18n: Record<string, FooterTranslation> = {
     colServices: '01 // MANUFACTURING',
     colCapabilities: '02 // ENGINEERING & RESINS',
     colCompany: '03 // FACILITY & LOGISTICS',
+    serviceLinks: [
+      { name: 'Rapid Prototype Tooling (T1 7–14d)', href: '/services/rapid-tooling' },
+      { name: 'Production Steel Molds (P20 / H13 / S136)', href: '/services/production-tooling' },
+      { name: 'Low-to-Mid Volume OEM Molding', href: '/services/low-volume-molding' },
+      { name: 'Insert Molding & 2K Overmolding', href: '/services/overmolding' },
+      { name: 'Ultrasonic Welding & Assembly', href: '/services/ultrasonic-welding' },
+    ],
+    capabilityLinks: [
+      { name: '180+ Polymer Resin Database', href: '/materials' },
+      { name: 'Free 24h DFM & Moldflow Analysis', href: '/services/dfm-engineering' },
+      { name: 'Resin Shrinkage Calculator', href: '/knowledge-hub/calculators-tools/shrinkage-calculator' },
+      { name: 'Clamp Tonnage Calculator', href: '/knowledge-hub/calculators-tools/clamp-tonnage-calculator' },
+      { name: 'DFM Wall Thickness & Draft Rules', href: '/knowledge-hub/dfm-tolerances/wall-thickness' },
+    ],
+    companyLinks: [
+      { name: 'Dongguan Facility & 90T–1200T Fleet', href: '/company/factory-floor' },
+      { name: 'In-House CNC & EDM Toolroom', href: '/company/toolroom' },
+      { name: 'Zeiss CMM & ISO 2768-m Metrology', href: '/company/quality-control' },
+      { name: 'Yantian Port DDP Ocean Freight', href: '/company/ddp-customs' },
+      { name: 'Industry Applications Matrix', href: '/industries' },
+    ],
     deskTitle: 'ENGINEERING DISPATCH DESK',
     hqLabel: 'DONGGUAN PLANT (CST)',
     usLabel: 'US EASTERN (EST)',
@@ -91,6 +119,27 @@ const i18n: Record<string, FooterTranslation> = {
     colServices: '01 // FERTIGUNG',
     colCapabilities: '02 // ENGINEERING & HARZE',
     colCompany: '03 // WERK & LOGISTIK',
+    serviceLinks: [
+      { name: 'Schnellwerkzeuge (T1 7–14 Tage)', href: '/de/services/rapid-tooling' },
+      { name: 'Serienformen (P20 / H13 / S136)', href: '/de/services/production-tooling' },
+      { name: 'Klein- & Mittelserien-Spritzguss', href: '/de/services/low-volume-molding' },
+      { name: 'Einlegeguss & 2K-Spritzguss', href: '/de/services/overmolding' },
+      { name: 'Ultraschallschweißen & Montage', href: '/de/services/ultrasonic-welding' },
+    ],
+    capabilityLinks: [
+      { name: '180+ Kunststoff-Datenbank', href: '/de/materials' },
+      { name: 'Kostenlose 24h DFM & Moldflow', href: '/de/services/dfm-engineering' },
+      { name: 'Schwindungs-Rechner', href: '/de/knowledge-hub/calculators-tools/shrinkage-calculator' },
+      { name: 'Schließkraft-Rechner', href: '/de/knowledge-hub/calculators-tools/clamp-tonnage-calculator' },
+      { name: 'DFM Wandstärke & Entformung', href: '/de/knowledge-hub/dfm-tolerances/wall-thickness' },
+    ],
+    companyLinks: [
+      { name: 'Werk Dongguan & 90T–1200T Park', href: '/de/company/factory-floor' },
+      { name: 'Eigener CNC- & EDM-Formenbau', href: '/de/company/toolroom' },
+      { name: 'Zeiss KMG & ISO 2768-m Prüfung', href: '/de/company/quality-control' },
+      { name: 'Yantian DDP-Seefracht', href: '/de/company/ddp-customs' },
+      { name: 'Branchenübersicht', href: '/de/industries' },
+    ],
     deskTitle: 'INGENIEUR-LEITSTAND',
     hqLabel: 'WERK DONGGUAN (CST)',
     usLabel: 'US OSTKÜSTE (EST)',
@@ -125,6 +174,27 @@ const i18n: Record<string, FooterTranslation> = {
     colServices: '01 // FABRICATION',
     colCapabilities: '02 // INGÉNIERIE & RÉSINES',
     colCompany: '03 // USINE & LOGISTIQUE',
+    serviceLinks: [
+      { name: 'Outillage Rapide (T1 7–14j)', href: '/fr/services/rapid-tooling' },
+      { name: 'Moules Acier Série (P20 / H13 / S136)', href: '/fr/services/production-tooling' },
+      { name: 'Injection Petites & Moyennes Séries', href: '/fr/services/low-volume-molding' },
+      { name: 'Moulage Inserts & Surmoulage 2K', href: '/fr/services/overmolding' },
+      { name: 'Soudage Ultrasons & Assemblage', href: '/fr/services/ultrasonic-welding' },
+    ],
+    capabilityLinks: [
+      { name: 'Base de 180+ Résines Polymères', href: '/fr/materials' },
+      { name: 'DFM & Moldflow Gratuits 24h', href: '/fr/services/dfm-engineering' },
+      { name: 'Calculateur de Retrait Matière', href: '/fr/knowledge-hub/calculators-tools/shrinkage-calculator' },
+      { name: 'Calculateur de Force de Fermeture', href: '/fr/knowledge-hub/calculators-tools/clamp-tonnage-calculator' },
+      { name: 'Règles DFM Épaisseur & Dépouille', href: '/fr/knowledge-hub/dfm-tolerances/wall-thickness' },
+    ],
+    companyLinks: [
+      { name: 'Usine Dongguan & Parc 90T–1200T', href: '/fr/company/factory-floor' },
+      { name: 'Atelier Outillage CNC & EDM', href: '/fr/company/toolroom' },
+      { name: 'Métrologie MMT Zeiss & ISO 2768-m', href: '/fr/company/quality-control' },
+      { name: 'Fret Maritime DDP Yantian', href: '/fr/company/ddp-customs' },
+      { name: 'Secteurs d’Application', href: '/fr/industries' },
+    ],
     deskTitle: 'BUREAU TECHNIQUE DIRECT',
     hqLabel: 'USINE DONGGUAN (CST)',
     usLabel: 'CÔTE EST US (EST)',
@@ -151,51 +221,25 @@ const i18n: Record<string, FooterTranslation> = {
 };
 
 const t = i18n[lang] || i18n.en;
-
-const serviceLinks = [
-  { name: 'Rapid Prototype Tooling (T1 7–14d)', href: `${t.pathPrefix}/services/rapid-tooling` },
-  { name: 'Production Steel Molds (P20 / H13 / S136)', href: `${t.pathPrefix}/services/production-tooling` },
-  { name: 'Low-to-Mid Volume OEM Molding', href: `${t.pathPrefix}/services/low-volume-molding` },
-  { name: 'Insert Molding & 2K Overmolding', href: `${t.pathPrefix}/services/overmolding` },
-  { name: 'Ultrasonic Welding & Assembly', href: `${t.pathPrefix}/services/ultrasonic-welding` },
-];
-
-const capabilityLinks = [
-  { name: '180+ Polymer Resin Database', href: `${t.pathPrefix}/materials` },
-  { name: 'Free 24h DFM & Moldflow Analysis', href: `${t.pathPrefix}/services/dfm-engineering` },
-  { name: 'Resin Shrinkage Calculator', href: `${t.pathPrefix}/knowledge-hub/calculators-tools/shrinkage-calculator` },
-  { name: 'Clamp Tonnage Calculator', href: `${t.pathPrefix}/knowledge-hub/calculators-tools/clamp-tonnage-calculator` },
-  { name: 'DFM Wall Thickness & Draft Rules', href: `${t.pathPrefix}/knowledge-hub/dfm-tolerances/wall-thickness` },
-];
-
-const companyLinks = [
-  { name: 'Dongguan Facility & 90T–1200T Fleet', href: `${t.pathPrefix}/company/factory-floor` },
-  { name: 'In-House CNC & EDM Toolroom', href: `${t.pathPrefix}/company/toolroom` },
-  { name: 'Zeiss CMM & ISO 2768-m Metrology', href: `${t.pathPrefix}/company/quality-control` },
-  { name: 'Yantian Port DDP Ocean Freight', href: `${t.pathPrefix}/company/ddp-customs` },
-  { name: 'Industry Applications Matrix', href: `${t.pathPrefix}/industries` },
-];
 ---
 
 <footer
   id="nxmolds-footer"
-  class="footer-steel-casing bg-[#081735] text-white border-t border-white/20 relative overflow-hidden select-none"
+  class="footer-steel-casing bg-[#081735] text-white border-t border-white/20 relative overflow-hidden"
   aria-label="NXMOLDS Footer"
 >
-  <!-- 0. 顶部精密数控游标卡尺分割轨（实时追踪鼠标 X 轴位置） -->
+  <!-- 0. 顶部精密数控游标卡尺分割轨 -->
   <div class="w-full h-8 bg-[#050F24] border-b border-white/15 relative overflow-hidden flex items-center justify-between px-4 sm:px-6 lg:px-10 z-20" aria-hidden="true">
     <div class="flex items-center gap-2 font-mono text-[9.5px] font-bold tracking-[0.18em] text-white/60 uppercase">
       <span class="w-2 h-2 bg-[#EA580C]"></span>
       <span>NXMOLDS // MOLD BASE DATUM</span>
     </div>
 
-    <!-- 游标刻度轨 -->
     <div class="hidden md:block flex-1 mx-8 h-full relative">
       <div
         class="w-full h-2.5 mt-2.5 opacity-30"
         style="background-image: repeating-linear-gradient(90deg, #93c5fd 0px, #93c5fd 1px, transparent 1px, transparent 14px);"
       ></div>
-      <!-- 实时跟随游标滑块 -->
       <div
         id="footer-x-vernier"
         class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-1.5 pointer-events-none transition-transform duration-75"
@@ -215,7 +259,7 @@ const companyLinks = [
   <!-- 1. CNC 精密方向性拉丝金属肌理层 -->
   <div class="cnc-brushed-layer pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-  <!-- 2. 3D 光照法线模具型腔晒纹 (VDI 3400 / Mold-Tech 蚀刻咬花凹凸质感) -->
+  <!-- 2. 3D 光照法线模具型腔晒纹 -->
   <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.26]" aria-hidden="true">
     <defs>
       <filter id="mold-etch-vdi" x="0%" y="0%" width="100%" height="100%">
@@ -243,21 +287,21 @@ const companyLinks = [
     <rect width="100%" height="100%" fill="url(#mold-cavity-tile)" />
   </svg>
 
-  <!-- 3. 鼠标实时动态金属镜面反光追踪层 (Specular Sheen) -->
+  <!-- 3. 鼠标实时动态金属镜面反光追踪层 -->
   <div
     id="footer-specular-light"
     class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
     aria-hidden="true"
   ></div>
 
-  <!-- 4. 模具钢板边缘重工业立体压暗暗角 -->
+  <!-- 4. 模具钢板边缘压暗暗角 -->
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_65%_at_50%_0%,rgba(30,64,175,0.22),rgba(4,12,30,0.72)_85%)]"
     aria-hidden="true"
   ></div>
 
   <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 sm:pt-12 pb-8 relative z-10">
-    <!-- 1. 可选 CAD 转化横幅（仅在无独立 #rfq 区块的内页开启） -->
+    <!-- 1. 可选 CAD 转化横幅 -->
     {!hideCadBanner && (
       <div class="mb-10 steel-panel border-l-4 border-l-[#EA580C] p-6 sm:p-8 rounded-xs">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -305,10 +349,10 @@ const companyLinks = [
       ))}
     </div>
 
-    <!-- 3. 主体 12 栅格布局：左侧品牌与保障 (4列) + 中间站点导航 (5列) + 右侧工程调度台 (3列) -->
+    <!-- 3. 主体 12 栅格布局 -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
       
-      <!-- 左侧：NXMOLDS 品牌几何标识 + 工厂定位 + 核心保障 (4列) -->
+      <!-- 左侧：NXMOLDS 品牌标识 + 工厂定位 + 核心保障 (4列) -->
       <div class="lg:col-span-4 space-y-5 pr-0 lg:pr-4">
         <a
           href={t.pathPrefix || '/'}
@@ -358,7 +402,7 @@ const companyLinks = [
             {t.colServices}
           </h3>
           <ul class="space-y-2.5 text-xs text-white/75">
-            {serviceLinks.map((item) => (
+            {t.serviceLinks.map((item) => (
               <li>
                 <a
                   href={item.href}
@@ -377,7 +421,7 @@ const companyLinks = [
             {t.colCapabilities}
           </h3>
           <ul class="space-y-2.5 text-xs text-white/75">
-            {capabilityLinks.map((item) => (
+            {t.capabilityLinks.map((item) => (
               <li>
                 <a
                   href={item.href}
@@ -396,7 +440,7 @@ const companyLinks = [
             {t.colCompany}
           </h3>
           <ul class="space-y-2.5 text-xs text-white/75">
-            {companyLinks.map((item) => (
+            {t.companyLinks.map((item) => (
               <li>
                 <a
                   href={item.href}
@@ -411,7 +455,7 @@ const companyLinks = [
         </div>
       </div>
 
-      <!-- 右侧：工程调度台 + 动态班次 + 一键复制邮箱 + 一键生成询盘邮件 (3列) -->
+      <!-- 右侧：工程调度台 (3列) -->
       <div class="lg:col-span-3">
         <div class="steel-panel border-t-2 border-t-[#EA580C] p-4 rounded-xs space-y-3.5">
           <div class="flex items-center justify-between border-b border-white/10 pb-2">
@@ -540,7 +584,6 @@ const companyLinks = [
 </footer>
 
 <style>
-  /* CNC 精密方向性拉丝金属肌理 */
   .cnc-brushed-layer {
     opacity: 0.45;
     background-image: repeating-linear-gradient(
@@ -552,7 +595,6 @@ const companyLinks = [
     );
   }
 
-  /* 磨砂深钢玻璃控制台面板（带顶部 1px 受光高光边） */
   .steel-panel {
     background: linear-gradient(180deg, rgba(15, 43, 91, 0.58) 0%, rgba(8, 23, 53, 0.82) 100%);
     border: 1px solid rgba(255, 255, 255, 0.13);
@@ -562,7 +604,6 @@ const companyLinks = [
     backdrop-filter: blur(4px);
   }
 
-  /* 鼠标追踪金属镜面光斑 */
   #footer-specular-light {
     background: radial-gradient(
       540px circle at var(--mx, 50%) var(--my, 50%),
@@ -632,7 +673,6 @@ const companyLinks = [
       footerClockInterval = setInterval(updateClocks, 1000);
     }
 
-    // 鼠标移动：1. 金属镜面漫反射追踪 + 2. 顶部 X 轴数控游标卡尺联动
     const footerEl = document.getElementById('nxmolds-footer');
     const specularEl = document.getElementById('footer-specular-light');
     const xVernier = document.getElementById('footer-x-vernier');
@@ -664,7 +704,6 @@ const companyLinks = [
       };
     }
 
-    // 快捷选材动态更新直发邮件主题与正文
     const resinSelect = document.getElementById('footer-quick-resin') as HTMLSelectElement | null;
     const directMailto = document.getElementById('footer-direct-mailto') as HTMLAnchorElement | null;
     if (resinSelect && directMailto) {
@@ -676,7 +715,6 @@ const companyLinks = [
       };
     }
 
-    // 一键复制邮箱
     const copyBtn = document.getElementById('copy-footer-email');
     if (copyBtn) {
       copyBtn.onclick = async () => {
@@ -698,17 +736,16 @@ const companyLinks = [
       };
     }
 
-    // 快捷唤醒 RFQ 弹窗
     document.querySelectorAll('.footer-rfq-trigger').forEach((btn) => {
       (btn as HTMLElement).onclick = (e: Event) => {
-        if (typeof (window as any).NEXMOLD_OPEN_LEAD_MODAL === 'function') {
+        const openModal = (window as any).NXMOLDS_OPEN_LEAD_MODAL || (window as any).NEXMOLD_OPEN_LEAD_MODAL;
+        if (typeof openModal === 'function') {
           e.preventDefault();
-          (window as any).NEXMOLD_OPEN_LEAD_MODAL({});
+          openModal({});
         }
       };
     });
 
-    // 平滑回顶
     const backToTopBtn = document.getElementById('footer-back-to-top');
     if (backToTopBtn) {
       backToTopBtn.onclick = () => {
