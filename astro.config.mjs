@@ -2,13 +2,22 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://nexmold.pages.dev',
+  site: 'https://nxmolds.com',
 
-  // NEXMOLD 当前采用纯静态输出
+  // NXMOLDS 当前采用纯静态输出
   output: 'static',
 
   integrations: [
-    sitemap(),
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en-US',
+          de: 'de-DE',
+          fr: 'fr-FR',
+        },
+      },
+    }),
   ],
 
   devToolbar: {
