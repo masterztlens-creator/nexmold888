@@ -9,8 +9,8 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 
-// ⚡️ 动态对齐主域名（默认兜底 https://nxmolds.com）
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://nxmolds.com';
+// ⚡️ 强制对齐主域名（https://nxmolds.com）
+const siteUrl = 'https://nxmolds.com';
 
 interface TranslationItem {
   services: string;
@@ -1471,7 +1471,6 @@ const schemaNavData = {
     const accordionBtns = document.querySelectorAll('.mobile-accordion-btn');
     const searchInput = document.getElementById('mobile-resin-search') as HTMLInputElement | null;
 
-    // 1. 移动端抽屉开关
     const closeMenu = () => {
       if (mobileOverlay) {
         mobileOverlay.classList.remove('opacity-100', 'pointer-events-auto');
@@ -1502,7 +1501,6 @@ const schemaNavData = {
     if (openBtn) openBtn.onclick = openMenu;
     if (closeBtn) closeBtn.onclick = closeMenu;
 
-    // 2. 移动端手风琴折叠
     accordionBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const content = btn.nextElementSibling as HTMLElement;
@@ -1517,7 +1515,6 @@ const schemaNavData = {
       });
     });
 
-    // 3. 移动端搜索树脂实时过滤
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         const query = (e.target as HTMLInputElement).value.toLowerCase().trim();
@@ -1529,7 +1526,6 @@ const schemaNavData = {
       });
     }
 
-    // 4. 转化漏斗预填与模态框唤醒
     const handleCtaClick = (e: Event) => {
       e.preventDefault();
       const target = e.currentTarget as HTMLElement;
@@ -1557,7 +1553,6 @@ const schemaNavData = {
       (cta as HTMLElement).onclick = handleCtaClick;
     });
 
-    // 为所有具有 data-resin 属性的链接绑定预填行为
     document.querySelectorAll('[data-resin]').forEach((el) => {
       el.addEventListener('click', () => {
         const resin = el.getAttribute('data-resin');
@@ -1567,14 +1562,12 @@ const schemaNavData = {
       });
     });
 
-    // 5. 键盘 Escape 关闭
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeMenu();
       }
     });
 
-    // 6. 滚动监听：向下滚动超过 80px 自动平滑隐藏下拉浮层防误触
     let lastScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
       if (Math.abs(window.scrollY - lastScrollY) > 80) {
@@ -1599,7 +1592,6 @@ const schemaNavData = {
     hyphens: auto;
   }
   
-  /* 强制实体白底与层叠阻尼 */
   .mega-menu-panel {
     background-color: #ffffff !important;
     transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
