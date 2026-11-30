@@ -2,10 +2,11 @@
 import '../../styles/global.css';
 
 /**
- * src/pages/services/index.astro - NEXMOLD 数字制造服务选型大厅 (量子辐射球控制台 + 精雕细琢工业报告看板)
+ * src/pages/services/index.astro - NXMOLDS 制造服务总览页
  */
 
 import Header from '../../components/Header.astro';
+import EcosystemFooter from '../../components/EcosystemFooter.astro';
 
 interface Props {
   lang?: 'en' | 'de' | 'fr';
@@ -13,26 +14,25 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 
-const pageTitle = "Online Manufacturing Services & Injection Capabilities | NEXMOLD";
-const pageDescription = "Explore NEXMOLD's 5-stage manufacturing pipeline via an immersive orbital node constellation and transparent engineering reports.";
-const canonicalUrl = "https://nxmold.com/services";
+const pageTitle = "Online Manufacturing Services & Injection Capabilities | NXMOLDS";
+const pageDescription = "Explore NXMOLDS 5-stage plastic injection molding and tooling capabilities from DFM and rapid tooling to 90T-1200T Haitian production and DDP shipping.";
+const canonicalUrl = "https://nxmolds.com/services";
 
-// 🔗 严格 1:1 映射顶栏 Header Mega Menu 的 5 列 25 项工艺
 const megaServiceColumns = [
   {
     step: "01",
     category: "ENGINEERING & DFM",
     slug: "dfm-engineering",
     badge: "PRE-PRODUCTION",
-    summary: "Upfront part geometry optimization, wall thickness mapping, and thermal rheology simulation before metal cutting.",
-    equipment: "Autodesk Moldflow Insight CAE Workstation",
+    summary: "Upfront part geometry optimization, wall thickness mapping, and moldflow review before cutting steel.",
+    equipment: "Moldflow CAE & CAD Review Workstation",
     metric: "24h SLA",
     items: [
       { name: "Free 24h Engineering DFM", desc: "Wall thickness, draft & gate analysis", href: "/services/dfm-moldflow" },
-      { name: "Moldflow Simulation (CAE)", desc: "Weld line, air trap & thermal warp check", href: "/services/moldflow-simulation" },
+      { name: "Moldflow Simulation (CAE)", desc: "Weld line, air trap & warp check", href: "/services/moldflow-simulation" },
       { name: "CAD Part Optimization", desc: "Sink mark elimination & rib design", href: "/services/cad-optimization" },
-      { name: "Scientific Molding DOE", desc: "Decoupled molding & process stability", href: "/services/scientific-molding" },
-      { name: "Tooling Cost Optimization", desc: "Cavity layout & cycle time reduction", href: "/services/cost-reduction" }
+      { name: "Scientific Molding DOE", desc: "Process stability & repeatable shots", href: "/services/scientific-molding" },
+      { name: "Tooling Cost Optimization", desc: "Cavity layout & cycle time review", href: "/services/cost-reduction" }
     ]
   },
   {
@@ -40,15 +40,15 @@ const megaServiceColumns = [
     category: "TOOLING & RAPID MOLDS",
     slug: "tooling",
     badge: "MOLD MAKING",
-    summary: "High-speed CNC and wire-EDM in-house toolroom delivering rapid prototype bridge molds to 1M+ shots production export molds.",
-    equipment: "Makino High-Speed CNC & Sodick Wire-EDM",
-    metric: "5-10 Days T1",
+    summary: "In-house CNC and wire-EDM toolroom delivering rapid T1 tooling to multi-cavity export molds.",
+    equipment: "High-Speed CNC & Wire-EDM Toolroom",
+    metric: "7-14 Days T1",
     items: [
-      { name: "Rapid Prototype Tooling", desc: "Bridge & rapid molds • T1 in 5-10 days", href: "/services/rapid-tooling" },
-      { name: "Production Tooling (Class 101/102)", desc: "Hardened S136 / H13 • 1M+ shots", href: "/services/production-tooling" },
-      { name: "Multi-Cavity Precision Molds", desc: "High cavitation with hot runner valve gates", href: "/services/multi-cavity-molds" },
-      { name: "Export Mold Building", desc: "DME / HASCO standard molds for US & EU", href: "/services/export-molds" },
-      { name: "Lifetime Tooling Guarantee", desc: "100% Free mold maintenance during production", href: "/services/mold-maintenance" }
+      { name: "Rapid Prototype Tooling", desc: "Bridge & rapid molds • T1 in 7-14 days", href: "/services/rapid-tooling" },
+      { name: "Production Tooling", desc: "P20 / H13 / S136 steel tooling", href: "/services/production-tooling" },
+      { name: "Multi-Cavity Precision Molds", desc: "Multi-cavity & hot runner tooling", href: "/services/multi-cavity-molds" },
+      { name: "Export Mold Building", desc: "Standard molds for US & EU buyers", href: "/services/export-molds" },
+      { name: "Tooling Maintenance", desc: "In-house mold upkeep & ECN support", href: "/services/mold-maintenance" }
     ]
   },
   {
@@ -56,15 +56,15 @@ const megaServiceColumns = [
     category: "INJECTION MOLDING",
     slug: "injection-molding",
     badge: "MASS PRODUCTION",
-    summary: "High-yield automated production cells equipped with 30+ Haitian servo presses (90T to 1200T) and robotic extraction.",
-    equipment: "Haitian Servo Fleet (90T - 1200T)",
+    summary: "Automated injection molding cells equipped with 30+ Haitian presses (90T to 1200T).",
+    equipment: "Haitian Press Fleet (90T - 1200T)",
     metric: "30+ Presses",
     items: [
       { name: "Low-Volume / Bridge Molding", desc: "100 to 10,000+ parts • Fast turnaround", href: "/services/low-volume-molding" },
-      { name: "High-Volume Production", desc: "90T-1200T fleet with 24/7 robotic cells", href: "/services/high-volume-molding" },
-      { name: "Custom Plastic Molding", desc: "Appliance housings, structural & rigid parts", href: "/services/custom-injection-molding" },
-      { name: "Insert & Threaded Molding", desc: "Brass bushings, stamped leads & encapsulation", href: "/services/insert-molding" },
-      { name: "Two-Shot (2K) & Overmolding", desc: "TPE/TPU soft touch grips & sealing perimeters", href: "/services/overmolding" }
+      { name: "High-Volume Production", desc: "90T-1200T fleet for OEM & container runs", href: "/services/high-volume-molding" },
+      { name: "Custom Plastic Molding", desc: "Appliance housings, tanks & structural parts", href: "/services/custom-injection-molding" },
+      { name: "Insert & Threaded Molding", desc: "Brass inserts & metal-to-plastic parts", href: "/services/insert-molding" },
+      { name: "Two-Shot (2K) & Overmolding", desc: "TPE/TPU overmolding & soft grips", href: "/services/overmolding" }
     ]
   },
   {
@@ -72,15 +72,15 @@ const megaServiceColumns = [
     category: "POST-PROCESSING & QC",
     slug: "post-processing",
     badge: "QUALITY ASSURANCE",
-    summary: "Secondary finishing operations, ultrasonic hermetic welding, and DIN 16742 metrology inspection using Zeiss CMM labs.",
-    equipment: "Zeiss CMM 3D Metrology & 15kHz Welders",
-    metric: "DIN 16742",
+    summary: "Secondary operations, ultrasonic welding, and Zeiss CMM dimensional inspection to ISO 2768-m / DIN 16742.",
+    equipment: "Zeiss CMM Metrology & Ultrasonic Welding",
+    metric: "ISO 2768-m",
     items: [
-      { name: "Ultrasonic Plastic Welding", desc: "Hermetic sealing for pressure tanks & shells", href: "/services/ultrasonic-welding" },
-      { name: "Brass Threaded Heat Staking", desc: "Thermal insert installation for M2-M8 nuts", href: "/services/heat-staking" },
+      { name: "Ultrasonic Plastic Welding", desc: "Sealing for water tanks & enclosures", href: "/services/ultrasonic-welding" },
+      { name: "Brass Threaded Heat Staking", desc: "Insert installation for plastic parts", href: "/services/heat-staking" },
       { name: "Surface Branding & Printing", desc: "Pad printing, silkscreen & laser marking", href: "/services/pad-printing" },
-      { name: "Zeiss CMM Inspection & FAI", desc: "Full dimensional reports to DIN 16742", href: "/services/cmm-inspection" },
-      { name: "Box-Build & Final Assembly", desc: "Turnkey mechanical packing & Amazon FBA", href: "/services/contract-assembly" }
+      { name: "Zeiss CMM Inspection & FAI", desc: "Dimensional checks & inspection logs", href: "/services/cmm-inspection" },
+      { name: "Box-Build & Final Assembly", desc: "Sub-assembly & export carton packing", href: "/services/contract-assembly" }
     ]
   },
   {
@@ -88,15 +88,15 @@ const megaServiceColumns = [
     category: "DONGGUAN PLANT",
     slug: "dongguan-plant",
     badge: "GLOBAL LOGISTICS",
-    summary: "Self-owned 8,000m² manufacturing facility in Dongguan, China with direct container access via Yantian ocean port.",
-    equipment: "8,000m² Facility & Yantian Port Staging",
-    metric: "Direct DDP",
+    summary: "10,000 m² facility in Dongguan, China with direct export shipping via Yantian port to US & EU.",
+    equipment: "10,000 m² Facility & Yantian Export",
+    metric: "FOB / DDP",
     items: [
-      { name: "Dongguan Plant Direct Base", desc: "Centralized toolroom & automated Haitian fleet", href: "/company/dongguan-plant" },
-      { name: "Zeiss CMM Metrology Center", desc: "Temperature-controlled 3D coordinate audit lab", href: "/company/quality-control" },
-      { name: "Turnkey DDP Ocean Logistics", desc: "Direct container freight from Yantian port", href: "/company/shipping-logistics" },
-      { name: "ISO 9001:2015 Plant Audit", desc: "Complete material traceability & CoC records", href: "/company/certifications" },
-      { name: "Amazon FBA & Retail Packaging", desc: "Custom carton, barcode labeling & drop test", href: "/company/fba-warehousing" }
+      { name: "Dongguan Plant Direct Base", desc: "Toolroom & 90T-1200T Haitian fleet", href: "/company/dongguan-plant" },
+      { name: "Zeiss CMM Metrology Center", desc: "Dimensional verification & FAI reports", href: "/company/quality-control" },
+      { name: "Turnkey DDP Ocean Logistics", desc: "Container & LCL shipping via Yantian", href: "/company/shipping-logistics" },
+      { name: "ISO 9001:2015 Plant Audit", desc: "Quality management & material lot checks", href: "/company/certifications" },
+      { name: "Export & Warehouse Packing", desc: "Custom cartons, pallets & labeling", href: "/company/fba-warehousing" }
     ]
   }
 ];
@@ -104,31 +104,31 @@ const megaServiceColumns = [
 const mainServices = [
   {
     title: "Injection Molding",
-    subtitle: "High-Yield Production & Custom Resins",
+    subtitle: "OEM Production & Custom Resins",
     image: "/images/services/injection-molding-card.webp",
     link: "/services/custom-injection-molding",
-    bullets: ["Haitian 90T–1200T Fleet", "ISO 2768-m / DIN 16742 Standard", "180+ Engineering Resins"]
+    bullets: ["30+ Haitian 90T–1200T Presses", "ISO 2768-m / DIN 16742 Standard", "GPPS, ABS, PP, PA66, PC & PEEK"]
   },
   {
     title: "Quick-Turn Tooling",
-    subtitle: "Rapid Prototypes & Fast T1 Samples",
+    subtitle: "Rapid Molds & Fast T1 Samples",
     image: "/images/services/rapid-tooling-card.webp",
     link: "/services/rapid-tooling",
-    bullets: ["7-14 Days Fast T1 Delivery", "ASSAB S136 & NAK80 Steel", "Lifetime Mold Guarantee"]
+    bullets: ["7-14 Days Fast T1 Delivery", "P20, H13 & S136 Mold Steel", "In-House CNC & EDM Toolroom"]
   },
   {
     title: "2K & Overmolding",
     subtitle: "Multi-Material & Threaded Inserts",
     image: "/images/services/overmolding-card.webp",
     link: "/services/insert-overmolding",
-    bullets: ["Soft TPE/TPU Elastomers", "Robotic Insert Placement", "Zero Delamination Tech"]
+    bullets: ["TPE / TPU Overmolding", "Brass & Metal Insert Molding", "Reliable Bond & Fit Control"]
   },
   {
     title: "Low-Volume Production",
-    subtitle: "Bridge Batches & On-Demand Molding",
+    subtitle: "Bridge Runs & SMB Orders",
     image: "/images/services/low-volume-card.webp",
     link: "/services/low-volume-manufacturing",
-    bullets: ["No Strict MOQ Limits", "100 to 100,000+ Parts", "Full FAI & CMM Logs"]
+    bullets: ["Flexible Order Quantities", "Prototype to Container Volume", "FAI & CMM Quality Logs"]
   }
 ];
 ---
@@ -175,14 +175,13 @@ const mainServices = [
   
   <body class="bg-white text-[#0F2B5B] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#EA580C] selection:text-white">
 
-    <!-- 1. Header 导航 -->
     <Header lang={lang} />
 
     <main class="flex-grow">
       
-      <!-- 🎯 第 1 屏：Hero 区块 -->
+      <!-- 第 1 屏：Hero 区块 -->
       <section 
-        class="w-full py-16 lg:py-20 text-[#0F2B5B] bg-[#F8FAFC] bg-cover bg-right lg:bg-center bg-no-repeat border-b border-[#0F2B5B]/15 select-none relative overflow-hidden"
+        class="w-full py-16 lg:py-20 text-[#0F2B5B] bg-[#F8FAFC] bg-cover bg-right lg:bg-center bg-no-repeat border-b border-[#0F2B5B]/15 relative overflow-hidden"
         style="background-image: linear-gradient(to right, rgba(248,250,252,0.92) 0%, rgba(248,250,252,0.75) 50%, rgba(248,250,252,0.3) 100%), url('/images/services/nexmold-hero-parts.png');"
       >
         <div class="max-w-[1600px] mx-auto px-[clamp(1.5rem,5vw,4rem)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
@@ -190,7 +189,7 @@ const mainServices = [
           <div class="lg:col-span-7 space-y-6">
             <div class="font-mono text-xs font-bold text-[#0F2B5B]/50 uppercase tracking-widest flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
-              <span>Services Master Directory & Taxonomy Hub</span>
+              <span>NXMOLDS Services Directory & Capabilities</span>
             </div>
 
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-[1000] text-[#0F2B5B] uppercase italic tracking-tight leading-[0.95]">
@@ -199,18 +198,18 @@ const mainServices = [
             </h1>
 
             <p class="text-base sm:text-lg text-[#0F2B5B]/80 font-semibold leading-relaxed max-w-xl">
-              Immersive 3D radial node constellation. Click any orbital stage below to command-inspect technical specifications, internal equipment, and specialized sub-services in real-time.
+              Explore NXMOLDS tooling, 90T–1200T Haitian injection molding, secondary operations, and Zeiss CMM inspection in Dongguan. Click any stage node below to inspect details.
             </p>
 
-            <div class="pt-2 font-mono text-xs text-[#0F2B5B]/70 font-bold tracking-wide border-t border-[#0F2B5B]/10 inline-block pt-3">
+            <div class="font-mono text-xs text-[#0F2B5B]/70 font-bold tracking-wide border-t border-[#0F2B5B]/10 inline-block pt-3">
               ISO 9001:2015 | DIN 16742 | ISO 2768-m | ZEISS CMM INSPECTED
             </div>
           </div>
 
-          <!-- 右侧 CAD 拖拽询价 Widget -->
+          <!-- 右侧 CAD 询价 Widget -->
           <div class="lg:col-span-5 relative">
             <div 
-              onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('hero_widget')"
+              onclick="(window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL) && (window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL)('hero_widget')"
               class="bg-white/95 border-2 border-dashed border-[#EA580C]/40 hover:border-[#EA580C] p-8 rounded-xs shadow-xl text-center cursor-pointer transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden backdrop-blur-xs"
             >
               <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#0F2B5B] via-[#EA580C] to-[#0F2B5B]"></div>
@@ -235,8 +234,8 @@ const mainServices = [
         </div>
       </section>
 
-      <!-- 🎯 第 2 屏：酷炫 3D 辐射球 (Radial Galaxy Node Constellation) -->
-      <section class="w-full bg-[#050B14] py-24 border-b border-[#EA580C]/40 select-none text-white relative overflow-hidden" id="radial-galaxy">
+      <!-- 第 2 屏：轨道节点控制台 -->
+      <section class="w-full bg-[#050B14] py-24 border-b border-[#EA580C]/40 text-white relative overflow-hidden" id="radial-galaxy">
         
         <div class="absolute inset-0 bg-texture-dark opacity-50 pointer-events-none"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-r from-[#EA580C]/20 via-[#0F2B5B]/30 to-transparent rounded-full blur-3xl pointer-events-none animate-core"></div>
@@ -246,13 +245,13 @@ const mainServices = [
           <div class="text-center max-w-3xl mx-auto space-y-3">
             <div class="inline-flex items-center gap-2 font-mono text-xs text-[#EA580C] bg-[#EA580C]/10 px-3 py-1 rounded-xs border border-[#EA580C]/30 shadow-lg">
               <span class="w-2 h-2 rounded-full bg-[#EA580C] animate-pulse"></span>
-              <span>QUANTUM RADIAL CONSTELLATION</span>
+              <span>NXMOLDS CAPABILITY MATRIX</span>
             </div>
             <h2 class="text-3xl sm:text-5xl font-[1000] uppercase italic tracking-tight text-white drop-shadow-md">
               Interactive Orbital Stage Matrix
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 font-semibold leading-relaxed">
-              Click any orbital node in the galaxy array below to instantly switch the active command center console and inspect specialized engineering pillars.
+              Click any orbital node below to switch the active specification panel and inspect equipment, lead times, and sub-services.
             </p>
           </div>
 
@@ -260,8 +259,8 @@ const mainServices = [
             
             <div class="lg:col-span-5 relative flex items-center justify-center min-h-[420px]">
               
-              <div class="absolute w-36 h-36 rounded-full bg-gradient-to-br from-[#EA580C] via-[#0F2B5B] to-black border-2 border-[#EA580C] shadow-[0_0_50px_rgba(234,88,12,0.6)] flex flex-col items-center justify-center text-center p-4 z-20 animate-core cursor-pointer" onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('galaxy_core')">
-                <span class="font-mono text-[9px] text-orange-300 font-bold tracking-widest uppercase">NEXMOLD</span>
+              <div class="absolute w-36 h-36 rounded-full bg-gradient-to-br from-[#EA580C] via-[#0F2B5B] to-black border-2 border-[#EA580C] shadow-[0_0_50px_rgba(234,88,12,0.6)] flex flex-col items-center justify-center text-center p-4 z-20 animate-core cursor-pointer" onclick="(window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL) && (window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL)('galaxy_core')">
+                <span class="font-mono text-[9px] text-orange-300 font-bold tracking-widest uppercase">NXMOLDS</span>
                 <span class="text-sm font-[1000] italic uppercase text-white">PLANT CORE</span>
                 <span class="text-[8px] font-mono text-slate-300 mt-0.5">30+ Presses</span>
               </div>
@@ -309,7 +308,7 @@ const mainServices = [
                     <div class="flex flex-col sm:flex-row justify-between sm:items-center border-b border-white/10 pb-5 gap-3">
                       <div class="space-y-1">
                         <div class="flex items-center gap-2.5">
-                          <span class="font-mono text-xs bg-[#EA580C] text-white font-black px-2.5 py-0.5 rounded-xs">ORBITAL NODE {col.step}</span>
+                          <span class="font-mono text-xs bg-[#EA580C] text-white font-black px-2.5 py-0.5 rounded-xs">STAGE {col.step}</span>
                           <span class="font-mono text-xs text-[#EA580C] font-bold uppercase">{col.badge}</span>
                         </div>
                         <h3 class="text-2xl sm:text-3xl font-[1000] uppercase italic text-white tracking-tight">
@@ -317,7 +316,7 @@ const mainServices = [
                         </h3>
                       </div>
                       <div class="bg-black/40 border border-white/15 px-3.5 py-2 rounded-xs font-mono text-xs text-right">
-                        <span class="text-[9px] text-slate-400 block uppercase font-bold">SLA / METRIC</span>
+                        <span class="text-[9px] text-slate-400 block uppercase font-bold">SLA / SPEC</span>
                         <span class="text-[#EA580C] font-black">{col.metric}</span>
                       </div>
                     </div>
@@ -327,13 +326,13 @@ const mainServices = [
                     </p>
 
                     <div class="bg-black/30 border border-white/10 p-3.5 rounded-xs font-mono text-xs flex items-center justify-between">
-                      <span class="text-slate-400 font-bold uppercase text-[10px]">Workstation:</span>
+                      <span class="text-slate-400 font-bold uppercase text-[10px]">Equipment:</span>
                       <span class="text-[#EA580C] font-bold">{col.equipment}</span>
                     </div>
 
                     <div class="space-y-3">
                       <span class="font-mono text-[10px] font-black uppercase text-slate-400 tracking-wider block">
-                        SPECIALIZED PILLARS ({col.items.length})
+                        SPECIALIZED CAPABILITIES ({col.items.length})
                       </span>
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {col.items.map((item) => (
@@ -375,8 +374,8 @@ const mainServices = [
         </div>
       </section>
 
-      <!-- 🎯 第 3 屏：4 大核心服务分流卡片 -->
-      <section class="w-full bg-texture-vdi py-20 border-b border-[#0F2B5B]/15 select-none relative overflow-hidden" id="choose-service">
+      <!-- 第 3 屏：4 大核心服务分流卡片 -->
+      <section class="w-full bg-texture-vdi py-20 border-b border-[#0F2B5B]/15 relative overflow-hidden" id="choose-service">
         
         <div class="max-w-[1600px] mx-auto px-[clamp(1.5rem,5vw,4rem)]">
           
@@ -437,8 +436,8 @@ const mainServices = [
         </div>
       </section>
 
-      <!-- 🎯 第 4 屏：商业价值与卖点交错看板 -->
-      <section class="py-20 bg-white border-b border-[#0F2B5B]/15 bg-texture-grid select-none">
+      <!-- 第 4 屏：商业价值与卖点交错看板 -->
+      <section class="py-20 bg-white border-b border-[#0F2B5B]/15 bg-texture-grid">
         <div class="max-w-[1400px] mx-auto px-[clamp(1.5rem,5vw,4rem)] space-y-20">
           
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -450,20 +449,20 @@ const mainServices = [
                 Manufacturing for the Full Product Life Cycle
               </h3>
               <p class="text-sm text-[#0F2B5B]/80 font-semibold leading-relaxed">
-                NEXMOLD supports your hardware journey at every stage. From rapid T1 prototype molds (delivered in 7–14 days) for early testing, to high-cavity steel tooling for 1,000,000+ volume runs, we eliminate vendor-switching risks.
+                NXMOLDS supports your product stages from 7–14 day T1 sample tooling to multi-cavity steel molds for high-volume OEM and container orders.
               </p>
               <ul class="font-mono text-xs text-[#0F2B5B] font-bold space-y-2 pt-2">
                 <li class="flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C]"></span>
-                  <span>Rapid Prototypes & Fast T1 Samples</span>
+                  <span>Rapid Prototypes & 7–14 Days T1 Samples</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C]"></span>
-                  <span>Bridge Batches & On-Demand Production</span>
+                  <span>Bridge Batches & Low-to-Mid Volume Runs</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C]"></span>
-                  <span>High-Volume Automated Production Molds</span>
+                  <span>90T–1200T Haitian Production Tooling</span>
                 </li>
               </ul>
             </div>
@@ -471,7 +470,7 @@ const mainServices = [
               <div class="rounded-xs overflow-hidden border border-[#0F2B5B]/15 shadow-md aspect-16/10 bg-[#F8FAFC]">
                 <img 
                   src="/images/services/life-cycle-molding.webp" 
-                  alt="Custom plastic injection molded component for prototype and full-scale production at NEXMOLD" 
+                  alt="Custom plastic injection molded component for prototype and production at NXMOLDS" 
                   width="1200" height="750" loading="lazy"
                   class="w-full h-full object-cover"
                   onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#F8FAFC] flex items-center justify-center font-mono text-xs text-[#0F2B5B]/50 uppercase\'>[ Part Life Cycle Photo ]</div>';"
@@ -486,14 +485,15 @@ const mainServices = [
                 02 / ENGINEERING ANALYSIS
               </span>
               <h3 class="text-2xl sm:text-3xl font-[1000] uppercase italic text-[#0F2B5B]">
-                24-Hour DFM & Automated Quote Review
+                24-Hour DFM & Quotation Review
               </h3>
               <p class="text-sm text-[#0F2B5B]/80 font-semibold leading-relaxed">
-                Upload your 3D CAD files (STEP, IGES, X_T) to receive a detailed Design for Manufacturability (DFM) analysis within 24 hours. Our tooling engineers evaluate draft angles, wall thickness uniformity, and potential sink marks before cutting steel.
+                Upload your 3D CAD files (.STEP, .IGES, .X_T) for a DFM review within 24 hours covering draft angles, wall thickness, parting lines, and sink risks before mold machining.
               </p>
               <div class="pt-2">
                 <button 
-                  onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('feature_dfm')"
+                  type="button"
+                  onclick="(window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL) && (window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL)('feature_dfm')"
                   class="bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-xs font-black uppercase py-3 px-6 rounded-xs transition-colors shadow-sm cursor-pointer"
                 >
                   Upload CAD for DFM Review →
@@ -504,7 +504,7 @@ const mainServices = [
               <div class="rounded-xs overflow-hidden border border-[#0F2B5B]/15 shadow-md aspect-16/10 bg-[#F8FAFC]">
                 <img 
                   src="/images/services/dfm-cad-analysis.webp" 
-                  alt="24-hour mold DFM analysis and 3D CAD design review for injection molding tools" 
+                  alt="24-hour mold DFM analysis and 3D CAD review for injection molding tools" 
                   width="1200" height="750" loading="lazy"
                   class="w-full h-full object-cover"
                   onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#F8FAFC] flex items-center justify-center font-mono text-xs text-[#0F2B5B]/50 uppercase\'>[ DFM CAD Analysis Photo ]</div>';"
@@ -519,10 +519,10 @@ const mainServices = [
                 03 / MATERIAL SELECTION
               </span>
               <h3 class="text-2xl sm:text-3xl font-[1000] uppercase italic text-[#0F2B5B]">
-                180+ Engineering Plastics & Custom Resins
+                Engineering Plastics & Application-Matched Resins
               </h3>
               <p class="text-sm text-[#0F2B5B]/80 font-semibold leading-relaxed">
-                Select from a vast inventory of thermoplastics, including ABS, Polycarbonate (PC), PA66+GF, POM, PEEK, and elastomeric TPE/TPU for overmolding. We source certified resins from global suppliers like SABIC, BASF, and DuPont.
+                Molding in GPPS, ABS, PP, PA66+GF, PC, POM, PEEK, and TPE/TPU matched to part function—such as GPPS for crystal-clear water reservoirs and PA66+GF for structural parts.
               </p>
               <div class="pt-2">
                 <a 
@@ -537,7 +537,7 @@ const mainServices = [
               <div class="rounded-xs overflow-hidden border border-[#0F2B5B]/15 shadow-md aspect-16/10 bg-[#F8FAFC]">
                 <img 
                   src="/images/services/engineering-resins.webp" 
-                  alt="Certified engineering plastic resins library including PC, ABS, PA66, and PEEK for plastic molding" 
+                  alt="Engineering plastic resins library including GPPS, ABS, PA66, PC, and PEEK at NXMOLDS" 
                   width="1200" height="750" loading="lazy"
                   class="w-full h-full object-cover"
                   onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#F8FAFC] flex items-center justify-center font-mono text-xs text-[#0F2B5B]/50 uppercase\'>[ Resin Raw Material Photo ]</div>';"
@@ -549,8 +549,8 @@ const mainServices = [
         </div>
       </section>
 
-      <!-- 🎯 第 5 屏：全宽工业视频背景 + 3D 玻璃质感 KPI 仪表盘 -->
-      <section class="w-full py-24 sm:py-32 select-none border-y-2 border-[#EA580C] relative overflow-hidden bg-[#0B1E40] text-white">
+      <!-- 第 5 屏：工厂视频与 KPI 看板 -->
+      <section class="w-full py-24 sm:py-32 border-y-2 border-[#EA580C] relative overflow-hidden bg-[#0B1E40] text-white">
         
         <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
           <video autoplay loop muted playsinline preload="metadata" poster="/images/services/dongguan-plant-poster.jpg" class="w-full h-full object-cover filter brightness-75 contrast-125 scale-105">
@@ -566,31 +566,32 @@ const mainServices = [
           <div class="lg:col-span-7 space-y-8">
             <div class="inline-flex items-center gap-2.5 font-mono text-xs text-white bg-black/50 px-3.5 py-1.5 rounded-xs backdrop-blur-md border border-white/15 shadow-xl">
               <span class="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-pulse"></span>
-              <span class="tracking-widest font-bold uppercase text-[#EA580C]">DONGGUAN PLANT LIVE FEED</span>
+              <span class="tracking-widest font-bold uppercase text-[#EA580C]">DONGGUAN PLANT FLOOR</span>
               <span class="text-slate-400">|</span>
-              <span class="text-slate-300 font-medium">12,000m² AUTOMATED FACILITY</span>
+              <span class="text-slate-300 font-medium">10,000 M² FACILITY</span>
             </div>
 
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-[1000] uppercase italic tracking-tight leading-[0.95] text-white drop-shadow-lg">
-              Seamlessly Scale From T1 Prototypes To <br class="hidden sm:inline" />
-              <span class="text-[#EA580C] drop-shadow-md">1,000,000+ Production</span>
+              Scale From T1 Samples To <br class="hidden sm:inline" />
+              <span class="text-[#EA580C] drop-shadow-md">High-Yield Production</span>
             </h2>
 
             <p class="text-base sm:text-lg text-slate-200 font-semibold leading-relaxed max-w-2xl drop-shadow-sm">
-              Transition effortlessly from low-volume bridge orders (1,000+ parts) to multi-cavity automated injection molding without changing suppliers. Our in-house Haitian press fleet and Dongguan toolroom eliminate middleman markup.
+              Move from T1 sample validation to regular OEM and container production on our 30+ Haitian presses (90T–1200T) with direct Dongguan factory support.
             </p>
 
             <div class="pt-2 flex flex-wrap gap-4 items-center">
               <button 
-                onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('scalability_section')"
+                type="button"
+                onclick="(window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL) && (window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL)('scalability_section')"
                 class="bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-xs sm:text-sm font-black uppercase py-4 px-8 rounded-xs transition-all shadow-2xl hover:shadow-orange-900/50 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3 border border-white/20"
               >
-                <span>Request Capacity Deck & Plant Tour</span>
+                <span>Request Capacity & Quote</span>
                 <span>→</span>
               </button>
 
               <span class="font-mono text-xs text-slate-300 font-bold uppercase tracking-wider">
-                ISO 9001:2015 AUDITED DONGGUAN PRESS FLEET
+                ISO 9001:2015 DONGGUAN PRESS FLEET
               </span>
             </div>
           </div>
@@ -623,7 +624,7 @@ const mainServices = [
                     <span class="text-[10px] text-slate-400 font-bold uppercase block">Press Tonnage Fleet</span>
                     <span class="text-xl sm:text-2xl font-[1000] italic text-[#EA580C]">90T - 1200T</span>
                   </div>
-                  <span class="text-[10px] text-slate-300 bg-white/10 px-2 py-1 rounded-xs uppercase font-bold">Haitian Fleet</span>
+                  <span class="text-[10px] text-slate-300 bg-white/10 px-2 py-1 rounded-xs uppercase font-bold">30+ Haitian</span>
                 </div>
 
                 <div class="bg-black/30 border border-white/10 p-4 rounded-xs flex justify-between items-center backdrop-blur-xs">
@@ -631,12 +632,12 @@ const mainServices = [
                     <span class="text-[10px] text-slate-400 font-bold uppercase block">Quality Assurance</span>
                     <span class="text-xl sm:text-2xl font-[1000] italic text-white">ZEISS CMM</span>
                   </div>
-                  <span class="text-[10px] text-[#EA580C] bg-[#EA580C]/20 px-2 py-1 rounded-xs uppercase font-bold">±0.001mm TOL</span>
+                  <span class="text-[10px] text-[#EA580C] bg-[#EA580C]/20 px-2 py-1 rounded-xs uppercase font-bold">ISO 2768-m</span>
                 </div>
               </div>
 
               <p class="text-[10px] font-mono text-slate-400 font-bold uppercase text-center pt-2">
-                DIRECT DONGGUAN FACILITY | NO MIDDLEMAN MARKUP
+                DIRECT DONGGUAN FACILITY | YANTIAN FOB / DDP
               </p>
 
             </div>
@@ -645,27 +646,25 @@ const mainServices = [
         </div>
       </section>
 
-      <!-- 🎯 第 6 屏：透明工程报告与样本报价展示区 (已精雕细琢：统一卡片高度、修复图片比例、强化主色调与按钮权重) -->
-      <section class="py-24 bg-texture-grid border-b border-[#0F2B5B]/15 select-none relative">
+      <!-- 第 6 屏：工程交付样本展示区 -->
+      <section class="py-24 bg-texture-grid border-b border-[#0F2B5B]/15 relative">
         <div class="max-w-[1600px] mx-auto px-[clamp(1.5rem,5vw,4rem)] space-y-16">
           
           <div class="text-center max-w-3xl mx-auto space-y-3">
             <div class="inline-flex items-center gap-2 font-mono text-xs text-[#EA580C] bg-[#EA580C]/10 px-3 py-1 rounded-xs border border-[#EA580C]/30">
               <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
-              <span>TRANSPARENT ENGINEERING DELIVERABLES</span>
+              <span>ENGINEERING DELIVERABLES</span>
             </div>
             <h2 class="text-3xl sm:text-5xl font-[1000] uppercase italic text-[#0F2B5B] tracking-tight">
-              What's Included in a NEXMOLD Digital Quote?
+              What's Included in an NXMOLDS Quote?
             </h2>
             <p class="text-xs sm:text-sm text-[#0F2B5B]/70 font-semibold leading-relaxed">
-              Every digital quote generated by our Dongguan plant comes packaged with comprehensive engineering data, eliminating guesswork before steel cutting.
+              Every quotation from our Dongguan facility covers DFM feedback, T1 inspection details, and tooling/unit pricing breakdown.
             </p>
           </div>
 
-          <!-- 3 栏高精工业卡片 (items-stretch 确保绝对等高，统一图片容器比例 aspect-video) -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
             
-            <!-- 卡片 1 -->
             <div class="bg-white border-2 border-[#0F2B5B]/15 hover:border-[#EA580C] rounded-xs p-8 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
               <div class="absolute top-0 left-0 right-0 h-1 bg-[#0F2B5B] group-hover:bg-[#EA580C] transition-colors"></div>
               
@@ -681,19 +680,18 @@ const mainServices = [
                   <img src="/images/services/nexmold_injection_tool_dfm_analysis.webp" alt="Injection Tooling DFM Analysis Sample Report" loading="lazy" class="w-full h-full object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center font-mono text-[10px] text-[#0F2B5B]/50 uppercase gap-1\'><span class=\'font-black text-[#EA580C]\'>[ DFM CAD Mesh ]</span><span>Draft Angle & Sink Map</span></div>';" />
                 </div>
                 <p class="text-xs text-[#0F2B5B]/80 font-semibold leading-relaxed">
-                  Interactive draft angle analysis, parting line evaluation, and wall thickness advisories for complex geometries.
+                  Draft angle check, parting line review, and wall thickness notes before mold machining starts.
                 </p>
               </div>
 
               <div class="pt-6 mt-6 border-t border-[#0F2B5B]/10">
-                <button onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('sample_dfm_report')" class="w-full bg-[#0F2B5B] hover:bg-[#EA580C] text-white font-mono text-xs font-black uppercase py-3.5 px-4 rounded-xs transition-colors cursor-pointer shadow-sm tracking-wider flex items-center justify-center gap-2">
-                  <span>View Sample DFM Report</span>
+                <button type="button" onclick="(window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL) && (window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL)('sample_dfm_report')" class="w-full bg-[#0F2B5B] hover:bg-[#EA580C] text-white font-mono text-xs font-black uppercase py-3.5 px-4 rounded-xs transition-colors cursor-pointer shadow-sm tracking-wider flex items-center justify-center gap-2">
+                  <span>Request Sample DFM</span>
                   <span>→</span>
                 </button>
               </div>
             </div>
 
-            <!-- 卡片 2 -->
             <div class="bg-white border-2 border-[#0F2B5B]/15 hover:border-[#EA580C] rounded-xs p-8 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
               <div class="absolute top-0 left-0 right-0 h-1 bg-[#0F2B5B] group-hover:bg-[#EA580C] transition-colors"></div>
               
@@ -709,41 +707,40 @@ const mainServices = [
                   <img src="/images/services/nexmold_t1_sample_cmm_inspection.webp" alt="ZEISS CMM Inspection Log Sample" loading="lazy" class="w-full h-full object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center font-mono text-[10px] text-[#0F2B5B]/50 uppercase gap-1\'><span class=\'font-black text-[#EA580C]\'>[ CMM Log Plot ]</span><span>ISO 2768 Tolerance Pass</span></div>';" />
                 </div>
                 <p class="text-xs text-[#0F2B5B]/80 font-semibold leading-relaxed">
-                  Review full FAI (First Article Inspection) logs, dimensional CMM data, and material certifications.
+                  First article inspection (FAI) and Zeiss CMM dimensional measurements under ISO 2768-m / DIN 16742.
                 </p>
               </div>
 
               <div class="pt-6 mt-6 border-t border-[#0F2B5B]/10">
-                <button onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('sample_cmm_report')" class="w-full bg-[#0F2B5B] hover:bg-[#EA580C] text-white font-mono text-xs font-black uppercase py-3.5 px-4 rounded-xs transition-colors cursor-pointer shadow-sm tracking-wider flex items-center justify-center gap-2">
-                  <span>View Inspection Log</span>
+                <button type="button" onclick="(window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL) && (window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL)('sample_cmm_report')" class="w-full bg-[#0F2B5B] hover:bg-[#EA580C] text-white font-mono text-xs font-black uppercase py-3.5 px-4 rounded-xs transition-colors cursor-pointer shadow-sm tracking-wider flex items-center justify-center gap-2">
+                  <span>Request Inspection Sample</span>
                   <span>→</span>
                 </button>
               </div>
             </div>
 
-            <!-- 卡片 3 -->
             <div class="bg-white border-2 border-[#0F2B5B]/15 hover:border-[#EA580C] rounded-xs p-8 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
               <div class="absolute top-0 left-0 right-0 h-1 bg-[#0F2B5B] group-hover:bg-[#EA580C] transition-colors"></div>
               
               <div class="space-y-5">
                 <div class="flex justify-between items-center">
                   <span class="font-mono text-[10px] font-black text-[#EA580C] uppercase tracking-wider">DELIVERABLE 03</span>
-                  <span class="font-mono text-[10px] text-[#0F2B5B]/50 font-bold">TIERED ROI</span>
+                  <span class="font-mono text-[10px] text-[#0F2B5B]/50 font-bold">TIERED QUOTE</span>
                 </div>
                 <h3 class="text-lg font-[1000] uppercase italic text-[#0F2B5B] tracking-tight">
                   Volume Pricing & Lead Time
                 </h3>
                 <div class="w-full aspect-video bg-[#F8FAFC] border border-[#0F2B5B]/10 rounded-xs flex items-center justify-center p-4 overflow-hidden relative group-hover:border-[#EA580C]/40 transition-colors">
-                  <img src="/images/services/nexmold_volume_pricing_lead_time.webp" alt="Volume Tiered Pricing Breakdown Sample" loading="lazy" class="w-full h-full object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center font-mono text-[10px] text-[#0F2B5B]/50 uppercase gap-1\'><span class=\'font-black text-[#EA580C]\'>[ Price Breakdown ]</span><span>1k / 10k / 100k Production</span></div>';" />
+                  <img src="/images/services/nexmold_volume_pricing_lead_time.webp" alt="Volume Tiered Pricing Breakdown Sample" loading="lazy" class="w-full h-full object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center font-mono text-[10px] text-[#0F2B5B]/50 uppercase gap-1\'><span class=\'font-black text-[#EA580C]\'>[ Price Breakdown ]</span><span>Tiered Volume Pricing</span></div>';" />
                 </div>
                 <p class="text-xs text-[#0F2B5B]/80 font-semibold leading-relaxed">
-                  Transparent breakdown comparing fast T1 prototype mold cost vs. multi-cavity production tooling ROI.
+                  Clear mold cost, 7–14 day T1 schedule, and tiered unit prices across sample and production quantities.
                 </p>
               </div>
 
               <div class="pt-6 mt-6 border-t border-[#0F2B5B]/10">
-                <button onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('sample_pricing_deck')" class="w-full bg-[#0F2B5B] hover:bg-[#EA580C] text-white font-mono text-xs font-black uppercase py-3.5 px-4 rounded-xs transition-colors cursor-pointer shadow-sm tracking-wider flex items-center justify-center gap-2">
-                  <span>Explore Pricing Deck</span>
+                <button type="button" onclick="(window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL) && (window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL)('sample_pricing_deck')" class="w-full bg-[#0F2B5B] hover:bg-[#EA580C] text-white font-mono text-xs font-black uppercase py-3.5 px-4 rounded-xs transition-colors cursor-pointer shadow-sm tracking-wider flex items-center justify-center gap-2">
+                  <span>Request Tiered Quote</span>
                   <span>→</span>
                 </button>
               </div>
@@ -754,11 +751,11 @@ const mainServices = [
         </div>
       </section>
 
-      <!-- 🎯 第 7 屏：底部终极 CTA 收尾 Banner -->
-      <section class="py-20 bg-texture-dark text-white text-center relative overflow-hidden select-none">
+      <!-- 第 7 屏：底部 CTA 收尾 -->
+      <section class="py-20 bg-texture-dark text-white text-center relative overflow-hidden">
         <div class="max-w-[1200px] mx-auto px-[clamp(1.5rem,5vw,4rem)] space-y-6 relative z-10">
           <span class="text-[#EA580C] font-mono text-xs font-black uppercase tracking-[0.3em] block">
-            ACCELERATE YOUR HARDWARE DEVELOPMENT
+            CUSTOM MOLDING & TOOLING RFQ
           </span>
 
           <h2 class="text-3xl sm:text-5xl font-[1000] uppercase italic tracking-tight leading-tight">
@@ -766,12 +763,13 @@ const mainServices = [
           </h2>
 
           <p class="text-sm sm:text-base text-slate-300 font-semibold max-w-2xl mx-auto leading-relaxed">
-            Upload your 3D STEP or IGES CAD files now. Get automated DFM feedback and an instant engineering quote within 24 hours.
+            Upload your 3D STEP or IGES CAD files for DFM review, tooling lead time, and unit pricing from our Dongguan plant.
           </p>
 
           <div class="pt-4">
             <button 
-              onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('bottom_cta')"
+              type="button"
+              onclick="(window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL) && (window.NXMOLDS_OPEN_LEAD_MODAL || window.NEXMOLD_OPEN_LEAD_MODAL)('bottom_cta')"
               class="bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-xs sm:text-sm font-black uppercase tracking-[0.2em] px-10 py-5 rounded-xs transition-colors shadow-2xl cursor-pointer"
             >
               Upload CAD & Get Instant Quote →
@@ -779,30 +777,19 @@ const mainServices = [
           </div>
 
           <p class="text-[11px] font-mono text-slate-400 font-bold uppercase pt-2">
-            STRICT NDA PROTECTED | ISO 9001:2015 AUDITED DONGGUAN FACILITY
+            STRICT NDA PROTECTED | ISO 9001:2015 DONGGUAN FACILITY
           </p>
         </div>
       </section>
 
     </main>
 
-    <!-- 8. Footer 页脚 -->
-    <footer class="bg-[#0F2B5B] text-white py-12 border-t-4 border-[#EA580C]">
-      <div class="max-w-[1600px] mx-auto px-[clamp(1.5rem,5vw,4rem)] flex flex-col sm:flex-row justify-between items-center gap-6">
-        <div>
-          <span class="text-2xl font-[1000] italic uppercase">NEX<span class="text-[#EA580C]">MOLD</span></span>
-          <p class="text-xs text-slate-300 mt-1 font-mono">Precision Plastic Injection Tooling & High-Yield Molding Plant</p>
-        </div>
-        <div class="text-xs font-mono text-slate-400">
-          &copy; {new Date().getFullYear()} NEXMOLD. All rights reserved. Dongguan Facility.
-        </div>
-      </div>
-    </footer>
+    <EcosystemFooter lang={lang} />
 
-    <!-- 9. 全局询价 Modal -->
+    <!-- 全局询价 Modal -->
     <dialog id="lead-modal" class="backdrop:bg-[#0F2B5B]/80 rounded-xs p-0 border border-[#0F2B5B]/20 max-w-lg w-full shadow-2xl">
       <div class="bg-white p-6 sm:p-8 relative">
-        <button id="close-modal-btn" class="absolute top-4 right-4 text-[#0F2B5B]/50 hover:text-[#0F2B5B] font-mono text-lg font-bold cursor-pointer">✕</button>
+        <button type="button" id="close-modal-btn" class="absolute top-4 right-4 text-[#0F2B5B]/50 hover:text-[#0F2B5B] font-mono text-lg font-bold cursor-pointer">✕</button>
         
         <span class="text-[#EA580C] font-mono text-[10px] font-black uppercase tracking-widest block mb-1">RFQ & DFM REVIEW</span>
         <h3 class="text-xl font-black uppercase text-[#0F2B5B] mb-2">Request Custom Quote</h3>
@@ -810,12 +797,12 @@ const mainServices = [
 
         <form class="space-y-4" onsubmit="event.preventDefault(); alert('Request submitted successfully!'); const m = document.getElementById('lead-modal'); if (m && typeof m.close === 'function') m.close();">
           <div>
-            <label class="block text-[11px] font-mono font-bold text-[#0F2B5B] uppercase mb-1">Work Email *</label>
-            <input type="email" required placeholder="engineer@company.com" class="w-full px-3 py-2 text-xs border border-[#0F2B5B]/20 focus:border-[#EA580C] focus:outline-none rounded-xs" />
+            <label for="services-modal-email" class="block text-[11px] font-mono font-bold text-[#0F2B5B] uppercase mb-1">Work Email *</label>
+            <input id="services-modal-email" type="email" required placeholder="engineer@company.com" class="w-full px-3 py-2 text-xs border border-[#0F2B5B]/20 focus:border-[#EA580C] focus:outline-none rounded-xs" />
           </div>
           <div>
-            <label class="block text-[11px] font-mono font-bold text-[#0F2B5B] uppercase mb-1">Project Details / Part Quantity</label>
-            <textarea rows="3" placeholder="e.g., ABS material, 5,000 pcs, T1 needed in 10 days" class="w-full px-3 py-2 text-xs border border-[#0F2B5B]/20 focus:border-[#EA580C] focus:outline-none rounded-xs"></textarea>
+            <label for="services-modal-details" class="block text-[11px] font-mono font-bold text-[#0F2B5B] uppercase mb-1">Project Details / Part Quantity</label>
+            <textarea id="services-modal-details" rows="3" placeholder="e.g., ABS or GPPS material, 5,000 pcs, T1 needed in 7-14 days" class="w-full px-3 py-2 text-xs border border-[#0F2B5B]/20 focus:border-[#EA580C] focus:outline-none rounded-xs"></textarea>
           </div>
           <button type="submit" class="w-full bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-xs font-black uppercase py-3 tracking-widest transition-colors rounded-xs cursor-pointer">
             Submit For Instant DFM & Quote
@@ -824,10 +811,10 @@ const mainServices = [
       </div>
     </dialog>
 
-    <!-- 10. 交互脚本 -->
     <script>
       declare global {
         interface Window {
+          NXMOLDS_OPEN_LEAD_MODAL?: (source?: string) => void;
           NEXMOLD_OPEN_LEAD_MODAL?: (source?: string) => void;
         }
       }
@@ -865,13 +852,16 @@ const mainServices = [
         const modal = document.getElementById('lead-modal') as HTMLDialogElement | null;
         const closeBtn = document.getElementById('close-modal-btn');
 
-        window.NEXMOLD_OPEN_LEAD_MODAL = function(source?: string) {
+        const openModal = function(_source?: string) {
           if (modal && typeof modal.showModal === 'function') {
             modal.showModal();
           } else {
             alert('Opening RFQ portal...');
           }
         };
+
+        window.NXMOLDS_OPEN_LEAD_MODAL = openModal;
+        window.NEXMOLD_OPEN_LEAD_MODAL = openModal;
 
         if (closeBtn && modal) {
           closeBtn.onclick = function() {
