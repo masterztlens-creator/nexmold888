@@ -1,10 +1,10 @@
 ---
 /**
- * Hero.astro - GKP 数据驱动 & 多语言硬编码彻底修复版
- * 1. 顶部：即时信任 & 风险消除 (★★★★★ 4.9/5 TrustScore + ISO 9001/2768-m/Quick-Turn T1/Free DFM)
- * 2. 左侧：高优雅 Title Case 混排，高亮 GKP $172 核心词 + 分流双 CTA + 规范数字 Stat 卡片
- * 3. 右侧：3D CMM 动态激光扫描展台 & 完备多语言参数背书 (修复英语硬编码)
- * 4. 底部：GPU 加速无缝跑马灯大牌流动墙
+ * Hero.astro - NXMOLDS 首屏核心视觉与转化区
+ * 1. 顶部：即时信任 & 风险消除 (★★★★★ 4.9/5 TrustScore + ISO 9001/2768-m/7-14 Days T1/Free DFM)
+ * 2. 左侧：高对比主标题 + 分流双 CTA + 4 项工厂指标卡片
+ * 3. 右侧：3D CMM 激光扫描展台 & 多语言参数背书
+ * 4. 底部：无缝滚动合作品牌墙
  */
 import { Image } from 'astro:assets';
 import heroComponent from '../assets/images/hero-injection-component.png';
@@ -16,7 +16,6 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 
-// ⚡️ 完整多语言字典 (彻底清除右侧 CMM 展台与 Image Alt 的硬编码英语)
 const i18n = {
   en: {
     rating_score: "4.9/5 TrustScore",
@@ -46,7 +45,7 @@ const i18n = {
     cmm_qual_label: "QUALIFICATION:",
     cmm_qual_val: "100% CMM FAI Report",
     cmm_covered: "SPECIALTY PROCESSES: Insert Molding • Overmolding • PEEK • Medical & Auto",
-    img_alt: "NEXMOLD Precision Plastic Injection Molded Component Showcase",
+    img_alt: "NXMOLDS Precision Plastic Injection Molded Component Showcase",
 
     proof_label: "GLOBAL OEM & SUPPLY CHAIN PARTNERS:",
     proof_stat: "500+ Programs Delivered Across 26 Countries"
@@ -79,7 +78,7 @@ const i18n = {
     cmm_qual_label: "QUALIFIKATION:",
     cmm_qual_val: "100% CMM FAI Prüfbericht",
     cmm_covered: "SPEZIALVERFAHREN: Einlegeguss • Zweikomponenten • PEEK • Medizin",
-    img_alt: "NEXMOLD Präzisions-Spritzguss-Bauteil Präsentation",
+    img_alt: "NXMOLDS Präzisions-Spritzguss-Bauteil Präsentation",
 
     proof_label: "OEM- & LIEFERKETTEN-PARTNER:",
     proof_stat: "500+ Projekte in 26 Ländern"
@@ -112,7 +111,7 @@ const i18n = {
     cmm_qual_label: "QUALIFICATION:",
     cmm_qual_val: "Rapport d'inspection 100% CMM",
     cmm_covered: "PROCÉDÉS SPÉCIAUX: Surmoulage • Inserts • PEEK • Auto & Médical",
-    img_alt: "Présentation des composants moulés par injection de précision NEXMOLD",
+    img_alt: "Présentation des composants moulés par injection de précision NXMOLDS",
 
     proof_label: "PARTENAIRES OEM ET CHAÎNE D'APPROVISIONNEMENT:",
     proof_stat: "500+ Programmes dans 26 Pays"
@@ -121,7 +120,6 @@ const i18n = {
 
 const t = i18n[lang] || i18n.en;
 
-// 跑马灯 Logo 数组数据化，避免 HTML 手动复制两份
 const brandLogos = [
   { name: "SHARKNINJA", region: "USA", fontStyle: "font-sans font-black tracking-tighter" },
   { name: "De'Longhi", region: "ITALY", fontStyle: "font-serif font-bold italic" },
@@ -133,15 +131,15 @@ const brandLogos = [
 ---
 
 <section 
-  class="relative bg-white flex flex-col justify-between overflow-hidden border-b border-[#0F2B5B]/15 select-none pt-8 pb-10" 
+  class="relative bg-white flex flex-col justify-between overflow-hidden border-b border-[#0F2B5B]/15 pt-8 pb-10" 
   id="hero-unit"
 >
-  <!-- 🏭 背景：3D CAD 坐标图纸网格 -->
+  <!-- 背景：3D CAD 坐标图纸网格 -->
   <div class="absolute inset-0 bg-[radial-gradient(#0f2b5b_1px,transparent_1px)] [bg-size:32px_32px] opacity-10 pointer-events-none"></div>
 
   <div class="relative z-20 max-w-[1600px] mx-auto px-[clamp(1.5rem,4vw,3.5rem)] w-full">
     
-    <!-- 🟢 1. 顶部：即时信任 & 风险消除 -->
+    <!-- 1. 顶部：即时信任 & 风险消除 -->
     <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[#0F2B5B]/10">
       
       <div class="flex items-center gap-3">
@@ -166,10 +164,10 @@ const brandLogos = [
 
     </div>
 
-    <!-- 🎯 2. Hero 核心主视角 -->
+    <!-- 2. Hero 核心主视角 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mb-10">
       
-      <!-- 左侧：主标题、分流双 CTA、4 大厂区数据 -->
+      <!-- 左侧：主标题、分流双 CTA、4 项工厂指标 -->
       <div class="lg:col-span-6 space-y-8">
         
         <h1 class="text-[clamp(1.75rem,3.8vw,3.8rem)] font-[1000] tracking-tight uppercase italic leading-[1.1] text-[#0F2B5B] set-html-content" set:html={t.h1_title}>
@@ -177,11 +175,12 @@ const brandLogos = [
 
         <p class="text-[clamp(1.0rem,1.3vw,1.15rem)] text-[#0F2B5B]/85 font-sans leading-relaxed border-l-4 border-[#EA580C] pl-4 set-html-content" set:html={t.subtitle}></p>
 
-        <!-- ⚡ 分流双 CTA 按钮通道：主按钮调起 CAD 弹窗，副按钮平滑滚动至第 12 屏 RFQ -->
+        <!-- 分流双 CTA 按钮通道 -->
         <div class="space-y-3">
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <button 
-              onclick="window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL('cad_upload')"
+              type="button"
+              onclick="window.NXMOLDS_OPEN_LEAD_MODAL ? window.NXMOLDS_OPEN_LEAD_MODAL({ resin: 'cad_upload' }) : (window.NEXMOLD_OPEN_LEAD_MODAL && window.NEXMOLD_OPEN_LEAD_MODAL({ resin: 'cad_upload' }))"
               class="bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-xs font-black px-8 py-4 rounded-xs uppercase tracking-wider text-center transition-all shadow-md hover:shadow-lg active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
             >
               {t.cta_primary}
@@ -200,7 +199,7 @@ const brandLogos = [
           </p>
         </div>
 
-        <!-- 📊 4 大真实工厂与经验指标 -->
+        <!-- 4 项工厂指标 -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-[#0F2B5B]/10">
           <div class="bg-[#F8FAFC] p-3 border border-[#0F2B5B]/10 rounded-xs text-center">
             <span class="font-mono text-xl sm:text-2xl font-[1000] text-[#EA580C] block leading-none mb-1">
@@ -241,7 +240,7 @@ const brandLogos = [
 
       </div>
 
-      <!-- 右侧：3D CMM 数字孪生扫描展台 (彻底消除英语硬编码) -->
+      <!-- 右侧：3D CMM 激光扫描展台 -->
       <div class="lg:col-span-6 relative flex items-center justify-center">
         <div class="relative w-full max-w-[580px] aspect-[4/3] flex items-center justify-center group overflow-hidden rounded-sm border-2 border-[#0F2B5B]/15 shadow-xl bg-[#F8FAFC]">
           
@@ -251,10 +250,8 @@ const brandLogos = [
             <circle cx="200" cy="150" r="110" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,6"/>
           </svg>
 
-          <!-- ⚡ 动态红外/橙色 CMM 激光扫描线 -->
           <div class="laser-scanner absolute left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#EA580C] to-transparent shadow-[0_0_12px_#EA580C] z-30 pointer-events-none opacity-90"></div>
 
-          <!-- 左上角 CMM 质检状态 -->
           <div class="absolute top-3.5 left-3.5 bg-[#0F2B5B] text-white font-mono text-[9px] px-3 py-1.5 rounded-sm shadow-md flex items-center gap-3 z-30">
             <div class="flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C] animate-ping"></span>
@@ -293,11 +290,10 @@ const brandLogos = [
 
     </div>
 
-    <!-- 🛡️ 3. 底部：大牌文本品牌墙 (数据驱动渲染，优雅去冗余) -->
+    <!-- 3. 底部：合作品牌墙 -->
     <div class="pt-6 border-t border-[#0F2B5B]/15 overflow-hidden">
       <div class="flex flex-col xl:flex-row items-center gap-4 xl:gap-8">
         
-        <!-- 左侧固定标题 -->
         <div class="shrink-0 flex items-center gap-2.5 bg-white pr-4 z-10">
           <span class="w-2 h-2 rounded-full bg-[#EA580C] animate-pulse"></span>
           <span class="font-mono text-[11px] font-black uppercase text-[#0F2B5B] tracking-wider whitespace-nowrap">
@@ -306,11 +302,9 @@ const brandLogos = [
           <span class="hidden xl:block w-[1px] h-4 bg-[#0F2B5B]/20"></span>
         </div>
 
-        <!-- 中间：大厂纯文本标牌无缝滚动 (两组循环数据驱动) -->
         <div class="w-full overflow-hidden relative flex-1 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <div class="flex items-center w-max animate-marquee hover:[animation-play-state:paused]">
             
-            {/* 动态渲染两组相同节点实现无缝循环 */}
             {[0, 1].map((groupIndex) => (
               <div class="flex items-center gap-4 pr-4 shrink-0" aria-hidden={groupIndex === 1 ? "true" : undefined}>
                 {brandLogos.map((brand) => (
@@ -325,7 +319,6 @@ const brandLogos = [
           </div>
         </div>
 
-        <!-- 右侧数据与信任标注 -->
         <div class="shrink-0 font-mono text-[11px] font-black text-[#EA580C] bg-[#EA580C]/10 border border-[#EA580C]/25 px-3.5 py-1.5 rounded-xs whitespace-nowrap">
           {t.proof_stat}
         </div>
@@ -336,7 +329,6 @@ const brandLogos = [
   </div>
 </section>
 
-<!-- ⚡️ 全局样式保护 -->
 <style is:global>
   .hero-highlight {
     color: #EA580C !important;
@@ -360,7 +352,6 @@ const brandLogos = [
     100% { transform: translateX(-50%); }
   }
 
-  /* ⚡️ GPU 硬件合成层优化，确保低端手机 60fps 平滑度 */
   .animate-marquee {
     animation: marquee 25s linear infinite;
     will-change: transform;
