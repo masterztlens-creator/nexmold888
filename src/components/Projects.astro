@@ -1,6 +1,6 @@
 ---
 /**
- * Projects.astro - 精密模具与注塑成品展示 (已接入 public/images/Projects 4 张 WebP 实拍图)
+ * Projects.astro - 第七屏：NXMOLDS 精密模具与注塑成品展示
  */
 interface Props {
   lang?: 'en' | 'de' | 'fr';
@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const pathPrefix = lang === 'de' ? '/de' : lang === 'fr' ? '/fr' : '';
 
 const i18n: Record<string, any> = {
   en: {
@@ -18,8 +19,8 @@ const i18n: Record<string, any> = {
     view_full_gallery: "EXPLORE FULL CASE GALLERY →"
   },
   de: {
-    badge: "SPRITZGUSS-KOMPONENTEN & WERKZEUGBALL-PORTFOLIO",
-    title: "Präzisions-Bauteile & Formbau-Portfolio",
+    badge: "SPRITZGUSS-KOMPONENTEN & WERKZEUGBAU-PORTFOLIO",
+    title: "Präzisions-Bauteile & Formenbau-Portfolio",
     subtitle: "Musterübersicht über maßgeschneiderte Spritzguss-Strukturteile, Mehrkavitäten-Werkzeuge und 2K-Baugruppen.",
     learn_more: "SPEZIFIKATIONEN ANSEHEN →",
     view_full_gallery: "ALLE FALLSTUDIEN ANSEHEN →"
@@ -75,7 +76,7 @@ const productShowcase = [
 ];
 ---
 
-<section class="bg-white text-[#0F2B5B] py-20 border-b border-[#0F2B5B]/15 relative select-none" id="projects">
+<section class="bg-white text-[#0F2B5B] py-20 border-b border-[#0F2B5B]/15 relative" id="projects">
   <div class="max-w-[1600px] mx-auto px-[clamp(1.5rem,5vw,4rem)] relative z-10">
     
     <!-- 头部标语区 -->
@@ -96,7 +97,7 @@ const productShowcase = [
       </div>
 
       <a 
-        href="/cases" 
+        href={`${pathPrefix}/cases`} 
         class="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#EA580C] hover:text-[#C2410C] uppercase tracking-wider transition-colors group whitespace-nowrap"
       >
         <span>{t.view_full_gallery}</span>
@@ -104,7 +105,7 @@ const productShowcase = [
       </a>
     </div>
 
-    <!-- 📦 精密模具与注塑件展示卡片阵列 (2x2 Card Grid) -->
+    <!-- 精密模具与注塑件展示卡片阵列 (2x2 Card Grid) -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {productShowcase.map((item, idx) => (
         <div class="bg-white border-2 border-[#0F2B5B]/15 rounded-sm p-6 hover:border-[#EA580C] transition-all duration-300 flex flex-col sm:flex-row gap-6 shadow-xs group">
@@ -119,7 +120,6 @@ const productShowcase = [
               decoding="async"
             />
             
-            <!-- 水印标签 -->
             <div class="absolute top-2 left-2 px-2 py-0.5 bg-[#0F2B5B]/85 backdrop-blur-xs text-white font-mono text-[8px] font-bold rounded-xs uppercase tracking-wider z-10 border border-white/20">
               100% CMM PASSED
             </div>
@@ -152,12 +152,12 @@ const productShowcase = [
 
             <div class="pt-3 border-t border-[#0F2B5B]/10 flex items-center justify-between">
               <a 
-                href={`/cases/${item.slug}`} 
+                href={`${pathPrefix}/cases/${item.slug}`} 
                 class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold text-[#0F2B5B] group-hover:text-[#EA580C] uppercase tracking-wider transition-colors"
               >
                 <span>{t.learn_more}</span>
               </a>
-              <span class="font-mono text-[9px] text-[#0F2B5B]/40">FAST T1: 3-15D</span>
+              <span class="font-mono text-[9px] text-[#0F2B5B]/40">FAST T1: 7-14D</span>
             </div>
           </div>
 
