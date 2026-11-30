@@ -1,14 +1,13 @@
 ---
 /**
- * CapabilitiesNav.astro - 首页第三屏：Order-to-Delivery Workflow (轻量高转化精简版)
+ * OrderToDelivery.astro - NXMOLDS 7 步履约流程
  * 1. 结构：7 大核心卡片 (01 Prototype -> 07 Packaging)
- * 2. 资源：路径已精准对齐本地 public/images/production-flow/ 下的实际文件名
- * 3. 视觉：咬合式中轴指示箭头 + NEXMOLD 品牌三色 (#0F2B5B / #EA580C / #FFFFFF)
- * 4. 引导：带“查看 10 步履约细化流程”的 /process 内页跳转入口
+ * 2. 视觉：咬合式中轴指示箭头 + NXMOLDS 品牌三色 (#0F2B5B / #EA580C / #FFFFFF)
+ * 3. 引导：带 /process 内页跳转入口与 3D CAD 询盘锚点
  */
 
 interface Props {
-  lang?: string;
+  lang?: 'en' | 'de' | 'fr';
 }
 
 const { lang = 'en' } = Astro.props;
@@ -17,8 +16,8 @@ const i18n: Record<string, any> = {
   en: {
     badge: "TURNKEY MANUFACTURING PROCESS",
     title: "Order-to-Delivery Workflow",
-    main_subtitle: "IATF 16949 Certified Custom Plastic Injection Molding Services",
-    sub_desc: "From 24-hour DFM engineering analysis to 1000T high-precision mass production, we provide multi-material 2K overmolding, CMM-inspected sub-assemblies, and export crating under one roof.",
+    main_subtitle: "ISO 9001:2015 & ISO 2768-m Custom Plastic Injection Molding Services",
+    sub_desc: "From 24-hour DFM engineering analysis to 90T-1200T Haitian injection molding, we provide multi-material 2K overmolding, CMM-inspected sub-assemblies, and export crating under one roof.",
     cta_primary: "UPLOAD 3D CAD FOR FREE DFM & INSTANT QUOTE",
     contact_note: "Accepted Formats: STEP, IGES, X_T, DWG · Guaranteed Non-Disclosure Agreement (NDA)",
     swipe_hint: "← Swipe to explore 7-step process →",
@@ -27,8 +26,8 @@ const i18n: Record<string, any> = {
   de: {
     badge: "SCHLÜSSELFERTIGER FERTIGUNGSPROZESS",
     title: "Auftrags- bis Lieferablauf",
-    main_subtitle: "IATF 16949 Zertifizierte Kundenspezifische Spritzguss-Dienstleistungen",
-    sub_desc: "Von der 24-Stunden-DFM-Analyse bis zur 1000T-Serienfertigung bieten wir Mehrkomponenten-Spritzguss, CMM-geprüfte Baugruppen und Exportverpackung.",
+    main_subtitle: "ISO 9001:2015 & ISO 2768-m Kundenspezifische Spritzguss-Dienstleistungen",
+    sub_desc: "Von der 24-Stunden-DFM-Analyse bis zur 90T–1200T Haitian-Serienfertigung bieten wir Mehrkomponenten-Spritzguss, CMM-geprüfte Baugruppen und Exportverpackung.",
     cta_primary: "3D-CAD HOCHLADEN UND KOSTENLOSE DFM-ANALYSE ERHALTEN",
     contact_note: "Dateiformate: STEP, IGES, X_T · Garantiertes Geheimhaltungsabkommen (NDA)",
     swipe_hint: "← Wischen zum Erkunden →",
@@ -37,8 +36,8 @@ const i18n: Record<string, any> = {
   fr: {
     badge: "PROCESSUS DE FABRICATION CLÉ EN MAIN",
     title: "Flux de la Commande à la Livraison",
-    main_subtitle: "Services de Moulage par Injection Plastique Sur Mesure Certifiés IATF 16949",
-    sub_desc: "De l'analyse DFM en 24h à la production en série 1000T, nous fournissons le surmoulage 2K, l'assemblage inspecté par MMT et l'emballage d'exportation.",
+    main_subtitle: "Services de Moulage par Injection Plastique Sur Mesure ISO 9001:2015 & ISO 2768-m",
+    sub_desc: "De l'analyse DFM en 24h à l'injection sur presses Haitian 90T–1200T, nous fournissons le surmoulage 2K, l'assemblage inspecté par MMT et l'emballage d'exportation.",
     cta_primary: "TÉLÉCHARGER LE CAO 3D POUR DFM ET DEVIS GRATUIT",
     contact_note: "Formats acceptés : STEP, IGES, X_T · Accord de Confidentialité (NDA) Garanti",
     swipe_hint: "← Balayez pour explorer →",
@@ -48,7 +47,6 @@ const i18n: Record<string, any> = {
 
 const t = i18n[lang] || i18n.en;
 
-// 图像路径根据截图文件名精准对齐
 const productionSteps = [
   {
     id: "prototype",
@@ -72,8 +70,8 @@ const productionSteps = [
     id: "injection-molding",
     code: "03",
     name: "Injection Molding",
-    desc: "30T – 1000T High-Volume Molding",
-    seoLabel: "30T to 1000T High Volume Precision Plastic Injection Molding",
+    desc: "90T – 1200T Haitian Molding",
+    seoLabel: "90T to 1200T Precision Plastic Injection Molding",
     image: "/images/production-flow/injection.webp",
     hasNext: true
   },
@@ -116,12 +114,11 @@ const productionSteps = [
 ];
 ---
 
-<!-- 🏭 全局容器背景：纯白背景 (#FFFFFF) -->
-<section class="bg-white py-14 sm:py-24 relative select-none border-b border-[#0F2B5B]/10 overflow-hidden" id="capabilities">
+<section class="bg-white py-14 sm:py-24 relative border-b border-[#0F2B5B]/10 overflow-hidden" id="order-to-delivery">
   
   <div class="max-w-[1650px] mx-auto px-4 sm:px-[clamp(1.5rem,4vw,3.5rem)] relative z-10">
     
-    <!-- 💥 1. 居中标题区 -->
+    <!-- 1. 居中标题区 -->
     <div class="text-center max-w-4xl mx-auto mb-10 sm:mb-16 space-y-3">
       <div class="inline-flex items-center gap-2 bg-[#0F2B5B]/5 border border-[#0F2B5B]/15 px-3.5 py-1 rounded-sm backdrop-blur-md">
         <span class="w-2 h-2 rounded-full bg-[#EA580C] animate-ping"></span>
@@ -143,14 +140,14 @@ const productionSteps = [
       </p>
     </div>
 
-    <!-- 💥 2. 移动端手势提示 -->
+    <!-- 2. 移动端手势提示 -->
     <div class="block lg:hidden text-center mb-4">
       <span class="font-mono text-[10px] font-extrabold text-[#EA580C] uppercase tracking-wider bg-[#EA580C]/10 px-3 py-1 rounded-full border border-[#EA580C]/20 inline-block shadow-2xs">
         {t.swipe_hint}
       </span>
     </div>
 
-    <!-- 💥 3. 7 大核心视觉卡片 -->
+    <!-- 3. 7 大核心视觉卡片 -->
     <div class="flex lg:grid lg:grid-cols-7 gap-3 lg:gap-2 xl:gap-4 overflow-x-auto lg:overflow-x-visible snap-x snap-mandatory no-scrollbar pb-6 lg:pb-0 max-w-[1600px] mx-auto -mx-4 px-4 lg:mx-auto lg:px-0 transform-gpu touch-pan-x mb-8 sm:mb-12">
       {productionSteps.map((step) => (
         <a
@@ -159,10 +156,8 @@ const productionSteps = [
           data-process-step={step.id}
           class="group flex flex-col items-center cursor-pointer relative shrink-0 w-[80vw] sm:w-[42vw] md:w-[28vw] lg:w-auto snap-center"
         >
-          <!-- 卡片主体 (#0F2B5B) -->
           <div class="w-full bg-[#0F2B5B] group-hover:bg-[#133570] rounded-[24px] p-2.5 flex flex-col justify-between shadow-xl hover:shadow-2xl border border-[#0F2B5B]/10 group-hover:border-[#EA580C] transition-all duration-300 min-h-[280px] sm:min-h-[300px] relative overflow-hidden">
             
-            <!-- 顶部 Tag -->
             <div class="flex items-center justify-between px-1 mb-2">
               <span class="font-mono text-[10px] font-black text-[#EA580C] bg-[#EA580C]/10 border border-[#EA580C]/30 px-2 py-0.5 rounded-sm tracking-wider">
                 STEP {step.code}
@@ -170,7 +165,6 @@ const productionSteps = [
               <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C] group-hover:animate-ping"></span>
             </div>
 
-            <!-- 图片视口 -->
             <div class="w-full h-36 sm:h-38 rounded-[18px] bg-[#E2E8F0] overflow-hidden p-1.5 relative flex items-center justify-center">
               <img
                 src={step.image}
@@ -182,18 +176,15 @@ const productionSteps = [
               />
             </div>
 
-            <!-- 卡片标题 -->
             <div class="py-3 text-center px-1">
               <h3 class="font-sans font-black text-base lg:text-xs xl:text-sm uppercase text-white tracking-tight leading-tight group-hover:text-[#EA580C] transition-colors">
                 {step.name}
               </h3>
             </div>
 
-            <!-- Hover 亮橙边框 -->
             <div class="absolute inset-0 rounded-[24px] border-2 border-transparent group-hover:border-[#EA580C] transition-colors pointer-events-none"></div>
           </div>
 
-          <!-- 桌面端咬合连接指示箭头 -->
           {step.hasNext && (
             <div class="hidden xl:flex absolute top-[40%] -right-3.5 -translate-y-1/2 z-30 pointer-events-none items-center justify-center">
               <div class="bg-[#EA580C] text-white p-1 rounded-full shadow-lg border-2 border-white group-hover:scale-125 group-hover:translate-x-1 transition-all duration-300">
@@ -204,7 +195,6 @@ const productionSteps = [
             </div>
           )}
 
-          <!-- 卡片下方描述文案 -->
           <div class="mt-3 text-center px-1">
             <p class="font-sans text-xs sm:text-sm font-bold text-[#0F2B5B] leading-tight">
               {step.desc}
@@ -215,7 +205,7 @@ const productionSteps = [
       <div class="shrink-0 w-2 lg:hidden pointer-events-none"></div>
     </div>
 
-    <!-- 💥 4. 内页跳转入口 -->
+    <!-- 4. 内页跳转入口 -->
     <div class="text-center mb-10">
       <a 
         href="/process" 
@@ -225,7 +215,7 @@ const productionSteps = [
       </a>
     </div>
 
-    <!-- 💥 5. 商业转换 CTA 区域 -->
+    <!-- 5. 商业转换 CTA 区域 -->
     <div class="mt-8 text-center space-y-3 px-2">
       <a
         href="#rfq"
@@ -245,7 +235,6 @@ const productionSteps = [
   </div>
 </section>
 
-<!-- 隐藏移动端滚动条 CSS -->
 <style is:global>
   .no-scrollbar::-webkit-scrollbar {
     display: none;
@@ -256,62 +245,62 @@ const productionSteps = [
   }
 </style>
 
-<!-- 🌐 Order-to-Delivery HowTo JSON-LD 结构化数据 (路径同步修正) -->
+<!-- Order-to-Delivery HowTo JSON-LD 结构化数据 -->
 <script type="application/ld+json" is:inline>
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "NEXMOLD Order-to-Delivery Plastic Injection Molding Workflow",
+  "name": "NXMOLDS Order-to-Delivery Plastic Injection Molding Workflow",
   "description": "Comprehensive 7-step end-to-end plastic injection molding order-to-delivery workflow from 3D CAD DFM analysis to export packaging.",
   "totalTime": "P14D",
   "step": [
     {
       "@type": "HowToStep",
       "name": "3D Rapid Prototyping & DFM",
-      "url": "https://nxmold.com/#capabilities",
-      "image": "https://nxmold.com/images/production-flow/prototype.webp",
+      "url": "https://nxmolds.com/#order-to-delivery",
+      "image": "https://nxmolds.com/images/production-flow/prototype.webp",
       "text": "SLA, SLS and CNC design verification models in engineering resins with free 24-hour DFM report."
     },
     {
       "@type": "HowToStep",
       "name": "P20 & S136 Steel Injection Mold Tooling",
-      "url": "https://nxmold.com/#capabilities",
-      "image": "https://nxmold.com/images/production-flow/tooling.webp",
+      "url": "https://nxmolds.com/#order-to-delivery",
+      "image": "https://nxmolds.com/images/production-flow/tooling.webp",
       "text": "Precision P20, NAK80, and S136 hardened steel mold fabrication with CNC, EDM, and mirror polishing."
     },
     {
       "@type": "HowToStep",
-      "name": "Custom Plastic Injection Molding (30T-1000T)",
-      "url": "https://nxmold.com/#capabilities",
-      "image": "https://nxmold.com/images/production-flow/injection.webp",
-      "text": "High-volume precision molding with 30T to 1000T clamping force machinery."
+      "name": "Custom Plastic Injection Molding (90T-1200T)",
+      "url": "https://nxmolds.com/#order-to-delivery",
+      "image": "https://nxmolds.com/images/production-flow/injection.webp",
+      "text": "Automated molding with 90T to 1200T Haitian clamping force machinery."
     },
     {
       "@type": "HowToStep",
       "name": "Insert & 2K Overmolding",
-      "url": "https://nxmold.com/#capabilities",
-      "image": "https://nxmold.com/images/production-flow/overmolding.webp",
+      "url": "https://nxmolds.com/#order-to-delivery",
+      "image": "https://nxmolds.com/images/production-flow/overmolding.webp",
       "text": "Multi-material TPE/TPU overmolding and threaded brass metal insert integration."
     },
     {
       "@type": "HowToStep",
       "name": "Secondary Surface Operations",
-      "url": "https://nxmold.com/#capabilities",
-      "image": "https://nxmold.com/images/production-flow/secondary.webp",
+      "url": "https://nxmolds.com/#order-to-delivery",
+      "image": "https://nxmolds.com/images/production-flow/secondary.webp",
       "text": "SPI surface texture finishing, precision pad printing, silk screening, and ultrasonic welding."
     },
     {
       "@type": "HowToStep",
       "name": "Box Build Assembly & CMM Audit",
-      "url": "https://nxmold.com/#capabilities",
-      "image": "https://nxmold.com/images/production-flow/assembly.webp",
+      "url": "https://nxmolds.com/#order-to-delivery",
+      "image": "https://nxmolds.com/images/production-flow/assembly.webp",
       "text": "Full product sub-assembly with 100% CMM dimensional audit inspection."
     },
     {
       "@type": "HowToStep",
       "name": "Export Cleanroom Packaging",
-      "url": "https://nxmold.com/#capabilities",
-      "image": "https://nxmold.com/images/production-flow/packaging.webp",
+      "url": "https://nxmolds.com/#order-to-delivery",
+      "image": "https://nxmolds.com/images/production-flow/packaging.webp",
       "text": "ESD anti-static cleanroom vacuum packaging and custom export wooden crate shipping."
     }
   ]
