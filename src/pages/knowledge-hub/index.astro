@@ -1,1627 +1,841 @@
-﻿---
+---
 import '../../styles/global.css';
 
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
+/**
+ * src/pages/knowledge-hub/index.astro
+ * NXMOLDS 模具与注塑行业工程百科全书（白底工业风完整版）
+ */
 
-const hubs = [
+import Header from '../../components/Header.astro';
+import EcosystemFooter from '../../components/EcosystemFooter.astro';
+
+export type SupportedLang = 'en' | 'de' | 'fr';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'en' } = Astro.props as Props;
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const siteUrl = 'https://nxmolds.com';
+const canonicalUrl = `${siteUrl}${prefix}/knowledge-hub/`;
+const contactEmail = 'leo@nxmolds.com';
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || 'a753122b-1a26-4a6f-a1b6-66d97fedcbb9';
+
+interface EncyclopediaEntry {
+  id: string;
+  domain: 'materials' | 'tooling' | 'dfm' | 'defects' | 'process';
+  domainLabel: string;
+  code: string;
+  term: string;
+  summary: string;
+  specs: string;
+  engineeringRule: string;
+  href: string;
+}
+
+interface ResinEncyclopediaItem {
+  resin: string;
+  polymerType: string;
+  shrinkage: string;
+  meltTemp: string;
+  moldTemp: string;
+  steelMatch: string;
+  partExamples: string;
+  moldingNotes: string;
+}
+
+interface DefectEncyclopediaItem {
+  defect: string;
+  category: string;
+  symptoms: string;
+  rootCauses: string;
+  remedies: string;
+}
+
+const encyclopediaEntries: EncyclopediaEntry[] = [
   {
-    number: "01",
-    title: "Calculators & Tools",
-    kicker: "INTENT 鈫?CALCULATE",
-    description:
-      "Engineering calculators and practical tools for injection molding, tooling, cycle time, clamp tonnage, shrinkage and cost.",
-    href: "/knowledge-hub/calculators-tools/",
-    action: "Calculate",
-    metric: "Fast engineering decisions"
+    id: 'gpps-tank',
+    domain: 'materials',
+    domainLabel: 'Materials & Resins',
+    code: 'MAT-GPPS',
+    term: 'GPPS (General Purpose Polystyrene)',
+    summary: 'Amorphous clear thermoplastic prized for optical clarity, rigidity, and low cost in transparent housings and water reservoirs.',
+    specs: 'Shrinkage: ~0.4%–0.7% | Clarity: High transparency | Finish: SPI A-1 / A-2',
+    engineeringRule: 'Keep wall sections balanced, avoid sharp stress risers near bosses/corners, and polish S136/NAK80 cavities cleanly.',
+    href: `${prefix}/materials`,
   },
   {
-    number: "02",
-    title: "DFM & Tolerances",
-    kicker: "INTENT 鈫?DESIGN",
-    description:
-      "Design for manufacturability guidance covering wall thickness, draft, ribs, bosses, undercuts, tolerances and parting lines.",
-    href: "/knowledge-hub/dfm-tolerances/",
-    action: "Design Better",
-    metric: "Reduce tooling risk"
+    id: 'pa66-gf30',
+    domain: 'materials',
+    domainLabel: 'Materials & Resins',
+    code: 'MAT-PA66GF',
+    term: 'PA66 + 30% GF (Glass-Filled Polyamide 66)',
+    summary: 'Semi-crystalline structural engineering resin with high stiffness, heat deflection resistance, and load-bearing capability.',
+    specs: 'Shrinkage: ~0.2%–0.5% (Flow) / ~0.8%–1.2% (Cross) | Steel: SKD11 / H13',
+    engineeringRule: 'Account for anisotropic shrinkage and fiber orientation warpage; dry thoroughly before molding and use wear-resistant tool steel.',
+    href: `${prefix}/materials`,
   },
   {
-    number: "03",
-    title: "Tooling & Metallurgy",
-    kicker: "INTENT 鈫?TOOLING",
-    description:
-      "Mold steel, tooling architecture, heat treatment, polishing, EDM, hot runners, cooling and mold maintenance.",
-    href: "/knowledge-hub/tooling-metallurgy/",
-    action: "Engineer the Mold",
-    metric: "Build the right tool"
+    id: 'abs-pc-pp-pom',
+    domain: 'materials',
+    domainLabel: 'Materials & Resins',
+    code: 'MAT-CORE',
+    term: 'ABS, PP, PC, POM & TPE/TPU Family Guide',
+    summary: 'Core thermoplastics for appliance enclosures, containers, impact covers, precision gears, and overmolded grips.',
+    specs: 'ABS/PC (~0.4%–0.7%) | PP/POM (~1.0%–2.5%) | Shore A/D Elastomers',
+    engineeringRule: 'Match polymer crystallinity, chemical resistance, and bonding compatibility directly to functional part loads.',
+    href: `${prefix}/materials`,
   },
   {
-    number: "04",
-    title: "Defects & Solutions",
-    kicker: "INTENT 鈫?DIAGNOSE",
-    description:
-      "Diagnose warpage, sink marks, flash, short shots, weld lines, burns, silver streaks and other molding defects.",
-    href: "/knowledge-hub/defects-solutions/",
-    action: "Solve Problems",
-    metric: "Find root causes"
+    id: 'mold-steels',
+    domain: 'tooling',
+    domainLabel: 'Tooling & Metallurgy',
+    code: 'TLS-STEEL',
+    term: 'Mold Steels: P20, 718H, H13, S136 & SKD11',
+    summary: 'Choosing cavity/core steel grades based on shot volume, corrosion resistance, polishability, and glass/mineral abrasion.',
+    specs: 'P20/718H (Pre-hardened) | S136/NAK80 (Polish/Corrosion) | H13/SKD11 (Wear/Heat)',
+    engineeringRule: 'Use corrosion-resistant S136/NAK80 for optical/clear or corrosive grades, and hardened/wear-resistant steels for GF/CF resins.',
+    href: `${prefix}/knowledge-hub/tooling-metallurgy/`,
   },
   {
-    number: "05",
-    title: "Materials",
-    kicker: "INTENT 鈫?SELECT",
-    description:
-      "Plastic material guides covering ABS, PC, PP, PA, POM, PEEK, TPE, TPU and engineering polymers.",
-    href: "/knowledge-hub/materials/",
-    action: "Select Materials",
-    metric: "Match material to application"
-  }
+    id: 'cooling-runners',
+    domain: 'tooling',
+    domainLabel: 'Tooling & Metallurgy',
+    code: 'TLS-COOL',
+    term: 'Cooling Channels, Gates, Slides & Lifters',
+    summary: 'Thermal balance, runner layout, gate placement, and mechanical side-actions that govern cycle time and part accuracy.',
+    specs: 'Balanced cavity fill | Baffle/bubbler cooling | Slide & lifter lock angles',
+    engineeringRule: 'Place cooling lines evenly near thick/hot zones and lock slides mechanically to prevent parting-line flash.',
+    href: `${prefix}/knowledge-hub/tooling-metallurgy/`,
+  },
+  {
+    id: 'spi-vdi-finish',
+    domain: 'tooling',
+    domainLabel: 'Tooling & Metallurgy',
+    code: 'TLS-SURF',
+    term: 'SPI & VDI 3400 Surface Texture Standards',
+    summary: 'Standardized mold surface finishes from diamond mirror polish (SPI A-1/A-2) to EDM spark textures (VDI 3400).',
+    specs: 'SPI A-1/A-2 (Mirror) | SPI B/C (Matte/Grit) | VDI 3400 (Spark Erosion)',
+    engineeringRule: 'Increase draft angle as surface roughness rises so molded parts release cleanly without drag marks or scuffing.',
+    href: `${prefix}/knowledge-hub/tooling-metallurgy/`,
+  },
+  {
+    id: 'wall-draft-ribs',
+    domain: 'dfm',
+    domainLabel: 'DFM & Tolerances',
+    code: 'DFM-GEOM',
+    term: 'Wall Thickness, Ribs, Bosses & Draft Angles',
+    summary: 'Foundational injection molding geometry rules to prevent sink marks, warpage, filling hesitation, and ejection sticking.',
+    specs: 'Uniform nominal wall | Rib ~0.4x–0.6x wall | Draft per depth & texture',
+    engineeringRule: 'Keep wall thickness uniform, coring out thick bosses/ribs, and provide sufficient draft on both cavity and core.',
+    href: `${prefix}/knowledge-hub/dfm-tolerances/wall-thickness`,
+  },
+  {
+    id: 'iso-2768-din-16742',
+    domain: 'dfm',
+    domainLabel: 'DFM & Tolerances',
+    code: 'DFM-TOL',
+    term: 'ISO 2768-m & DIN 16742 Molded Tolerances',
+    summary: 'General and molded-part dimensional tolerance standards paired with Zeiss CMM verification and First Article Inspection (FAI).',
+    specs: 'ISO 2768-m | DIN 16742 | Zeiss CMM Dimensional Audit',
+    engineeringRule: 'Distinguish mold-controlled vs. post-shrinkage dimensions and hold tight tolerances only on functional mating features.',
+    href: `${prefix}/knowledge-hub/dfm-tolerances/`,
+  },
+  {
+    id: 'defects-encyclopedia',
+    domain: 'defects',
+    domainLabel: 'Defects & Solutions',
+    code: 'DEF-ROOT',
+    term: 'Sink, Warpage, Flash, Short Shot & Weld Lines',
+    summary: 'Systematic diagnosis mapping visual molding defects to cavity pressure, cooling balance, venting, and resin moisture.',
+    specs: 'Pack/hold pressure | Vent depth (~0.02–0.04 mm) | Melt & mold temp',
+    engineeringRule: 'Separate design/tooling geometry issues from molding parameter adjustments before changing steel.',
+    href: `${prefix}/knowledge-hub/defects-solutions/`,
+  },
+  {
+    id: 'tonnage-shrink-calc',
+    domain: 'process',
+    domainLabel: 'Process & Calculators',
+    code: 'PRC-CALC',
+    term: 'Clamping Tonnage, Shrinkage & Cycle Time Logic',
+    summary: 'Practical formulas and shop-floor rules for matching projected part area and cavity pressure to 90T–1200T presses.',
+    specs: 'Fleet: 30+ Haitian Presses (90T–1200T) | Fast T1: 7–14 Days',
+    engineeringRule: 'Include multi-cavity projected area and safety margin when selecting press tonnage and estimating cycle time.',
+    href: `${prefix}/knowledge-hub/calculators-tools/`,
+  },
 ];
 
-const paths = [
+const resinEncyclopedia: ResinEncyclopediaItem[] = [
   {
-    label: "I have a CAD file",
-    title: "Check manufacturability",
-    description: "Get engineering feedback before tooling starts.",
-    href: "/free-dfm-analysis/",
-    cta: "Get Free DFM Analysis"
+    resin: 'GPPS',
+    polymerType: 'Amorphous (Polystyrene)',
+    shrinkage: '0.4% – 0.7%',
+    meltTemp: '180°C – 240°C',
+    moldTemp: '20°C – 60°C',
+    steelMatch: 'S136 / NAK80 (Mirror Polish)',
+    partExamples: 'Clear water tanks, reservoirs, display covers',
+    moldingNotes: 'High clarity & rigidity; avoid sharp corners and excessive shear heat.',
   },
   {
-    label: "I have a molding problem",
-    title: "Diagnose the defect",
-    description: "Trace symptoms to likely process, material and tooling causes.",
-    href: "/knowledge-hub/defects-solutions/",
-    cta: "Diagnose a Defect"
+    resin: 'ABS',
+    polymerType: 'Amorphous Copolymer',
+    shrinkage: '0.4% – 0.7%',
+    meltTemp: '200°C – 250°C',
+    moldTemp: '40°C – 80°C',
+    steelMatch: 'P20 / 718H / S136',
+    partExamples: 'Appliance housings, shells, bezels, trims',
+    moldingNotes: 'Good balance of toughness, surface finish, and dimensional stability.',
   },
   {
-    label: "I need a cost decision",
-    title: "Calculate the variables",
-    description: "Use engineering calculators before requesting a quote.",
-    href: "/knowledge-hub/calculators-tools/",
-    cta: "Open Calculators"
-  }
+    resin: 'PP',
+    polymerType: 'Semi-Crystalline (Polypropylene)',
+    shrinkage: '1.0% – 2.5%',
+    meltTemp: '200°C – 260°C',
+    moldTemp: '20°C – 60°C',
+    steelMatch: 'P20 / 718H',
+    partExamples: 'Containers, caps, living hinges, fluid parts',
+    moldingNotes: 'Higher shrinkage & warpage sensitivity; balance cooling and packing.',
+  },
+  {
+    resin: 'PA66 + 30% GF',
+    polymerType: 'Semi-Crystalline (Glass-Filled)',
+    shrinkage: '0.2% – 0.5% (Flow) / 0.8% – 1.2% (X)',
+    meltTemp: '270°C – 305°C',
+    moldTemp: '60°C – 100°C',
+    steelMatch: 'SKD11 / H13 (Wear-Resistant)',
+    partExamples: 'Structural brackets, mounts, load-bearing housings',
+    moldingNotes: 'Dry before molding; glass fibers create directional shrinkage and wear.',
+  },
+  {
+    resin: 'PC',
+    polymerType: 'Amorphous (Polycarbonate)',
+    shrinkage: '0.5% – 0.7%',
+    meltTemp: '270°C – 320°C',
+    moldTemp: '70°C – 110°C',
+    steelMatch: 'S136 / 718H',
+    partExamples: 'Protective covers, lenses, impact enclosures',
+    moldingNotes: 'Requires thorough drying to prevent hydrolysis, splay, or stress cracking.',
+  },
+  {
+    resin: 'POM',
+    polymerType: 'Semi-Crystalline (Acetal)',
+    shrinkage: '1.5% – 2.5%',
+    meltTemp: '185°C – 215°C',
+    moldTemp: '50°C – 90°C',
+    steelMatch: '718H / S136',
+    partExamples: 'Gears, clips, latches, sliding mechanisms',
+    moldingNotes: 'Low friction & wear resistance; avoid overheating and gas traps.',
+  },
 ];
 
-const siteUrl = "https://www.nexmold.com";
+const defectEncyclopedia: DefectEncyclopediaItem[] = [
+  {
+    defect: 'Sink Marks (凹陷/缩水)',
+    category: 'Dimensional & Surface',
+    symptoms: 'Depressions opposite thick ribs, bosses, or heavy wall sections.',
+    rootCauses: 'Insufficient pack/hold pressure or short hold time; rib thickness exceeding ~0.5–0.6× nominal wall; early gate freeze.',
+    remedies: 'Coring out thick ribs/bosses, increase holding pressure & hold duration, and verify gate sizing.',
+  },
+  {
+    defect: 'Warpage (翘曲变形)',
+    category: 'Dimensional & Geometry',
+    symptoms: 'Twisting, bowing, or flatness deviation after ejection.',
+    rootCauses: 'Uneven mold cooling between core and cavity; anisotropic shrinkage in fiber-filled or semi-crystalline resins.',
+    remedies: 'Balance cooling channel temperatures, optimize pack profile, and refine gate locations to equalize flow.',
+  },
+  {
+    defect: 'Flash (飞边/披锋)',
+    category: 'Mold & Clamping',
+    symptoms: 'Thin plastic flash along parting line, ejector pins, or moving inserts.',
+    rootCauses: 'Insufficient clamp tonnage; worn steel/parting surfaces; excessive venting clearance.',
+    remedies: 'Check clamping force vs. projected area, reduce injection/pack pressure, and inspect parting/slide fit.',
+  },
+  {
+    defect: 'Short Shot (缺料/短射)',
+    category: 'Filling & Venting',
+    symptoms: 'Incomplete cavities, thin edges, or long flow paths not filled.',
+    rootCauses: 'Trapped air at end of fill; too low melt/mold temperature or injection speed; narrow runners/gates.',
+    remedies: 'Add venting at end-of-fill zones, increase fill speed/temperature, or enlarge gate/runner cross-section.',
+  },
+  {
+    defect: 'Weld / Knit Lines (熔接痕)',
+    category: 'Flow Front & Appearance',
+    symptoms: 'Visible line or notch where two melt fronts meet around holes or multi-gates.',
+    rootCauses: 'Poor air evacuation at meeting front; low melt/mold temperature preventing molecular entanglement.',
+    remedies: 'Add vents at weld zones, raise melt and mold temperatures, and adjust gate position.',
+  },
+  {
+    defect: 'Silver Streaks / Splay (银丝/气纹)',
+    category: 'Resin & Thermal',
+    symptoms: 'Silvery streaks along flow direction on part surface.',
+    rootCauses: 'Moisture in hygroscopic resin, volatile additives, or thermal degradation from excessive shear/barrel heat.',
+    remedies: 'Dry resin properly before molding, lower barrel temperature/back pressure, and check nozzle/gate shear.',
+  },
+];
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'NXMOLDS Injection Molding & Tooling Engineering Encyclopedia',
+  url: canonicalUrl,
+  description:
+    'Comprehensive injection molding and mold tooling encyclopedia covering resins, mold steels, DFM & ISO 2768-m / DIN 16742 tolerances, defect remedies, and tonnage/shrinkage calculators.',
+  publisher: {
+    '@type': 'Organization',
+    name: 'NXMOLDS',
+    url: siteUrl,
+  },
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>Injection Molding Engineering Knowledge Hub | NEXMOLD</title>
-
+  <title>Injection Molding & Tooling Engineering Encyclopedia | NXMOLDS</title>
   <meta
     name="description"
-    content="NEXMOLD Engineering Knowledge Hub covering injection molding DFM, tolerances, tooling, mold steel, materials, defects, calculators and manufacturing engineering resources."
+    content="NXMOLDS injection molding & tooling encyclopedia: resins (GPPS, ABS, PP, PA66-GF30, PC, POM), mold steels, DFM & ISO 2768-m / DIN 16742 tolerances, defect troubleshooting, and calculators."
   />
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="en" href={`${siteUrl}/knowledge-hub/`} />
+  <link rel="alternate" hreflang="de" href={`${siteUrl}/de/knowledge-hub/`} />
+  <link rel="alternate" hreflang="fr" href={`${siteUrl}/fr/knowledge-hub/`} />
+  <link rel="alternate" hreflang="x-default" href={`${siteUrl}/knowledge-hub/`} />
 
-  <link rel="canonical" href={`${siteUrl}/knowledge-hub/`} />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "NEXMOLD Injection Molding Engineering Knowledge Hub",
-    url: `${siteUrl}/knowledge-hub/`,
-    description:
-      "Engineering resources for plastic injection molding, mold design, tooling, materials, DFM, tolerances and manufacturing.",
-    publisher: {
-      "@type": "Organization",
-      name: "NEXMOLD",
-      url: siteUrl
-    },
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: hubs.map((hub, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: hub.title,
-        url: `${siteUrl}${hub.href}`
-      }))
-    }
-  })} />
+  <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
 </head>
 
-<body>
-  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+<body class="bg-white text-[#0F2B5B] font-sans antialiased selection:bg-[#EA580C] selection:text-white flex flex-col min-h-screen">
 
-  <Header />
+  <Header lang={lang} />
 
-  <main>
-    <!-- HERO: awareness 鈫?exploration -->
-    <section class="hub-hero">
-      <div class="hero-noise"></div>
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <span class="eyebrow"><i></i> NEXMOLD ENGINEERING KNOWLEDGE HUB</span>
+  <main class="flex-grow">
 
-          <h1>
-            Injection Molding
-            <strong>Engineering Knowledge</strong>
-          </h1>
+    <!-- 1. 百科全书页头 + 实时检索条 -->
+    <section class="bg-white border-b border-[#0F2B5B]/15 py-12 lg:py-16">
+      <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F8FAFC] border border-[#0F2B5B]/15 font-mono text-[10px] sm:text-xs font-black text-[#EA580C] uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
+              <span>NXMOLDS MOLDING & TOOLING ENCYCLOPEDIA // ISO 2768-m & DIN 16742</span>
+            </div>
 
-          <p class="hero-lead">
-            Technical resources for plastic injection molding, mold design, tooling,
-            materials, DFM, tolerances, defects and production engineering.
-          </p>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-[1000] tracking-tight uppercase italic text-[#0F2B5B] leading-[1.03]">
+              Injection Molding & Tooling <span class="text-[#EA580C]">Encyclopedia</span>
+            </h1>
 
-          <div class="hero-proof">
-            <span><b>01</b> DESIGN</span>
-            <span><b>02</b> TOOLING</span>
-            <span><b>03</b> PRODUCTION</span>
-            <span><b>04</b> QUALITY</span>
+            <p class="text-sm sm:text-base text-[#0F2B5B]/75 leading-relaxed max-w-2xl font-medium">
+              Complete engineering reference for custom plastic injection molding and mold making—covering resins, mold steels, SPI/VDI finishes, DFM & tolerances, molding defects, and calculators, backed by our 30+ Haitian press fleet (90T–1200T) and 7–14 day T1 tooling in Dongguan.
+            </p>
           </div>
 
-          <div class="actions">
-            <a href="/free-dfm-analysis/" class="primary magnetic" data-funnel="hero-dfm">
-              Get Free DFM Analysis <span>→</span>
-            </a>
-            <a href="#knowledge" class="secondary" data-funnel="hero-explore">
-              Explore Knowledge Base <span>→</span>
-            </a>
-          </div>
-
-          <p class="microcopy">
-            No obligation 路 Engineering-first review 路 Designed for real manufacturing decisions
-          </p>
-        </div>
-
-        <div class="technical-graphic reveal reveal-delay">
-          <div class="scanline"></div>
-          <div class="graphic-inner">
-            <div class="graphic-header">
-              <span>ENGINEERING SYSTEM</span>
-              <b>NX-01 / LIVE</b>
+          <div class="lg:col-span-4 grid grid-cols-2 gap-3.5">
+            <div class="bg-[#F8FAFC] border border-[#0F2B5B]/15 border-t-2 border-t-[#EA580C] p-4 rounded-xs">
+              <div class="font-mono text-xl sm:text-2xl font-[1000] text-[#EA580C]">90T–1200T</div>
+              <div class="font-mono text-[10px] font-bold text-[#0F2B5B]/70 uppercase mt-1">30+ Haitian Presses</div>
             </div>
-
-            <div class="orbit orbit-a"></div>
-            <div class="orbit orbit-b"></div>
-            <div class="orbit orbit-c"></div>
-
-            <div class="graphic-circle">
-              <div class="pulse-ring"></div>
-              <div class="circle-center">NEX<br />MOLD</div>
+            <div class="bg-[#F8FAFC] border border-[#0F2B5B]/15 border-t-2 border-t-[#0F2B5B] p-4 rounded-xs">
+              <div class="font-mono text-xl sm:text-2xl font-[1000] text-[#0F2B5B]">7–14 Days</div>
+              <div class="font-mono text-[10px] font-bold text-[#0F2B5B]/70 uppercase mt-1">Fast T1 Tooling</div>
             </div>
-
-            <div class="connector connector-1"></div>
-            <div class="connector connector-2"></div>
-            <div class="connector connector-3"></div>
-            <div class="connector connector-4"></div>
-
-            <div class="graphic-node node-1"><small>01</small> DFM</div>
-            <div class="graphic-node node-2"><small>02</small> TOOLS</div>
-            <div class="graphic-node node-3"><small>03</small> MATERIAL</div>
-            <div class="graphic-node node-4"><small>04</small> QUALITY</div>
-
-            <div class="data-card data-a">
-              <span>DESIGN RISK</span>
-              <b>SCAN READY</b>
+            <div class="bg-[#F8FAFC] border border-[#0F2B5B]/15 border-t-2 border-t-[#0F2B5B] p-4 rounded-xs">
+              <div class="font-mono text-xl sm:text-2xl font-[1000] text-[#0F2B5B]">ISO 2768-m</div>
+              <div class="font-mono text-[10px] font-bold text-[#0F2B5B]/70 uppercase mt-1">DIN 16742 & CMM</div>
             </div>
-            <div class="data-card data-b">
-              <span>KNOWLEDGE</span>
-              <b>CONNECTED</b>
-            </div>
-
-            <div class="graphic-footer">
-              <span>PRECISION TOOLING / INJECTION MOLDING</span>
-              <span>SYS. ONLINE</span>
+            <div class="bg-[#F8FAFC] border border-[#0F2B5B]/15 border-t-2 border-t-[#EA580C] p-4 rounded-xs">
+              <div class="font-mono text-xl sm:text-2xl font-[1000] text-[#EA580C]">FOB / DDP</div>
+              <div class="font-mono text-[10px] font-bold text-[#0F2B5B]/70 uppercase mt-1">Dongguan Export</div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="hero-scroll">
-        <span>SCROLL TO EXPLORE</span><i></i>
-      </div>
-    </section>
-
-    <!-- INTENT ROUTER: visitors self-select their buying/problem intent -->
-    <section class="intent-router">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span>START WITH YOUR INTENT</span>
-            <h2>What are you trying to solve?</h2>
-          </div>
-          <p>
-            The fastest path is not more content. It is the right engineering decision,
-            followed by the right next action.
-          </p>
-        </div>
-
-        <div class="path-grid">
-          {paths.map((path, index) => (
-            <a href={path.href} class="path-card reveal" data-funnel={`intent-${index + 1}`}>
-              <span class="path-index">0{index + 1}</span>
-              <div class="path-label">{path.label}</div>
-              <h3>{path.title}</h3>
-              <p>{path.description}</p>
-              <strong>{path.cta} <em>→</em></strong>
+        <!-- 百科搜索与分类筛选条 -->
+        <div class="bg-[#F8FAFC] border border-[#0F2B5B]/15 p-4 sm:p-5 rounded-xs space-y-4">
+          <div class="flex flex-col md:flex-row gap-3">
+            <div class="flex-1 relative">
+              <input
+                id="ency-search-input"
+                type="text"
+                placeholder="Search encyclopedia terms: GPPS, PA66-GF30, S136, P20, sink marks, warpage, draft, tonnage..."
+                class="w-full px-4 py-3 bg-white border border-[#0F2B5B]/20 rounded-xs font-mono text-xs sm:text-sm text-[#0F2B5B] placeholder-[#0F2B5B]/45 focus:outline-none focus:border-[#EA580C]"
+              />
+            </div>
+            <a
+              href="#ency-rfq"
+              class="px-6 py-3 bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-xs font-black uppercase tracking-wider rounded-xs transition-colors text-center shrink-0 flex items-center justify-center"
+            >
+              Upload CAD / 24h DFM →
             </a>
-          ))}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div id="ency-domain-tabs" class="flex flex-wrap gap-2 font-mono text-[11px] font-bold">
+              <button type="button" data-domain="all" class="ency-domain-btn px-3 py-1.5 rounded-xs border border-[#EA580C] bg-[#EA580C] text-white cursor-pointer">All Topics (10)</button>
+              <button type="button" data-domain="materials" class="ency-domain-btn px-3 py-1.5 rounded-xs border border-[#0F2B5B]/15 bg-white text-[#0F2B5B] hover:border-[#EA580C] cursor-pointer">Materials & Resins</button>
+              <button type="button" data-domain="tooling" class="ency-domain-btn px-3 py-1.5 rounded-xs border border-[#0F2B5B]/15 bg-white text-[#0F2B5B] hover:border-[#EA580C] cursor-pointer">Tooling & Steel</button>
+              <button type="button" data-domain="dfm" class="ency-domain-btn px-3.5 py-1.5 rounded-xs border border-[#0F2B5B]/15 bg-white text-[#0F2B5B] hover:border-[#EA580C] cursor-pointer">DFM & Tolerances</button>
+              <button type="button" data-domain="defects" class="ency-domain-btn px-3.5 py-1.5 rounded-xs border border-[#0F2B5B]/15 bg-white text-[#0F2B5B] hover:border-[#EA580C] cursor-pointer">Defects & Remedies</button>
+              <button type="button" data-domain="process" class="ency-domain-btn px-3.5 py-1.5 rounded-xs border border-[#0F2B5B]/15 bg-white text-[#0F2B5B] hover:border-[#EA580C] cursor-pointer">Calculators & Process</button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 font-mono text-[10px] font-bold text-[#0F2B5B]/70">
+              <a href="#resins-encyclopedia" class="underline hover:text-[#EA580C]">Resin Table</a>
+              <span>•</span>
+              <a href="#defects-encyclopedia" class="underline hover:text-[#EA580C]">Defect Table</a>
+              <span>•</span>
+              <a href="#calculators-encyclopedia" class="underline hover:text-[#EA580C]">Calculators</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- KNOWLEDGE CLUSTERS: SEO/GEO topical authority layer -->
-    <section id="knowledge" class="knowledge">
-      <div class="container">
-        <div class="section-heading reveal">
+    <!-- 2. 工程百科词条矩阵（可按分类与关键词实时过滤） -->
+    <section class="bg-[#F8FAFC] border-b border-[#0F2B5B]/15 py-14">
+      <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+        <div class="flex items-center justify-between">
           <div>
-            <span>KNOWLEDGE ARCHITECTURE</span>
-            <h2>Explore the engineering platform</h2>
+            <span class="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[#EA580C] block mb-1">
+              INDEXED ENGINEERING ENTRIES
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-[1000] uppercase italic text-[#0F2B5B]">
+              Core Molding & Tooling Entries
+            </h2>
           </div>
-          <p>
-            Every topic is structured as a connected engineering knowledge cluster 鈥?            from design decisions to tooling, production and quality.
-          </p>
+          <span id="ency-count-label" class="font-mono text-xs font-bold text-[#0F2B5B]/70">
+            Showing {encyclopediaEntries.length} entries
+          </span>
         </div>
 
-        <div class="hub-grid">
-          {hubs.map((hub) => (
-            <a href={hub.href} class="hub-card reveal" data-funnel={`hub-${hub.number}`}>
-              <div class="hub-top">
-                <span>{hub.number}</span>
-                <b>→</b>
-              </div>
-
-              <div class="hub-content">
-                <div class="hub-kicker">{hub.kicker}</div>
-                <h2>{hub.title}</h2>
-                <p>{hub.description}</p>
-                <div class="hub-bottom">
-                  <strong>{hub.action}<em>→</em></strong>
-                  <small>{hub.metric}</small>
+        <div id="ency-entries-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {encyclopediaEntries.map((item) => (
+            <article
+              class="ency-entry-card bg-white border border-[#0F2B5B]/15 hover:border-[#EA580C] border-l-4 border-l-[#0F2B5B] hover:border-l-[#EA580C] p-6 rounded-xs flex flex-col justify-between transition-all shadow-2xs"
+              data-domain={item.domain}
+              data-search={`${item.code} ${item.domainLabel} ${item.term} ${item.summary} ${item.specs} ${item.engineeringRule}`.toLowerCase()}
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between font-mono text-[10px] font-black uppercase tracking-wider">
+                  <span class="text-[#EA580C]">{item.domainLabel}</span>
+                  <span class="text-[#0F2B5B]/55">{item.code}</span>
                 </div>
+
+                <h3 class="text-lg sm:text-xl font-black text-[#0F2B5B] leading-snug">
+                  {item.term}
+                </h3>
+
+                <p class="text-xs sm:text-sm text-[#0F2B5B]/80 leading-relaxed">
+                  {item.summary}
+                </p>
+
+                <div class="bg-[#F8FAFC] border border-[#0F2B5B]/10 px-3.5 py-2.5 rounded-xs font-mono text-[11px] font-bold text-[#0F2B5B]">
+                  {item.specs}
+                </div>
+
+                <p class="text-xs text-[#0F2B5B]/75 leading-relaxed pt-1">
+                  <strong class="font-mono uppercase text-[11px] text-[#EA580C]">Shop-Floor Rule: </strong>
+                  {item.engineeringRule}
+                </p>
               </div>
-              <div class="card-line"></div>
-            </a>
+
+              <div class="pt-4 mt-4 border-t border-[#0F2B5B]/10 flex items-center justify-between font-mono text-xs font-black">
+                <a href={item.href} class="text-[#0F2B5B] hover:text-[#EA580C] uppercase tracking-wider">
+                  Open Detailed Guide →
+                </a>
+                <a href="#ency-rfq" class="text-[#EA580C] hover:underline uppercase text-[11px]">
+                  Ask DFM
+                </a>
+              </div>
+            </article>
           ))}
         </div>
-      </div>
-    </section>
 
-    <!-- PROCESS: converts education into a commercial journey -->
-    <section class="conversion-process">
-      <div class="container">
-        <div class="process-head reveal">
-          <span>FROM SEARCH TO SOURCING</span>
-          <h2>Learn → Validate → Engineer → Manufacture</h2>
-          <p>
-            Knowledge should remove uncertainty, not become a dead end. Each stage
-            gives the visitor a logical next step toward a manufacturing conversation.
-          </p>
-        </div>
-
-        <div class="process-line">
-          <div class="process-step reveal">
-            <span>01</span>
-            <b>DISCOVER</b>
-            <p>Find the answer to a technical question.</p>
-          </div>
-          <div class="process-step reveal">
-            <span>02</span>
-            <b>VALIDATE</b>
-            <p>Use a calculator, tolerance guide or diagnostic.</p>
-          </div>
-          <div class="process-step reveal">
-            <span>03</span>
-            <b>ENGINEER</b>
-            <p>Send the CAD and discuss DFM or tooling risk.</p>
-          </div>
-          <div class="process-step reveal">
-            <span>04</span>
-            <b>MANUFACTURE</b>
-            <p>Move from engineering approval to tooling and molding.</p>
-          </div>
+        <div id="ency-empty-state" class="hidden bg-white border border-dashed border-[#0F2B5B]/25 p-10 rounded-xs text-center space-y-2">
+          <p class="font-mono text-sm font-black text-[#0F2B5B]">No matching encyclopedia entries found.</p>
+          <p class="text-xs text-[#0F2B5B]/70">Try another keyword such as GPPS, PA66, S136, sink, warpage, or draft.</p>
         </div>
       </div>
     </section>
 
-    <!-- STATS / TRUST: reinforces authority without inventing claims -->
-    <section class="authority">
-      <div class="container authority-grid">
-        <div class="authority-copy reveal">
-          <span>ENGINEERING-FIRST PLATFORM</span>
-          <h2>Built to answer the question behind the search.</h2>
-          <p>
-            Instead of isolated blog posts, the hub connects technical education,
-            practical tools, diagnosis and engineering support into one continuous journey.
-          </p>
+    <!-- 3. 工程塑料百科全表 -->
+    <section id="resins-encyclopedia" class="bg-white border-b border-[#0F2B5B]/15 py-16">
+      <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[#EA580C] block mb-1">
+              POLYMER & TOOLING REFERENCE MATRIX
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-[1000] uppercase italic text-[#0F2B5B]">
+              Injection Molding Resins Encyclopedia
+            </h2>
+          </div>
+          <a href={`${prefix}/materials`} class="font-mono text-xs font-black text-[#EA580C] hover:underline uppercase">
+            Browse Full 180+ Resin Database →
+          </a>
         </div>
 
-        <div class="authority-stats">
-          <div class="stat reveal">
-            <strong data-count="5">0</strong>
-            <span>Core engineering clusters</span>
-          </div>
-          <div class="stat reveal">
-            <strong data-count="4">0</strong>
-            <span>Decision stages</span>
-          </div>
-          <div class="stat reveal">
-            <strong data-count="1">0</strong>
-            <span>Direct engineering path</span>
-          </div>
+        <div class="overflow-x-auto border border-[#0F2B5B]/15 rounded-xs shadow-2xs">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#0F2B5B] text-white font-mono text-[10px] uppercase tracking-wider">
+                <th class="py-3.5 px-4">Resin</th>
+                <th class="py-3.5 px-4">Polymer Type</th>
+                <th class="py-3.5 px-4 text-orange-300">Shrinkage</th>
+                <th class="py-3.5 px-4">Melt / Mold Temp</th>
+                <th class="py-3.5 px-4">Tooling Steel Match</th>
+                <th class="py-3.5 px-4">Typical Parts</th>
+                <th class="py-3.5 px-4">Engineering Notes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#0F2B5B]/10 text-[#0F2B5B]">
+              {resinEncyclopedia.map((r) => (
+                <tr class="hover:bg-[#F8FAFC]">
+                  <td class="py-3.5 px-4 font-mono font-black text-[#0F2B5B] whitespace-nowrap">{r.resin}</td>
+                  <td class="py-3.5 px-4 text-[#0F2B5B]/80 whitespace-nowrap">{r.polymerType}</td>
+                  <td class="py-3.5 px-4 font-mono font-bold text-[#EA580C] whitespace-nowrap">{r.shrinkage}</td>
+                  <td class="py-3.5 px-4 font-mono text-[#0F2B5B]/85 whitespace-nowrap">{r.meltTemp} / {r.moldTemp}</td>
+                  <td class="py-3.5 px-4 font-mono font-bold text-[#0F2B5B] whitespace-nowrap">{r.steelMatch}</td>
+                  <td class="py-3.5 px-4 text-[#0F2B5B]/85 font-medium">{r.partExamples}</td>
+                  <td class="py-3.5 px-4 text-[#0F2B5B]/75">{r.moldingNotes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- PRIMARY COMMERCIAL CTA -->
-    <section class="dfm-cta">
-      <div class="container">
-        <div class="dfm-inner reveal">
-          <div class="cta-grid">
-            <div>
-              <span>ENGINEERING SUPPORT</span>
-              <h2>
-                Have a CAD file?
-                <br />
-                <mark>Let's review it.</mark>
-              </h2>
-              <p>
-                Get engineering feedback on manufacturability, tooling risks,
-                draft, wall thickness, parting line, gates, undercuts and potential
-                molding defects.
-              </p>
-            </div>
+    <!-- 4. 注塑缺陷百科全表 -->
+    <section id="defects-encyclopedia" class="bg-[#F8FAFC] border-b border-[#0F2B5B]/15 py-16">
+      <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+        <div>
+          <span class="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[#EA580C] block mb-1">
+            DEFECT DIAGNOSIS & REMEDY MATRIX
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-[1000] uppercase italic text-[#0F2B5B]">
+            Molding Defects & Root-Cause Encyclopedia
+          </h2>
+        </div>
 
-            <div class="cta-side">
-              <div class="cta-orbit" aria-hidden="true">
-                <span>DFM</span>
+        <div class="overflow-x-auto bg-white border border-[#0F2B5B]/15 rounded-xs shadow-2xs">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#0F2B5B] text-white font-mono text-[10px] uppercase tracking-wider">
+                <th class="py-3.5 px-4">Defect</th>
+                <th class="py-3.5 px-4">Domain</th>
+                <th class="py-3.5 px-4">Visual Symptoms</th>
+                <th class="py-3.5 px-4 text-orange-300">Root Causes</th>
+                <th class="py-3.5 px-4">Engineering Remedies</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#0F2B5B]/10 text-[#0F2B5B]">
+              {defectEncyclopedia.map((d) => (
+                <tr class="hover:bg-[#F8FAFC]">
+                  <td class="py-3.5 px-4 font-mono font-black text-[#0F2B5B] whitespace-nowrap">{d.defect}</td>
+                  <td class="py-3.5 px-4 font-mono text-[11px] text-[#0F2B5B]/70 whitespace-nowrap">{d.category}</td>
+                  <td class="py-3.5 px-4 text-[#0F2B5B]/80">{d.symptoms}</td>
+                  <td class="py-3.5 px-4 text-[#0F2B5B]/85 font-medium">{d.rootCauses}</td>
+                  <td class="py-3.5 px-4 text-[#0F2B5B]/85">{d.remedies}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 工程计算工具区 -->
+    <section id="calculators-encyclopedia" class="bg-white border-b border-[#0F2B5B]/15 py-16">
+      <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+        <div>
+          <span class="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[#EA580C] block mb-1">
+            PRACTICAL SHOP-FLOOR CALCULATORS
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-[1000] uppercase italic text-[#0F2B5B]">
+            Clamping Tonnage & Cavity Shrinkage Calculators
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-[#F8FAFC] border border-[#0F2B5B]/15 p-6 sm:p-8 rounded-xs space-y-5">
+            <h3 class="text-lg font-black uppercase italic text-[#0F2B5B] border-b border-[#0F2B5B]/10 pb-3">
+              Clamping Tonnage Estimator
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+              <div>
+                <label for="ency-area" class="block font-bold text-[#0F2B5B] uppercase mb-1.5">Projected Area (cm²)</label>
+                <input id="ency-area" type="number" min="1" max="30000" value="240" class="w-full p-3 bg-white border border-[#0F2B5B]/20 rounded-xs font-bold text-[#0F2B5B] focus:outline-none focus:border-[#EA580C]" />
               </div>
-              <a href="/free-dfm-analysis/" data-funnel="final-dfm">
-                Upload CAD <span>→</span>
-              </a>
-              <small>TURN KNOWLEDGE INTO AN ENGINEERING DECISION</small>
+              <div>
+                <label for="ency-pressure" class="block font-bold text-[#0F2B5B] uppercase mb-1.5">Cavity Pressure (bar)</label>
+                <select id="ency-pressure" class="w-full p-3 bg-white border border-[#0F2B5B]/20 rounded-xs font-bold text-[#0F2B5B] focus:outline-none focus:border-[#EA580C]">
+                  <option value="250">250 bar (Easy Flow / Thin-to-Med)</option>
+                  <option value="350" selected>350 bar (Standard GPPS / ABS / PP)</option>
+                  <option value="450">450 bar (Glass-Filled / High Viscosity)</option>
+                </select>
+              </div>
+            </div>
+            <div class="bg-white border border-[#0F2B5B]/15 p-4 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono">
+              <div>
+                <span class="block text-[10px] font-bold text-[#0F2B5B]/60 uppercase">Estimated Force (1.2× Margin)</span>
+                <span id="ency-tons-out" class="text-2xl font-[1000] text-[#EA580C]">100.8 Tons</span>
+              </div>
+              <span id="ency-fleet-note" class="text-[11px] font-bold text-[#0F2B5B] bg-[#F8FAFC] px-3 py-1.5 rounded-xs border border-[#0F2B5B]/15">
+                Fits 90T–1200T Haitian Fleet
+              </span>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] border border-[#0F2B5B]/15 p-6 sm:p-8 rounded-xs space-y-5">
+            <h3 class="text-lg font-black uppercase italic text-[#0F2B5B] border-b border-[#0F2B5B]/10 pb-3">
+              Cavity Shrinkage Allowance Calculator
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+              <div>
+                <label for="ency-dim" class="block font-bold text-[#0F2B5B] uppercase mb-1.5">Part Dimension (mm)</label>
+                <input id="ency-dim" type="number" min="0.1" max="5000" value="120" step="0.1" class="w-full p-3 bg-white border border-[#0F2B5B]/20 rounded-xs font-bold text-[#0F2B5B] focus:outline-none focus:border-[#EA580C]" />
+              </div>
+              <div>
+                <label for="ency-shrink" class="block font-bold text-[#0F2B5B] uppercase mb-1.5">Shrinkage Rate (%)</label>
+                <input id="ency-shrink" type="number" min="0.05" max="6" value="0.5" step="0.05" class="w-full p-3 bg-white border border-[#0F2B5B]/20 rounded-xs font-bold text-[#0F2B5B] focus:outline-none focus:border-[#EA580C]" />
+              </div>
+            </div>
+            <div class="bg-white border border-[#0F2B5B]/15 p-4 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono">
+              <div>
+                <span class="block text-[10px] font-bold text-[#0F2B5B]/60 uppercase">Cold Mold Cavity Target</span>
+                <span id="ency-cavity-out" class="text-2xl font-[1000] text-[#0F2B5B]">120.60 mm</span>
+              </div>
+              <span id="ency-delta-out" class="text-[11px] font-bold text-[#EA580C] bg-orange-50 px-3 py-1.5 rounded-xs border border-orange-200">
+                Shrink Allowance: +0.60 mm
+              </span>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- 6. CAD / DFM 询盘区 -->
+    <section id="ency-rfq" class="bg-[#F8FAFC] py-16">
+      <div class="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="bg-white border-2 border-[#0F2B5B]/15 border-t-4 border-t-[#EA580C] p-6 sm:p-10 rounded-xs shadow-sm">
+          <div class="border-b border-[#0F2B5B]/15 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] font-black uppercase tracking-widest text-[#EA580C]">
+                DIRECT ENGINEERING DFM & TOOLING QUOTE
+              </span>
+              <h2 class="text-2xl font-[1000] uppercase italic text-[#0F2B5B]">
+                Send Your 3D CAD for DFM & Quotation
+              </h2>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xs">
+              ✓ NDA Protected • {contactEmail}
+            </span>
+          </div>
+
+          <div id="ency-rfq-success" class="hidden bg-[#F8FAFC] border-2 border-[#EA580C] p-6 rounded-xs text-center mb-6">
+            <h4 class="font-black text-[#EA580C] text-lg uppercase italic mb-1">✓ Inquiry Submitted</h4>
+            <p class="text-xs text-[#0F2B5B]">Thank you. Our engineering team will review your CAD/DFM notes and reply within 24 hours.</p>
+          </div>
+
+          <form id="ency-rfq-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="space-y-4 font-mono text-xs">
+            <input type="hidden" name="access_key" value={web3formsKey} />
+            <input type="hidden" name="from_name" value="NXMOLDS Encyclopedia RFQ" />
+            <input type="hidden" name="subject" value="[Encyclopedia RFQ] Injection Molding & DFM Review - nxmolds.com" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ency-name" class="block font-bold text-[#0F2B5B] uppercase mb-1">Your Name *</label>
+                <input id="ency-name" name="name" type="text" required placeholder="Full name" class="w-full p-3 bg-[#F8FAFC] border border-[#0F2B5B]/20 rounded-xs font-sans focus:outline-none focus:border-[#EA580C]" />
+              </div>
+              <div>
+                <label for="ency-email" class="block font-bold text-[#0F2B5B] uppercase mb-1">Work Email *</label>
+                <input id="ency-email" name="email" type="email" required placeholder="name@company.com" class="w-full p-3 bg-[#F8FAFC] border border-[#0F2B5B]/20 rounded-xs font-sans focus:outline-none focus:border-[#EA580C]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ency-resin-field" class="block font-bold text-[#0F2B5B] uppercase mb-1">Resin / Material</label>
+                <input id="ency-resin-field" name="material" type="text" placeholder="e.g. GPPS, ABS, PP, PA66-GF30, PC, POM" class="w-full p-3 bg-[#F8FAFC] border border-[#0F2B5B]/20 rounded-xs font-sans focus:outline-none focus:border-[#EA580C]" />
+              </div>
+              <div>
+                <label for="ency-qty-field" class="block font-bold text-[#0F2B5B] uppercase mb-1">Estimated Quantity</label>
+                <input id="ency-qty-field" name="quantity" type="text" placeholder="e.g. 500 T1 or 20,000+ pcs" class="w-full p-3 bg-[#F8FAFC] border border-[#0F2B5B]/20 rounded-xs font-sans focus:outline-none focus:border-[#EA580C]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="ency-notes-field" class="block font-bold text-[#0F2B5B] uppercase mb-1">Part / Tooling / Tolerance Notes</label>
+              <textarea id="ency-notes-field" name="message" rows="3" placeholder="Share dimensions, tolerances (ISO 2768-m / DIN 16742), surface finish, or CAD link..." class="w-full p-3 bg-[#F8FAFC] border border-[#0F2B5B]/20 rounded-xs font-sans focus:outline-none focus:border-[#EA580C]"></textarea>
+            </div>
+
+            <div>
+              <label for="ency-cad-file" class="block font-bold text-[#0F2B5B] uppercase mb-1">Attach 3D CAD (.STEP, .IGES, .X_T, .ZIP — Max 5MB)</label>
+              <input id="ency-cad-file" name="attachment" type="file" accept=".step,.stp,.iges,.igs,.x_t,.sldprt,.zip" class="w-full p-2.5 bg-[#F8FAFC] border border-[#0F2B5B]/20 rounded-xs text-[11px]" />
+            </div>
+
+            <button type="submit" id="ency-rfq-submit" class="w-full py-3.5 bg-[#EA580C] hover:bg-[#C2410C] text-white font-black uppercase tracking-wider rounded-xs transition-colors cursor-pointer">
+              Submit for 24h DFM & Quote →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Persistent conversion rail: keeps the commercial action available while browsing -->
-  <aside class="conversion-rail" aria-label="Engineering support">
-    <span>NEED ENGINEERING HELP?</span>
-    <a href="/free-dfm-analysis/" data-funnel="sticky-dfm">Free DFM Analysis →</a>
-  </aside>
+  <EcosystemFooter lang={lang} />
 
-  <Footer />
+  <script is:inline define:vars={{ contactEmail }}>
+    function initEncyclopediaHub() {
+      const searchInput = document.getElementById('ency-search-input');
+      const domainBtns = document.querySelectorAll('.ency-domain-btn');
+      const cards = document.querySelectorAll('.ency-entry-card');
+      const countLabel = document.getElementById('ency-count-label');
+      const emptyState = document.getElementById('ency-empty-state');
 
-  <script>
-    const progressBar = document.getElementById("progress-bar");
+      let activeDomain = 'all';
+      let query = '';
 
-    const updateProgress = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      const value = max > 0 ? (window.scrollY / max) * 100 : 0;
-      if (progressBar) progressBar.style.width = `${value}%`;
-    };
-
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
+      const filterEntries = () => {
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const dom = card.getAttribute('data-domain') || '';
+          const corpus = card.getAttribute('data-search') || '';
+          const matchDomain = activeDomain === 'all' || dom === activeDomain;
+          const matchQuery = !query || corpus.includes(query);
+          const show = matchDomain && matchQuery;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
         });
-      },
-      { threshold: 0.12 }
-    );
 
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    const counters = document.querySelectorAll("[data-count]");
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const target = Number((entry.target as HTMLElement).dataset.count || 0);
-          const duration = 900;
-          const start = performance.now();
-
-          const tick = (now: number) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            (entry.target as HTMLElement).textContent = Math.round(target * eased).toString();
-            if (progress < 1) requestAnimationFrame(tick);
-          };
-
-          requestAnimationFrame(tick);
-          counterObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.8 }
-    );
-
-    counters.forEach((counter) => counterObserver.observe(counter));
-
-    // Lightweight interaction tracking. If GA4/other analytics is installed,
-    // these events become useful funnel checkpoints without requiring a dependency.
-    document.querySelectorAll<HTMLElement>("[data-funnel]").forEach((link) => {
-      link.addEventListener("click", () => {
-        const eventName = link.dataset.funnel;
-        window.dispatchEvent(
-          new CustomEvent("nexmold:funnel", { detail: { event: eventName } })
-        );
-
-        if (typeof (window as Window & { gtag?: (...args: any[]) => void }).gtag === "function") {
-          (window as Window & { gtag?: (...args: any[]) => void }).gtag?.("event", "knowledge_funnel_click", {
-            funnel_stage: eventName,
-            page_type: "knowledge_hub"
-          });
+        if (countLabel) {
+          countLabel.textContent = `Showing ${visibleCount} of ${cards.length} entries`;
         }
-      });
-    });
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+      };
 
-    // Small magnetic CTA effect on desktop only.
-    document.querySelectorAll<HTMLElement>(".magnetic").forEach((button) => {
-      button.addEventListener("mousemove", (event: MouseEvent) => {
-        if (window.innerWidth < 900) return;
-        const rect = button.getBoundingClientRect();
-        const x = (event.clientX - rect.left - rect.width / 2) * 0.08;
-        const y = (event.clientY - rect.top - rect.height / 2) * 0.08;
-        button.style.transform = `translate(${x}px, ${y}px)`;
+      searchInput?.addEventListener('input', (e) => {
+        query = (e.target.value || '').toLowerCase().trim();
+        filterEntries();
       });
 
-      button.addEventListener("mouseleave", () => {
-        button.style.transform = "";
+      domainBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          domainBtns.forEach((b) => {
+            b.classList.remove('bg-[#EA580C]', 'text-white', 'border-[#EA580C]');
+            b.classList.add('bg-white', 'text-[#0F2B5B]', 'border-[#0F2B5B]/15');
+          });
+          btn.classList.add('bg-[#EA580C]', 'text-white', 'border-[#EA580C]');
+          btn.classList.remove('bg-white', 'text-[#0F2B5B]', 'border-[#0F2B5B]/15');
+          activeDomain = btn.getAttribute('data-domain') || 'all';
+          filterEntries();
+        });
       });
-    });
+
+      // 锁模力计算器
+      const areaEl = document.getElementById('ency-area');
+      const pressEl = document.getElementById('ency-pressure');
+      const tonsOut = document.getElementById('ency-tons-out');
+      const fleetNote = document.getElementById('ency-fleet-note');
+
+      const updateTons = () => {
+        if (!areaEl || !pressEl || !tonsOut) return;
+        const area = Math.max(0, Number(areaEl.value) || 0);
+        const bar = Math.max(0, Number(pressEl.value) || 350);
+        const tons = (area * bar * 0.00102 * 1.2).toFixed(1);
+        tonsOut.textContent = `${tons} Tons`;
+        if (fleetNote) {
+          const v = Number(tons);
+          fleetNote.textContent = v <= 1200
+            ? (v < 90 ? 'Small / Mid Press Range' : 'Fits 90T–1200T Haitian Fleet')
+            : 'Exceeds 1200T Single Press';
+        }
+      };
+
+      areaEl?.addEventListener('input', updateTons);
+      pressEl?.addEventListener('change', updateTons);
+      updateTons();
+
+      // 收缩尺寸计算器
+      const dimEl = document.getElementById('ency-dim');
+      const shrinkEl = document.getElementById('ency-shrink');
+      const cavityOut = document.getElementById('ency-cavity-out');
+      const deltaOut = document.getElementById('ency-delta-out');
+
+      const updateShrink = () => {
+        if (!dimEl || !shrinkEl || !cavityOut) return;
+        const dim = Math.max(0, Number(dimEl.value) || 0);
+        const pct = Math.max(0, Number(shrinkEl.value) || 0);
+        const add = dim * (pct / 100);
+        cavityOut.textContent = `${(dim + add).toFixed(2)} mm`;
+        if (deltaOut) {
+          deltaOut.textContent = `Shrink Allowance: +${add.toFixed(2)} mm`;
+        }
+      };
+
+      dimEl?.addEventListener('input', updateShrink);
+      shrinkEl?.addEventListener('input', updateShrink);
+      updateShrink();
+
+      // Web3Forms 表单提交
+      const form = document.getElementById('ency-rfq-form');
+      const submitBtn = document.getElementById('ency-rfq-submit');
+      const successBox = document.getElementById('ency-rfq-success');
+      const fileInput = document.getElementById('ency-cad-file');
+
+      if (fileInput) {
+        fileInput.onchange = () => {
+          if (fileInput.files && fileInput.files.length > 0) {
+            const f = fileInput.files[0];
+            if (f.size > 5 * 1024 * 1024) {
+              alert(`File exceeds the 5MB limit. Please email large CAD files directly to ${contactEmail}.`);
+              fileInput.value = '';
+            }
+          }
+        };
+      }
+
+      if (form && submitBtn) {
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          submitBtn.disabled = true;
+          const orig = submitBtn.textContent;
+          submitBtn.textContent = 'SUBMITTING...';
+          try {
+            const fd = new FormData(form);
+            if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+              fd.delete('attachment');
+            }
+            const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              form.reset();
+              form.classList.add('hidden');
+              if (successBox) successBox.classList.remove('hidden');
+            } else {
+              throw new Error('Failed');
+            }
+          } catch {
+            alert(`Please send your inquiry directly to ${contactEmail}`);
+            submitBtn.disabled = false;
+            submitBtn.textContent = orig;
+          }
+        };
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initEncyclopediaHub);
+    document.addEventListener('astro:after-swap', initEncyclopediaHub);
   </script>
+
 </body>
-
-
-<style>
-  :global(html) {
-    scroll-behavior: smooth;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    color: #10284f;
-    background: #fff;
-    font-family: Inter, Arial, sans-serif;
-    overflow-x: hidden;
-  }
-
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .progress {
-    position: fixed;
-    z-index: 9999;
-    inset: 0 0 auto;
-    height: 3px;
-    background: transparent;
-    pointer-events: none;
-  }
-
-  #progress-bar {
-    display: block;
-    width: 0;
-    height: 100%;
-    background: #f45116;
-    box-shadow: 0 0 14px rgba(244, 81, 22, .6);
-  }
-
-  .container,
-  .hero-grid {
-    width: min(1240px, calc(100% - 48px));
-    margin-inline: auto;
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity .8s cubic-bezier(.2,.8,.2,1),
-      transform .8s cubic-bezier(.2,.8,.2,1);
-  }
-
-  .reveal-delay {
-    transition-delay: .14s;
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* HERO */
-  .hub-hero {
-    position: relative;
-    min-height: 760px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 82% 46%, rgba(244,81,22,.08), transparent 30%),
-      linear-gradient(135deg, #f4f7fa 0%, #fff 58%, #eef3f8 100%);
-    border-bottom: 1px solid #e1e6ec;
-  }
-
-  .hero-noise {
-    position: absolute;
-    inset: 0;
-    opacity: .4;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(16,40,79,.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(16,40,79,.025) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: linear-gradient(to bottom, black, transparent);
-  }
-
-  .hero-grid {
-    position: relative;
-    z-index: 2;
-    min-height: 720px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .eyebrow,
-  .section-heading > div > span,
-  .process-head > span,
-  .authority-copy > span,
-  .dfm-inner > div > span {
-    color: #f45116;
-    font-size: 10px;
-    letter-spacing: .17em;
-    font-weight: 900;
-  }
-
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .eyebrow i {
-    width: 7px;
-    height: 7px;
-    background: #f45116;
-    border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(244,81,22,.5);
-    animation: ping 2s infinite;
-  }
-
-  h1 {
-    max-width: 720px;
-    margin: 24px 0;
-    font-size: clamp(48px, 6vw, 78px);
-    line-height: .94;
-    letter-spacing: -.055em;
-  }
-
-  h1 strong {
-    display: block;
-    color: #f45116;
-    font-weight: 800;
-  }
-
-  .hero-lead {
-    max-width: 650px;
-    color: #63738a;
-    font-size: 18px;
-    line-height: 1.75;
-  }
-
-  .hero-proof {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    margin-top: 25px;
-    color: #718198;
-    font-size: 9px;
-    letter-spacing: .12em;
-    font-weight: 800;
-  }
-
-  .hero-proof b {
-    color: #10284f;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-  }
-
-  .actions a {
-    min-height: 52px;
-    padding: 0 22px;
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-    text-decoration: none;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-  }
-
-  .primary {
-    color: white;
-    background: #f45116;
-    box-shadow: 0 12px 30px rgba(244,81,22,.2);
-  }
-
-  .primary:hover {
-    box-shadow: 0 18px 40px rgba(244,81,22,.3);
-  }
-
-  .secondary {
-    color: #10284f;
-    border: 1px solid #ccd4df;
-    background: rgba(255,255,255,.7);
-  }
-
-  .secondary:hover {
-    border-color: #10284f;
-  }
-
-  .microcopy {
-    margin-top: 13px;
-    color: #8b98a9;
-    font-size: 10px;
-    letter-spacing: .02em;
-  }
-
-  /* TECHNICAL HERO GRAPHIC */
-  .technical-graphic {
-    min-height: 500px;
-    padding: 18px;
-    background: #10284f;
-    box-shadow: 30px 35px 90px rgba(16,40,79,.18);
-    transform: perspective(1000px) rotateY(-2deg);
-  }
-
-  .graphic-inner {
-    min-height: 464px;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.15);
-    background:
-      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
-
-  .graphic-inner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent 48%, rgba(244,81,22,.07) 50%, transparent 52%);
-    background-size: 100% 12px;
-    animation: scan 6s linear infinite;
-    pointer-events: none;
-  }
-
-  .scanline {
-    position: absolute;
-    z-index: 2;
-    left: 0;
-    right: 0;
-    top: -10%;
-    height: 2px;
-    background: #f45116;
-    box-shadow: 0 0 20px #f45116;
-    opacity: .55;
-    animation: scanline 5s linear infinite;
-  }
-
-  .graphic-header,
-  .graphic-footer {
-    position: absolute;
-    z-index: 4;
-    left: 25px;
-    right: 25px;
-    display: flex;
-    justify-content: space-between;
-    color: #8ea0ba;
-    font-size: 8px;
-    letter-spacing: .16em;
-  }
-
-  .graphic-header { top: 24px; }
-  .graphic-footer { bottom: 22px; }
-
-  .graphic-header b {
-    color: #f45116;
-  }
-
-  .graphic-circle {
-    width: 260px;
-    height: 260px;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 3;
-    transform: translate(-50%, -50%);
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 45px rgba(255,255,255,.025),
-      0 0 0 90px rgba(255,255,255,.015);
-    animation: rotate 24s linear infinite;
-  }
-
-  .circle-center {
-    width: 100px;
-    height: 100px;
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f45116;
-    color: white;
-    border-radius: 50%;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.1;
-    letter-spacing: .1em;
-    font-weight: 900;
-    box-shadow: 0 0 0 12px rgba(244,81,22,.08), 0 0 40px rgba(244,81,22,.25);
-    animation: counter-rotate 24s linear infinite, breathe 3s ease-in-out infinite;
-  }
-
-  .pulse-ring {
-    position: absolute;
-    inset: 50%;
-    width: 105px;
-    height: 105px;
-    margin: -52px;
-    border: 1px solid #f45116;
-    border-radius: 50%;
-    animation: pulse 2.4s infinite;
-  }
-
-  .orbit {
-    position: absolute;
-    z-index: 1;
-    left: 50%;
-    top: 50%;
-    border: 1px dashed rgba(255,255,255,.12);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .orbit-a { width: 330px; height: 330px; animation: rotate 18s linear infinite; }
-  .orbit-b { width: 410px; height: 410px; animation: rotate-reverse 28s linear infinite; }
-  .orbit-c { width: 500px; height: 500px; animation: rotate 40s linear infinite; }
-
-  .graphic-node {
-    position: absolute;
-    z-index: 5;
-    padding: 11px 14px;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    border: 1px solid rgba(255,255,255,.25);
-    color: white;
-    background: rgba(23,55,98,.9);
-    backdrop-filter: blur(8px);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .1em;
-    box-shadow: 0 12px 30px rgba(0,0,0,.14);
-    transition: transform .3s ease, border-color .3s ease;
-  }
-
-  .graphic-node:hover {
-    transform: translateY(-5px) scale(1.03);
-    border-color: #f45116;
-  }
-
-  .graphic-node small {
-    color: #f45116;
-  }
-
-  .node-1 { top: 120px; left: 25px; }
-  .node-2 { top: 120px; right: 25px; }
-  .node-3 { bottom: 110px; left: 25px; }
-  .node-4 { bottom: 110px; right: 25px; }
-
-  .connector {
-    position: absolute;
-    z-index: 2;
-    height: 1px;
-    width: 100px;
-    background: linear-gradient(90deg, rgba(244,81,22,0), rgba(244,81,22,.7));
-    transform-origin: left center;
-  }
-
-  .connector-1 { left: 90px; top: 145px; transform: rotate(18deg); }
-  .connector-2 { right: 90px; top: 145px; transform: rotate(162deg); }
-  .connector-3 { left: 90px; bottom: 145px; transform: rotate(-18deg); }
-  .connector-4 { right: 90px; bottom: 145px; transform: rotate(198deg); }
-
-  .data-card {
-    position: absolute;
-    z-index: 5;
-    min-width: 125px;
-    padding: 9px 11px;
-    border-left: 2px solid #f45116;
-    background: rgba(8,25,50,.7);
-    backdrop-filter: blur(8px);
-    color: #fff;
-    font-size: 7px;
-    letter-spacing: .12em;
-  }
-
-  .data-card span {
-    display: block;
-    color: #7f91a9;
-    margin-bottom: 4px;
-  }
-
-  .data-a { left: 35px; bottom: 30px; }
-  .data-b { right: 35px; top: 62px; }
-
-  /* INTENT ROUTER */
-  .intent-router {
-    padding: 105px 0 70px;
-    background: #fff;
-  }
-
-  .section-heading {
-    display: flex;
-    justify-content: space-between;
-    gap: 70px;
-    align-items: end;
-    margin-bottom: 45px;
-  }
-
-  .section-heading h2 {
-    margin: 15px 0 0;
-    font-size: 42px;
-    letter-spacing: -.04em;
-  }
-
-  .section-heading p {
-    max-width: 440px;
-    color: #6c7a8e;
-    font-size: 14px;
-    line-height: 1.75;
-  }
-
-  .path-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  .path-card {
-    position: relative;
-    min-height: 270px;
-    padding: 28px;
-    color: #10284f;
-    background: #f5f7fa;
-    border: 1px solid #e4e9ef;
-    text-decoration: none;
-    overflow: hidden;
-    transition: transform .35s ease, background .35s ease, color .35s ease, box-shadow .35s ease;
-  }
-
-  .path-card::after {
-    content: "→";
-    position: absolute;
-    right: 22px;
-    bottom: 18px;
-    color: #f45116;
-    font-size: 34px;
-    opacity: .18;
-    transform: translateX(-8px);
-    transition: .35s ease;
-  }
-
-  .path-card:hover {
-    transform: translateY(-8px);
-    color: white;
-    background: #10284f;
-    box-shadow: 0 24px 60px rgba(16,40,79,.16);
-  }
-
-  .path-card:hover::after {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .path-index {
-    color: #f45116;
-    font-size: 10px;
-    font-weight: 900;
-  }
-
-  .path-label {
-    margin-top: 28px;
-    color: #7c8999;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-
-  .path-card h3 {
-    margin: 10px 0;
-    font-size: 24px;
-    letter-spacing: -.025em;
-  }
-
-  .path-card p {
-    max-width: 320px;
-    color: #6c7a8e;
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .path-card:hover p {
-    color: #b7c3d2;
-  }
-
-  .path-card strong {
-    display: inline-block;
-    margin-top: 12px;
-    color: #f45116;
-    font-size: 9px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-
-  .path-card em {
-    margin-left: 10px;
-    font-style: normal;
-    font-size: 15px;
-  }
-
-  /* KNOWLEDGE */
-  .knowledge {
-    padding: 70px 0 115px;
-    background: #f8fafc;
-  }
-
-  .hub-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: #dbe1e8;
-    border: 1px solid #dbe1e8;
-  }
-
-  .hub-card {
-    min-height: 310px;
-    position: relative;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    background: white;
-    color: #10284f;
-    text-decoration: none;
-    overflow: hidden;
-    transition: background .45s ease, color .45s ease;
-  }
-
-  .hub-card:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .hub-card::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 3px;
-    background: #f45116;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .45s ease;
-  }
-
-  .hub-card:hover {
-    background: #10284f;
-    color: white;
-  }
-
-  .hub-card:hover::before {
-    transform: scaleX(1);
-  }
-
-  .hub-top {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .hub-top span,
-  .hub-top b {
-    color: #f45116;
-  }
-
-  .hub-top span {
-    font-size: 11px;
-    font-weight: 900;
-  }
-
-  .hub-top b {
-    font-size: 20px;
-    transition: transform .3s ease;
-  }
-
-  .hub-card:hover .hub-top b {
-    transform: translate(5px, -5px);
-  }
-
-  .hub-content {
-    margin-top: auto;
-  }
-
-  .hub-kicker {
-    margin-bottom: 10px;
-    color: #8b98a9;
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: .13em;
-  }
-
-  .hub-card:hover .hub-kicker {
-    color: #9eacc0;
-  }
-
-  .hub-content h2 {
-    margin: 0 0 14px;
-    font-size: 27px;
-    letter-spacing: -.025em;
-  }
-
-  .hub-content p {
-    max-width: 600px;
-    margin: 0 0 25px;
-    color: #6d7c91;
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .hub-card:hover p {
-    color: #b2bfce;
-  }
-
-  .hub-bottom {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .hub-bottom strong {
-    color: #f45116;
-    font-size: 10px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-
-  .hub-bottom em {
-    margin-left: 15px;
-    font-style: normal;
-    font-size: 15px;
-  }
-
-  .hub-bottom small {
-    color: #91a0b3;
-    font-size: 9px;
-    letter-spacing: .04em;
-  }
-
-  /* PROCESS */
-  .conversion-process {
-    padding: 120px 0;
-    background: #10284f;
-    color: white;
-    overflow: hidden;
-  }
-
-  .process-head {
-    max-width: 760px;
-  }
-
-  .process-head h2 {
-    margin: 15px 0;
-    font-size: clamp(38px, 5vw, 60px);
-    line-height: 1;
-    letter-spacing: -.05em;
-  }
-
-  .process-head p {
-    max-width: 650px;
-    color: #aebbd0;
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .process-line {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin-top: 75px;
-    border-top: 1px solid rgba(255,255,255,.16);
-  }
-
-  .process-step {
-    position: relative;
-    padding: 32px 28px 0 0;
-  }
-
-  .process-step::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: -5px;
-    width: 9px;
-    height: 9px;
-    background: #f45116;
-    border-radius: 50%;
-    box-shadow: 0 0 0 8px rgba(244,81,22,.08);
-  }
-
-  .process-step span {
-    display: block;
-    margin-bottom: 22px;
-    color: #f45116;
-    font-size: 10px;
-    font-weight: 900;
-  }
-
-  .process-step b {
-    font-size: 11px;
-    letter-spacing: .12em;
-  }
-
-  .process-step p {
-    max-width: 230px;
-    color: #91a0b5;
-    font-size: 12px;
-    line-height: 1.7;
-  }
-
-  /* AUTHORITY */
-  .authority {
-    padding: 110px 0;
-    background: #fff;
-  }
-
-  .authority-grid {
-    display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    gap: 90px;
-    align-items: center;
-  }
-
-  .authority-copy h2 {
-    max-width: 650px;
-    margin: 16px 0;
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1;
-    letter-spacing: -.045em;
-  }
-
-  .authority-copy p {
-    max-width: 650px;
-    color: #68778c;
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .authority-stats {
-    display: grid;
-    grid-template-columns: 1fr;
-    border-left: 1px solid #dce2e9;
-  }
-
-  .stat {
-    padding: 22px 30px;
-    border-bottom: 1px solid #dce2e9;
-  }
-
-  .stat:last-child {
-    border-bottom: 0;
-  }
-
-  .stat strong {
-    display: inline-block;
-    min-width: 60px;
-    color: #f45116;
-    font-size: 42px;
-    letter-spacing: -.04em;
-  }
-
-  .stat span {
-    color: #65748a;
-    font-size: 11px;
-    letter-spacing: .05em;
-  }
-
-  /* CTA */
-  .dfm-cta {
-    padding: 0 0 100px;
-  }
-
-  .dfm-inner {
-    padding: 65px;
-    background:
-      radial-gradient(circle at 78% 50%, rgba(244,81,22,.16), transparent 24%),
-      #10284f;
-    color: white;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .dfm-inner::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(255,255,255,.08);
-    pointer-events: none;
-  }
-
-  .cta-grid {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr .45fr;
-    gap: 60px;
-    align-items: center;
-  }
-
-  .dfm-inner h2 {
-    margin: 18px 0;
-    font-size: 45px;
-    line-height: 1;
-    letter-spacing: -.04em;
-  }
-
-  .dfm-inner h2 mark {
-    color: #f45116;
-    background: transparent;
-  }
-
-  .dfm-inner p {
-    max-width: 650px;
-    margin: 0;
-    color: #aebbd0;
-    line-height: 1.7;
-    font-size: 14px;
-  }
-
-  .cta-side {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 17px;
-  }
-
-  .cta-orbit {
-    width: 115px;
-    height: 115px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 50%;
-    color: #f45116;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    animation: rotate 12s linear infinite;
-  }
-
-  .cta-side a {
-    min-width: 190px;
-    padding: 18px 25px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    background: #f45116;
-    color: white;
-    text-decoration: none;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    box-shadow: 0 15px 35px rgba(244,81,22,.22);
-  }
-
-  .cta-side small {
-    color: #7f91a9;
-    font-size: 7px;
-    letter-spacing: .13em;
-    text-align: center;
-  }
-
-  /* STICKY CONVERSION RAIL */
-  .conversion-rail {
-    position: fixed;
-    z-index: 900;
-    right: 18px;
-    bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 9px 10px 9px 15px;
-    background: rgba(16,40,79,.94);
-    color: white;
-    box-shadow: 0 15px 40px rgba(16,40,79,.24);
-    backdrop-filter: blur(10px);
-    transform: translateY(120%);
-    animation: rail-in .8s 1.4s forwards;
-  }
-
-  .conversion-rail span {
-    color: #aebbd0;
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: .1em;
-  }
-
-  .conversion-rail a {
-    padding: 10px 13px;
-    background: #f45116;
-    color: white;
-    text-decoration: none;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-
-  /* KEYFRAMES */
-  @keyframes ping {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(244,81,22,.5); }
-    50% { box-shadow: 0 0 0 7px rgba(244,81,22,0); }
-  }
-
-  @keyframes pulse {
-    0% { transform: scale(.7); opacity: .8; }
-    70%, 100% { transform: scale(1.7); opacity: 0; }
-  }
-
-  @keyframes breathe {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
-
-  @keyframes rotate {
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
-
-  @keyframes rotate-reverse {
-    to { transform: translate(-50%, -50%) rotate(-360deg); }
-  }
-
-  @keyframes counter-rotate {
-    to { transform: rotate(-360deg); }
-  }
-
-  @keyframes scan {
-    from { transform: translateY(-10%); }
-    to { transform: translateY(10%); }
-  }
-
-  @keyframes scanline {
-    0% { top: -5%; }
-    100% { top: 105%; }
-  }
-
-  @keyframes rail-in {
-    to { transform: translateY(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :global(html) { scroll-behavior: auto; }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: .001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .001ms !important;
-    }
-
-    .reveal {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (max-width: 1000px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 45px;
-      padding: 75px 0 100px;
-    }
-
-    .technical-graphic {
-      max-width: 720px;
-      width: 100%;
-      margin-inline: auto;
-    }
-
-    .path-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .authority-grid {
-      grid-template-columns: 1fr;
-      gap: 55px;
-    }
-
-    .cta-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .cta-side {
-      align-items: flex-start;
-    }
-  }
-
-  @media (max-width: 850px) {
-    .container,
-    .hero-grid {
-      width: calc(100% - 32px);
-    }
-
-    .section-heading {
-      display: block;
-    }
-
-    .section-heading p {
-      margin-top: 22px;
-    }
-
-    .hub-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hub-card:last-child {
-      grid-column: auto;
-    }
-
-    .process-line {
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-      border-top: 0;
-    }
-
-    .process-step {
-      padding-top: 25px;
-      border-top: 1px solid rgba(255,255,255,.16);
-    }
-
-    .dfm-inner {
-      padding: 45px 30px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .hub-hero {
-      min-height: auto;
-    }
-
-    .hero-grid {
-      min-height: auto;
-      padding: 65px 0 85px;
-    }
-
-    h1 {
-      font-size: 48px;
-    }
-
-    .hero-lead {
-      font-size: 16px;
-    }
-
-    .hero-proof {
-      gap: 9px 15px;
-    }
-
-    .actions {
-      flex-direction: column;
-    }
-
-    .actions a {
-      justify-content: space-between;
-    }
-
-    .technical-graphic {
-      min-height: 360px;
-      padding: 10px;
-      transform: none;
-    }
-
-    .graphic-inner {
-      min-height: 340px;
-    }
-
-    .graphic-circle {
-      width: 190px;
-      height: 190px;
-    }
-
-    .orbit-a { width: 240px; height: 240px; }
-    .orbit-b { width: 300px; height: 300px; }
-    .orbit-c { width: 370px; height: 370px; }
-
-    .node-1,
-    .node-2 {
-      top: 85px;
-    }
-
-    .node-3,
-    .node-4 {
-      bottom: 75px;
-    }
-
-    .node-1,
-    .node-3 { left: 12px; }
-
-    .node-2,
-    .node-4 { right: 12px; }
-
-    .data-card {
-      display: none;
-    }
-
-    .section-heading h2 {
-      font-size: 34px;
-    }
-
-    .knowledge,
-    .intent-router,
-    .authority {
-      padding: 80px 0;
-    }
-
-    .conversion-process {
-      padding: 85px 0;
-    }
-
-    .process-line {
-      grid-template-columns: 1fr;
-      margin-top: 50px;
-    }
-
-    .dfm-inner h2 {
-      font-size: 38px;
-    }
-
-    .conversion-rail {
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      justify-content: space-between;
-    }
-
-    .conversion-rail span {
-      display: none;
-    }
-  }
-</style>
-
 </html>
-
-
-
