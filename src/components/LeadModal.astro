@@ -1,9 +1,9 @@
 ---
 /**
- * LeadModal.astro - NXMOLDS 智能工程询盘弹窗 (高稳定唤醒 + 绑定 leo@nxmolds.com 版)
- * 1. 修复脚本作用域与 z-[9999] 层级，确保点击 Header / Footer 任何询盘按钮 100% 弹出
- * 2. 支持单次会话停留 12 秒智能弹出（可通过 ENABLE_AUTO_POPUP 开关自由控制）
- * 3. 原生接入 Web3Forms (a753122b-1a26-4a6f-a1b6-66d97fedcbb9)，支持 3D CAD 附件异步提交
+ * LeadModal.astro - NXMOLDS Smart Engineering RFQ Modal
+ * 1. Preserves layout, styling, and z-[9999] overlay behavior across Header, Footer, and page triggers
+ * 2. Hydrates prefilled fields and CAD files from window.__NXMOLDS_PENDING_CAD and nxmolds:prefill-rfq events
+ * 3. Submits asynchronously to Web3Forms with CAD attachment support
  */
 
 interface Props {
@@ -65,7 +65,7 @@ const t = i18n[lang] || i18n.en;
     class="relative w-full max-w-2xl bg-white text-[#0F2B5B] border border-[#0F2B5B]/20 border-t-4 border-t-[#EA580C] p-6 sm:p-8 rounded-xs shadow-2xl transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto"
   >
     
-    <!-- 关闭按钮 -->
+    <!-- Close button -->
     <button 
       type="button"
       id="lead-modal-close" 
@@ -94,7 +94,7 @@ const t = i18n[lang] || i18n.en;
       </p>
     </div>
 
-    <!-- 成功回执提示 (默认隐藏) -->
+    <!-- Success confirmation panel (hidden by default) -->
     <div id="lead-modal-success" class="hidden bg-[#F8FAFC] border-2 border-[#EA580C] p-6 sm:p-8 rounded-xs text-center my-4">
       <h4 class="font-black text-[#EA580C] text-lg sm:text-xl uppercase italic mb-2">
         {t.success_title}
@@ -126,7 +126,7 @@ const t = i18n[lang] || i18n.en;
         </div>
         <div>
           <label class="block text-[10px] font-black uppercase text-[#0F2B5B] tracking-wider mb-1">Work Email *</label>
-          <input type="email" name="email" required placeholder="john@company.com" class="w-full bg-[#F8FAFC] border border-[#0F2B5B]/25 rounded-xs px-3 py-2.5 text-xs text-[#0F2B5B] placeholder:text-[#0F2B5B]/35 focus:bg-white focus:border-[#EA580C] focus:outline-none transition-colors" />
+          <input id="lead-modal-email" type="email" name="email" required placeholder="john@company.com" class="w-full bg-[#F8FAFC] border border-[#0F2B5B]/25 rounded-xs px-3 py-2.5 text-xs text-[#0F2B5B] placeholder:text-[#0F2B5B]/35 focus:bg-white focus:border-[#EA580C] focus:outline-none transition-colors" />
         </div>
       </div>
 
@@ -137,7 +137,8 @@ const t = i18n[lang] || i18n.en;
 
       <div>
         <label class="block text-[10px] font-black uppercase text-[#EA580C] tracking-wider mb-1">Attach 3D CAD File (.STEP, .STP, .IGS, .ZIP — Max 5MB)</label>
-        <input type="file" id="lead-modal-file" name="attachment" accept=".step,.stp,.igs,.iges,.x_t,.prt,.sldprt,.zip" class="w-full bg-[#F8FAFC] border border-[#0F2B5B]/25 rounded-xs px-3 py-2 text-xs text-[#0F2B5B] file:mr-4 file:py-1 file:px-3 file:rounded-xs file:border-0 file:text-xs file:font-mono file:font-black file:bg-[#0F2B5B] file:text-white hover:file:bg-[#EA580C] file:transition-colors cursor-pointer" />
+        <input type="file" id="lead-modal-file" name="attachment" accept=".step,.stp,.igs,.iges,.x_t,.prt,.sldprt,.zip,.pdf" class="w-full bg-[#F8FAFC] border border-[#0F2B5B]/25 rounded-xs px-3 py-2 text-xs text-[#0F2B5B] file:mr-4 file:py-1 file:px-3 file:rounded-xs file:border-0 file:text-xs file:font-mono file:font-black file:bg-[#0F2B5B] file:text-white hover:file:bg-[#EA580C] file:transition-colors cursor-pointer" />
+        <p id="lead-modal-file-note" class="hidden text-[10px] text-emerald-700 font-bold mt-1"></p>
       </div>
 
       <div>
@@ -162,16 +163,26 @@ const t = i18n[lang] || i18n.en;
 </div>
 
 <script>
-  // ⚡️ 开关：是否允许访客首次进入首页 12 秒后自动弹出一次询盘窗（改为 false 则仅限点击按钮弹出）
+  // Allow a one-time auto-popup after a delay on initial visit (set to false for button-triggered only)
   const ENABLE_AUTO_POPUP = true;
   const AUTO_POPUP_DELAY_MS = 12000;
 
   let autoPopupTimer: ReturnType<typeof setTimeout> | null = null;
+  let modalEscHandler: ((e: KeyboardEvent) => void) | null = null;
+  let modalPrefillHandler: ((e: Event) => void) | null = null;
 
   function setupLeadModal() {
     if (autoPopupTimer) {
       clearTimeout(autoPopupTimer);
       autoPopupTimer = null;
+    }
+    if (modalEscHandler) {
+      document.removeEventListener('keydown', modalEscHandler);
+      modalEscHandler = null;
+    }
+    if (modalPrefillHandler) {
+      window.removeEventListener('nxmolds:prefill-rfq', modalPrefillHandler);
+      modalPrefillHandler = null;
     }
 
     const container = document.getElementById('lead-modal-container');
@@ -180,7 +191,9 @@ const t = i18n[lang] || i18n.en;
     const form = document.getElementById('lead-form') as HTMLFormElement | null;
     const submitBtn = document.getElementById('lead-modal-submit') as HTMLButtonElement | null;
     const successBox = document.getElementById('lead-modal-success');
+    const emailInput = document.getElementById('lead-modal-email') as HTMLInputElement | null;
     const fileInput = document.getElementById('lead-modal-file') as HTMLInputElement | null;
+    const fileNote = document.getElementById('lead-modal-file-note');
     const msgTextarea = document.getElementById('lead-modal-message') as HTMLTextAreaElement | null;
 
     const badge = document.getElementById('modal-context-badge');
@@ -198,7 +211,51 @@ const t = i18n[lang] || i18n.en;
 
     let preselectedResin = '';
 
+    const applyPendingCadPayload = (rawPayload: any) => {
+      if (!rawPayload || typeof rawPayload !== 'object') return;
+      if (rawPayload.email && emailInput && !emailInput.value) {
+        emailInput.value = String(rawPayload.email);
+      }
+      if (rawPayload.resin) {
+        preselectedResin = String(rawPayload.resin);
+        if (ctxMat) ctxMat.textContent = preselectedResin.toUpperCase();
+        if (ctxIndWrap) ctxIndWrap.classList.add('hidden');
+        if (badge) badge.classList.remove('hidden');
+        if (hidMat) hidMat.value = preselectedResin;
+        if (formSubject) formSubject.value = `[NXMOLDS RFQ - ${preselectedResin.toUpperCase()}] Tooling & Molding Quote`;
+      }
+      if (msgTextarea && !msgTextarea.value && (rawPayload.resin || rawPayload.volume)) {
+        const lines: string[] = [];
+        if (rawPayload.resin) lines.push(`Target Resin / Context: ${rawPayload.resin}`);
+        if (rawPayload.volume) lines.push(`Estimated Quantity: ${rawPayload.volume}`);
+        lines.push('Required Lead Time / DDP Destination: ');
+        msgTextarea.value = lines.join('\n');
+      }
+      const incomingFile: File | null =
+        rawPayload.file instanceof File
+          ? rawPayload.file
+          : Array.isArray(rawPayload.files) && rawPayload.files[0] instanceof File
+            ? rawPayload.files[0]
+            : null;
+      if (incomingFile && fileInput && typeof DataTransfer !== 'undefined') {
+        try {
+          const dt = new DataTransfer();
+          dt.items.add(incomingFile);
+          fileInput.files = dt.files;
+          if (fileNote) {
+            fileNote.textContent = `Attached file: ${incomingFile.name}`;
+            fileNote.classList.remove('hidden');
+          }
+        } catch {
+          // Ignore browser restrictions on programmatic file assignment
+        }
+      }
+    };
+
     const captureContext = (opts: { resin?: string } = {}) => {
+      const pending = (window as any).__NXMOLDS_PENDING_CAD;
+      if (pending) applyPendingCadPayload(pending);
+
       const passedResin = (opts && opts.resin) || preselectedResin;
       const path = window.location.pathname;
       const segments = path.split('/').filter(Boolean);
@@ -229,15 +286,18 @@ const t = i18n[lang] || i18n.en;
         if (hidInd) hidInd.value = industryFormatted;
         if (formSubject) formSubject.value = `[NXMOLDS RFQ] ${materialFormatted} // ${industryFormatted}`;
       } else {
-        if (badge) badge.classList.add('hidden');
-        if (hidMat) hidMat.value = "General / Multi-Material";
-        if (hidInd) hidInd.value = "General Industrial";
-        if (formSubject) formSubject.value = "[Modal RFQ] New General NXMOLDS Sourcing Inquiry";
+        if (!pending || !pending.resin) {
+          if (badge) badge.classList.add('hidden');
+          if (hidMat) hidMat.value = "General / Multi-Material";
+          if (hidInd) hidInd.value = "General Industrial";
+          if (formSubject) formSubject.value = "[Modal RFQ] New General NXMOLDS Sourcing Inquiry";
+        }
       }
     };
 
-    const openModal = (opts: { resin?: string } = {}) => {
-      captureContext(opts);
+    const openModal = (opts: { resin?: string } | string = {}) => {
+      const normalizedOpts = typeof opts === 'string' ? {} : (opts || {});
+      captureContext(normalizedOpts);
       container.classList.remove('opacity-0', 'pointer-events-none');
       container.classList.add('opacity-100', 'pointer-events-auto');
       container.setAttribute('aria-hidden', 'false');
@@ -256,7 +316,13 @@ const t = i18n[lang] || i18n.en;
       sessionStorage.setItem('nxmolds_modal_dismissed', 'true');
     };
 
-    // 挂载全局方法
+    modalPrefillHandler = (e: Event) => {
+      const customEv = e as CustomEvent;
+      applyPendingCadPayload(customEv.detail);
+    };
+    window.addEventListener('nxmolds:prefill-rfq', modalPrefillHandler);
+
+    // Expose modal helpers on window
     (window as any).NEXMOLD_OPEN_LEAD_MODAL = openModal;
     (window as any).NXMOLDS_OPEN_LEAD_MODAL = openModal;
     (window as any).NEXMOLD_SET_SELECTED_RESIN = (resin: string) => {
@@ -268,14 +334,15 @@ const t = i18n[lang] || i18n.en;
       if (e.target === container) closeModal();
     };
 
-    // Esc 键关闭弹窗
-    document.addEventListener('keydown', (e) => {
+    // Close modal on Escape key
+    modalEscHandler = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && container.getAttribute('aria-hidden') === 'false') {
         closeModal();
       }
-    });
+    };
+    document.addEventListener('keydown', modalEscHandler);
 
-    // 首次访问停留 12 秒自动唤醒一次（关闭后本次浏览不再打扰）
+    // Trigger auto-popup once per session after delay
     if (ENABLE_AUTO_POPUP && !sessionStorage.getItem('nxmolds_modal_dismissed')) {
       autoPopupTimer = setTimeout(() => {
         openModal({});
@@ -288,6 +355,12 @@ const t = i18n[lang] || i18n.en;
         if (file && file.size > 5 * 1024 * 1024) {
           alert(`File size exceeds 5MB limit. Please email large CAD files directly to ${contactEmail}.`);
           fileInput.value = '';
+          if (fileNote) fileNote.classList.add('hidden');
+        } else if (file && fileNote) {
+          fileNote.textContent = `Attached file: ${file.name}`;
+          fileNote.classList.remove('hidden');
+        } else if (fileNote) {
+          fileNote.classList.add('hidden');
         }
       };
     }
@@ -316,6 +389,8 @@ const t = i18n[lang] || i18n.en;
         if (res.ok && data.success) {
           form.reset();
           form.classList.add('hidden');
+          if (fileNote) fileNote.classList.add('hidden');
+          (window as any).__NXMOLDS_PENDING_CAD = null;
           if (successBox) successBox.classList.remove('hidden');
           sessionStorage.setItem('nxmolds_modal_dismissed', 'true');
         } else {
