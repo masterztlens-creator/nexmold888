@@ -2,17 +2,20 @@
 import '../../styles/global.css';
 
 import Header from "../../components/Header.astro";
+import LeadModal from "../../components/LeadModal.astro";
 import EcosystemFooter from "../../components/EcosystemFooter.astro";
 
 const siteUrl = "https://nxmolds.com";
 const contactEmail = "leo@nxmolds.com";
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "a753122b-1a26-4a6f-a1b6-66d97fedcbb9";
+const heroVisualImage = "/images/industries/nxmold-home-appliances-injection-molding.webp";
 
 const hubs = [
   {
     number: "01",
     title: "Calculators & Tools",
     kicker: "INTENT -> CALCULATE",
+    image: "/images/industries/nxmold-heavy-industrial-equipment-panels.webp",
     description:
       "Engineering calculators and practical shop-floor tools for injection molding, mold tooling, cycle time, clamping tonnage, shrinkage allowance, and part/mold cost estimation.",
     href: "/knowledge-hub/calculators-tools/",
@@ -23,6 +26,7 @@ const hubs = [
     number: "02",
     title: "DFM & Tolerances",
     kicker: "INTENT -> DESIGN",
+    image: "/images/industries/nxmold-medical-healthcare-device-housings.webp",
     description:
       "Design for manufacturability guidance covering nominal wall thickness, rib and boss ratios, draft angles, undercuts, parting lines, and ISO 2768-m / DIN 16742 tolerances.",
     href: "/knowledge-hub/dfm-tolerances/",
@@ -33,6 +37,7 @@ const hubs = [
     number: "03",
     title: "Tooling & Metallurgy",
     kicker: "INTENT -> TOOLING",
+    image: "/images/industries/nxmold-automotive-ev-structural-parts.webp",
     description:
       "Mold steels (P20, 718H, H13, S136, SKD11), mold base and runner architecture, cooling circuits, SPI mirror / VDI 3400 surface textures, and mold maintenance.",
     href: "/knowledge-hub/tooling-metallurgy/",
@@ -43,6 +48,7 @@ const hubs = [
     number: "04",
     title: "Defects & Solutions",
     kicker: "INTENT -> DIAGNOSE",
+    image: "/images/industries/nxmold-consumer-electronics-outer-shells.webp",
     description:
       "Diagnose sink marks, warpage, flash, short shots, weld/knit lines, burn marks, silver streaks/splay, and other injection molding defects with root causes and remedies.",
     href: "/knowledge-hub/defects-solutions/",
@@ -53,6 +59,7 @@ const hubs = [
     number: "05",
     title: "Materials",
     kicker: "INTENT -> SELECT",
+    image: "/images/industries/nxmold-optical-lighting-precision-bezels.webp",
     description:
       "Polymer and resin reference covering GPPS (clear water tanks & housings), ABS, PP, PA66+GF30, PC, POM, PEEK, TPE/TPU overmolding, and engineering thermoplastics.",
     href: "/knowledge-hub/materials/",
@@ -65,6 +72,8 @@ const paths = [
   {
     label: "I have a CAD file",
     title: "Check manufacturability",
+    image: "/images/industries/nxmold-medical-healthcare-device-housings.webp",
+    tag: "3D STEP / IGES AUDIT",
     description: "Get engineering feedback on wall thickness, draft, parting line, and 7–14 day T1 tooling before cutting steel.",
     href: "/free-dfm-analysis/",
     cta: "Get Free DFM Analysis"
@@ -72,6 +81,8 @@ const paths = [
   {
     label: "I have a molding problem",
     title: "Diagnose the defect",
+    image: "/images/industries/nxmold-consumer-electronics-outer-shells.webp",
+    tag: "ROOT-CAUSE TRACE",
     description: "Trace symptoms such as sink marks, warpage, flash, or weld lines to tooling and molding causes.",
     href: "/knowledge-hub/defects-solutions/",
     cta: "Diagnose a Defect"
@@ -79,9 +90,41 @@ const paths = [
   {
     label: "I need a cost decision",
     title: "Calculate the variables",
+    image: "/images/industries/nxmold-heavy-industrial-equipment-panels.webp",
+    tag: "TONNAGE & SHRINKAGE",
     description: "Estimate clamping tonnage and shrinkage allowance before requesting tooling and piece-part quotes.",
     href: "#calculators-encyclopedia",
     cta: "Open Calculators"
+  }
+];
+
+const toolingShowcase = [
+  {
+    code: "STEEL-01",
+    grade: "S136 / NAK80",
+    badge: "MIRROR POLISH & CORROSION",
+    image: "/images/industries/nxmold-optical-lighting-precision-bezels.webp",
+    finish: "SPI A-1 / A-2 Optical Grade",
+    bestFor: "GPPS water tanks, PMMA lenses, clear reservoirs & medical housings",
+    note: "Stainless ESR mold steel polished to #10,000 diamond paste without orange-peel pitting."
+  },
+  {
+    code: "STEEL-02",
+    grade: "H13 / SKD11",
+    badge: "HIGH-WEAR & GLASS-FILLED",
+    image: "/images/industries/nxmold-automotive-ev-structural-parts.webp",
+    finish: "VDI 27–33 Spark Erosion",
+    bestFor: "PA66+30% GF structural brackets, high-temp mounts & long-run production",
+    note: "Through-hardened (48–54 HRC) to resist glass-fiber gate erosion over 500k+ cycles."
+  },
+  {
+    code: "STEEL-03",
+    grade: "P20 / 718H",
+    badge: "AGILE PILOT & PRODUCTION",
+    image: "/images/industries/nxmold-home-appliances-injection-molding.webp",
+    finish: "SPI B-1 / VDI 21–24 Satin",
+    bestFor: "ABS appliance shells, PP containers & 7–14 day rapid T1 tooling",
+    note: "Pre-hardened (30–36 HRC) for fast CNC machining and straightforward ECN revisions."
   }
 ];
 
@@ -91,6 +134,7 @@ const encyclopediaEntries = [
     domain: "materials",
     domainLabel: "MATERIALS & RESINS",
     code: "ENC-01",
+    image: "/images/industries/nxmold-home-appliances-injection-molding.webp",
     term: "GPPS (General Purpose Polystyrene) — Clear Reservoirs & Housings",
     summary:
       "Amorphous clear thermoplastic widely used for transparent water tanks, clear covers, and rigid display components where optical clarity and cost efficiency matter.",
@@ -102,6 +146,7 @@ const encyclopediaEntries = [
     domain: "materials",
     domainLabel: "MATERIALS & RESINS",
     code: "ENC-02",
+    image: "/images/industries/nxmold-automotive-ev-structural-parts.webp",
     term: "PA66 + 30% GF (Glass-Filled Nylon 66) — Structural Brackets",
     summary:
       "Glass-fiber-reinforced polyamide offering higher stiffness, tensile strength, and heat resistance for brackets, mounts, and structural housings.",
@@ -113,6 +158,7 @@ const encyclopediaEntries = [
     domain: "materials",
     domainLabel: "MATERIALS & RESINS",
     code: "ENC-03",
+    image: "/images/industries/nxmold-consumer-electronics-outer-shells.webp",
     term: "ABS, PP, PC, POM & TPE/TPU — Core Molding Polymers",
     summary:
       "Core injection molding polymers for appliance enclosures (ABS), containers & living hinges (PP), impact covers (PC), gears & clips (POM), and overmolded grips (TPE/TPU).",
@@ -124,6 +170,7 @@ const encyclopediaEntries = [
     domain: "tooling",
     domainLabel: "TOOLING & METALLURGY",
     code: "ENC-04",
+    image: "/images/industries/nxmold-heavy-industrial-equipment-panels.webp",
     term: "Mold Steels: P20, 718H, H13, S136 & SKD11",
     summary:
       "Selecting cavity, core, and slider steel grades based on shot life, corrosion resistance, mirror polishability, and resistance to glass-filled wear.",
@@ -135,6 +182,7 @@ const encyclopediaEntries = [
     domain: "tooling",
     domainLabel: "TOOLING & METALLURGY",
     code: "ENC-05",
+    image: "/images/industries/nxmold-optical-lighting-precision-bezels.webp",
     term: "SPI Mirror Polish & VDI 3400 Spark Erosion Textures",
     summary:
       "Mold surface finishes ranging from high-gloss diamond/paper SPI finishes to VDI 3400 spark-eroded textures for grip, glare control, and hiding minor flow marks.",
@@ -146,6 +194,7 @@ const encyclopediaEntries = [
     domain: "tooling",
     domainLabel: "TOOLING & METALLURGY",
     code: "ENC-06",
+    image: "/images/industries/nxmold-commercial-agtech-system-modules.webp",
     term: "Cooling Circuits, Gate Balance, Slides & Lifters",
     summary:
       "Mold engineering elements that control fill balance, heat extraction, undercut release, and parting-line integrity during production.",
@@ -157,6 +206,7 @@ const encyclopediaEntries = [
     domain: "dfm",
     domainLabel: "DFM & TOLERANCES",
     code: "ENC-07",
+    image: "/images/industries/nxmold-smart-home-security-enclosures.webp",
     term: "DFM Rules: Wall Thickness, Ribs, Bosses & Draft Angles",
     summary:
       "Key part geometry rules for clean filling, minimal sink marks, controlled warpage, and reliable ejection from the mold.",
@@ -168,6 +218,7 @@ const encyclopediaEntries = [
     domain: "dfm",
     domainLabel: "DFM & TOLERANCES",
     code: "ENC-08",
+    image: "/images/industries/nxmold-medical-healthcare-device-housings.webp",
     term: "Dimensional Tolerances: ISO 2768-m, DIN 16742 & Zeiss CMM",
     summary:
       "Defining realistic plastic tolerances and verifying critical dimensions with Zeiss CMM inspection and First Article Inspection (FAI).",
@@ -179,6 +230,7 @@ const encyclopediaEntries = [
     domain: "defects",
     domainLabel: "DEFECTS & SOLUTIONS",
     code: "ENC-09",
+    image: "/images/industries/nxmold-energy-storage-battery-casings.webp",
     term: "Defect Diagnosis: Sink Marks, Warpage, Flash & Short Shots",
     summary:
       "Systematic troubleshooting linking visual part defects to packing pressure, cooling balance, clamp tonnage, venting, and melt temperature.",
@@ -190,6 +242,7 @@ const encyclopediaEntries = [
     domain: "process",
     domainLabel: "CALCULATORS & PROCESS",
     code: "ENC-10",
+    image: "/images/industries/nxmold-robotic-automation-gear-casings.webp",
     term: "Press Tonnage & Shrinkage Calculation Methods",
     summary:
       "Practical engineering math to estimate required clamping tonnage and cavity shrinkage allowance across prototype and production runs.",
@@ -264,36 +317,42 @@ const resinTable = [
 const defectTable = [
   {
     defect: "Sink Marks",
+    image: "/images/industries/nxmold-consumer-electronics-outer-shells.webp",
     symptoms: "Depressions on thick sections, ribs, or boss intersections",
     causes: "Early gate freeze-off, low pack/hold pressure, or thick ribs (>0.5–0.6× wall)",
     remedies: "Core out thick bosses/ribs, raise pack/hold pressure & time, optimize gate size"
   },
   {
     defect: "Warpage",
+    image: "/images/industries/nxmold-automotive-ev-structural-parts.webp",
     symptoms: "Part bows, twists, or loses flatness after ejection",
     causes: "Uneven core/cavity cooling or anisotropic shrinkage in GF/semi-crystalline resins",
     remedies: "Balance cooling temperatures, refine gate placement, tune holding profile"
   },
   {
     defect: "Flash",
+    image: "/images/industries/nxmold-heavy-industrial-equipment-panels.webp",
     symptoms: "Thin plastic film along parting line, ejector pins, or slides",
     causes: "Insufficient clamp tonnage, worn parting/slide fit, or excessive vent depth",
     remedies: "Check clamp force vs. projected area, lower melt/pack pressure, inspect steel fit"
   },
   {
     defect: "Short Shot",
+    image: "/images/industries/nxmold-medical-healthcare-device-housings.webp",
     symptoms: "Incomplete filling at thin walls, long flow ends, or deep ribs",
     causes: "Air traps at end of fill, low melt/mold temperature, or restricted runners/gates",
     remedies: "Add end-of-fill vents, increase fill speed/melt temp, enlarge gates/runners"
   },
   {
     defect: "Weld Lines",
+    image: "/images/industries/nxmold-home-appliances-injection-molding.webp",
     symptoms: "Visible line or notch where flow fronts meet around holes/inserts",
     causes: "Trapped air at weld front, low melt/mold temperature, or unfavorable gate position",
     remedies: "Add venting at weld zone, raise melt & mold temperatures, adjust gate location"
   },
   {
     defect: "Silver Streaks / Splay",
+    image: "/images/industries/nxmold-optical-lighting-precision-bezels.webp",
     symptoms: "Silvery streaks along flow direction on molded surfaces",
     causes: "Moisture in resin, volatiles, or thermal degradation from high shear/heat",
     remedies: "Dry hygroscopic resin properly, lower barrel temp/shear, check nozzle/gate"
@@ -302,7 +361,7 @@ const defectTable = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -341,257 +400,556 @@ const defectTable = [
   })} />
 </head>
 
-<body>
-  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+<body class="bg-white text-[#0F2B5B] font-sans antialiased selection:bg-[#EA580C] selection:text-white overflow-x-hidden">
+  <!-- Scroll progress bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none" aria-hidden="true">
+    <span id="progress-bar" class="block h-full w-0 bg-[#EA580C] transition-[width] duration-75"></span>
+  </div>
 
-  <Header />
+  <Header lang="en" />
 
-  <main>
-    <!-- HERO: awareness -> exploration -->
-    <section class="hub-hero">
-      <div class="hero-noise"></div>
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <span class="eyebrow"><i></i> NXMOLDS ENGINEERING KNOWLEDGE HUB</span>
+  <!-- Top engineering bar -->
+  <div class="bg-[#0F2B5B] text-white py-2 px-6 lg:px-16 text-[11px] font-mono tracking-[0.16em] flex flex-wrap items-center justify-between gap-4 border-b border-white/15">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
+      <span class="font-bold uppercase">NXMOLDS ENGINEERING KNOWLEDGE HUB</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-slate-300">
+      <span>Haitian Fleet (90T–1200T)</span>
+      <span class="hidden sm:inline">•</span>
+      <span>ISO 2768-m &amp; DIN 16742</span>
+      <span class="hidden md:inline">•</span>
+      <span>7–14 Day T1 Tooling</span>
+    </div>
+  </div>
 
-          <h1>
-            Injection Molding
-            <strong>Engineering Knowledge</strong>
-          </h1>
+  <main class="w-full">
+    <!-- 1. HERO with visual plant window -->
+    <section class="relative bg-white border-b border-slate-200 overflow-hidden">
+      <div
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(15,43,91,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,43,91,0.03)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem]"
+        aria-hidden="true"
+      ></div>
 
-          <p class="hero-lead">
-            Technical resources for plastic injection molding, mold design, tooling,
-            materials, DFM, tolerances, defects and production engineering—backed by
-            30+ Haitian presses (90T–1200T) and 7–14 day T1 tooling in Dongguan.
-          </p>
+      <div class="relative z-10 max-w-[1480px] mx-auto px-[clamp(1.5rem,5vw,4rem)] py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <nav class="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500" aria-label="Breadcrumb">
+            <a href="/" class="hover:text-[#EA580C] transition-colors font-bold">HOME</a>
+            <span class="text-[#EA580C]">/</span>
+            <span class="text-[#0F2B5B] font-extrabold bg-[#F8FAFC] border border-slate-200 px-3 py-1 rounded-[2px]">
+              KNOWLEDGE HUB // ENGINEERING BASE
+            </span>
+          </nav>
 
-          <div class="hero-proof">
-            <span><b>01</b> DESIGN</span>
-            <span><b>02</b> TOOLING</span>
-            <span><b>03</b> PRODUCTION</span>
-            <span><b>04</b> QUALITY</span>
+          <div class="space-y-4">
+            <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight text-[#0F2B5B] leading-[1.03]">
+              Injection Molding
+              <span class="text-[#EA580C] block mt-1">Engineering Knowledge.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl border-l-[3px] border-[#EA580C] pl-4">
+              Technical resources for plastic injection molding, mold design, tooling, materials, DFM, tolerances, defects and production engineering—backed by 30+ Haitian presses (90T–1200T) and 7–14 day T1 tooling in Dongguan.
+            </p>
           </div>
 
-          <div class="actions">
-            <a href="/free-dfm-analysis/" class="primary magnetic" data-funnel="hero-dfm">
-              Get Free DFM Analysis <span>→</span>
-            </a>
-            <a href="#knowledge" class="secondary" data-funnel="hero-explore">
-              Explore Knowledge Base <span>→</span>
+          <div class="flex flex-wrap gap-3 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0F2B5B]">
+            <span class="bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-[2px]"><b class="text-[#EA580C]">01</b> DESIGN</span>
+            <span class="bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-[2px]"><b class="text-[#EA580C]">02</b> TOOLING</span>
+            <span class="bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-[2px]"><b class="text-[#EA580C]">03</b> PRODUCTION</span>
+            <span class="bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-[2px]"><b class="text-[#EA580C]">04</b> QUALITY</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button
+              type="button"
+              onclick="window.NXMOLDS_OPEN_LEAD_MODAL && window.NXMOLDS_OPEN_LEAD_MODAL({ resin: 'DFM & Tooling Review' })"
+              data-funnel="hero-dfm"
+              class="px-7 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-xs font-bold uppercase tracking-[0.14em] rounded-[2px] transition-colors cursor-pointer"
+            >
+              Get Free DFM Analysis →
+            </button>
+            <a
+              href="#knowledge"
+              data-funnel="hero-explore"
+              class="px-6 py-3.5 bg-[#F8FAFC] hover:bg-white text-[#0F2B5B] border border-slate-300 hover:border-[#0F2B5B] font-mono text-xs font-bold uppercase tracking-[0.12em] rounded-[2px] transition-colors"
+            >
+              Explore Knowledge Base →
             </a>
           </div>
 
-          <p class="microcopy">
+          <p class="text-[11px] font-mono text-slate-500">
             No obligation · Engineering-first review · ISO 2768-m &amp; DIN 16742
           </p>
         </div>
 
-        <div class="technical-graphic reveal reveal-delay">
-          <div class="scanline"></div>
-          <div class="graphic-inner">
-            <div class="graphic-header">
-              <span>ENGINEERING SYSTEM</span>
-              <b>NX-01 / LIVE</b>
+        <div class="lg:col-span-5">
+          <div class="bg-[#F8FAFC] border border-slate-200 rounded-sm overflow-hidden shadow-xs space-y-5">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100 relative border-b border-slate-200">
+              <img
+                src={heroVisualImage}
+                alt="NXMOLDS Injection Molding & Precision Tooling Engineering"
+                loading="eager"
+                decoding="async"
+                class="nx-hub-img w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 bg-[#0F2B5B] text-white font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-[2px]">
+                5 CLUSTERS // 10 SPECS
+              </span>
             </div>
 
-            <div class="orbit orbit-a"></div>
-            <div class="orbit orbit-b"></div>
-            <div class="orbit orbit-c"></div>
-
-            <div class="graphic-circle">
-              <div class="pulse-ring"></div>
-              <div class="circle-center">NX<br />MOLDS</div>
-            </div>
-
-            <div class="connector connector-1"></div>
-            <div class="connector connector-2"></div>
-            <div class="connector connector-3"></div>
-            <div class="connector connector-4"></div>
-
-            <div class="graphic-node node-1"><small>01</small> DFM</div>
-            <div class="graphic-node node-2"><small>02</small> TOOLS</div>
-            <div class="graphic-node node-3"><small>03</small> MATERIAL</div>
-            <div class="graphic-node node-4"><small>04</small> QUALITY</div>
-
-            <div class="data-card data-a">
-              <span>DESIGN RISK</span>
-              <b>SCAN READY</b>
-            </div>
-            <div class="data-card data-b">
-              <span>KNOWLEDGE</span>
-              <b>CONNECTED</b>
-            </div>
-
-            <div class="graphic-footer">
-              <span>PRECISION TOOLING / INJECTION MOLDING</span>
-              <span>SYS. ONLINE</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-scroll">
-        <span>SCROLL TO EXPLORE</span><i></i>
-      </div>
-    </section>
-
-    <!-- INTENT ROUTER: visitors self-select their buying/problem intent -->
-    <section class="intent-router">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span>START WITH YOUR INTENT</span>
-            <h2>What are you trying to solve?</h2>
-          </div>
-          <p>
-            The fastest path is not more content. It is the right engineering decision,
-            followed by the right next action.
-          </p>
-        </div>
-
-        <div class="path-grid">
-          {paths.map((path, index) => (
-            <a href={path.href} class="path-card reveal" data-funnel={`intent-${index + 1}`}>
-              <span class="path-index">0{index + 1}</span>
-              <div class="path-label">{path.label}</div>
-              <h3>{path.title}</h3>
-              <p>{path.description}</p>
-              <strong>{path.cta} <em>→</em></strong>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- KNOWLEDGE CLUSTERS: SEO/GEO topical authority layer -->
-    <section id="knowledge" class="knowledge">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span>KNOWLEDGE ARCHITECTURE</span>
-            <h2>Explore the engineering platform</h2>
-          </div>
-          <p>
-            Every topic is structured as a connected engineering knowledge cluster —
-            from design decisions to tooling, production and quality.
-          </p>
-        </div>
-
-        <div class="hub-grid">
-          {hubs.map((hub) => (
-            <a href={hub.href} class="hub-card reveal" data-funnel={`hub-${hub.number}`}>
-              <div class="hub-top">
-                <span>{hub.number}</span>
-                <b>→</b>
-              </div>
-
-              <div class="hub-content">
-                <div class="hub-kicker">{hub.kicker}</div>
-                <h2>{hub.title}</h2>
-                <p>{hub.description}</p>
-                <div class="hub-bottom">
-                  <strong>{hub.action}<em>→</em></strong>
-                  <small>{hub.metric}</small>
+            <div class="px-6 pb-6 space-y-4">
+              <div class="grid grid-cols-2 gap-3 font-mono">
+                <div class="bg-white border border-slate-200 p-3 rounded-[2px]">
+                  <span class="block text-[9px] text-slate-400 uppercase">01 // DFM &amp; GEOMETRY</span>
+                  <strong class="text-xs sm:text-sm font-black text-[#0F2B5B]">Wall · Draft · Ribs</strong>
+                </div>
+                <div class="bg-white border border-slate-200 p-3 rounded-[2px]">
+                  <span class="block text-[9px] text-slate-400 uppercase">02 // TOOLING &amp; STEEL</span>
+                  <strong class="text-xs sm:text-sm font-black text-[#EA580C]">S136 · H13 · P20</strong>
+                </div>
+                <div class="bg-white border border-slate-200 p-3 rounded-[2px]">
+                  <span class="block text-[9px] text-slate-400 uppercase">03 // VIRGIN POLYMERS</span>
+                  <strong class="text-xs sm:text-sm font-black text-[#0F2B5B]">GPPS · PA66-GF · PC</strong>
+                </div>
+                <div class="bg-white border border-slate-200 p-3 rounded-[2px]">
+                  <span class="block text-[9px] text-slate-400 uppercase">04 // METROLOGY</span>
+                  <strong class="text-xs sm:text-sm font-black text-[#0F2B5B]">CMM · FAI · VDI/SPI</strong>
                 </div>
               </div>
-              <div class="card-line"></div>
+
+              <div class="bg-white border border-slate-200 p-3.5 rounded-[2px] flex items-center justify-between gap-3 font-mono text-[11px]">
+                <div>
+                  <span class="text-[#0F2B5B] font-extrabold block">Dongguan Tooling &amp; Molding Desk</span>
+                  <span class="text-slate-500 text-[10px]">Direct engineering review within 24H</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="window.NXMOLDS_OPEN_LEAD_MODAL && window.NXMOLDS_OPEN_LEAD_MODAL({ resin: 'CAD & DFM Review' })"
+                  class="bg-[#0F2B5B] hover:bg-[#EA580C] text-white font-bold px-3 py-2 rounded-[2px] transition-colors cursor-pointer shrink-0"
+                >
+                  Upload CAD →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VISUAL INTENT ROUTER -->
+    <section class="bg-[#F8FAFC] py-20 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">START WITH YOUR INTENT</span>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F2B5B] mt-2">
+              What are you trying to solve?<span class="text-[#EA580C]">.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-slate-600 leading-relaxed">
+            The fastest path is not more content. It is the right engineering decision, followed by the right next action.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {paths.map((path, index) => (
+            <a
+              href={path.href}
+              data-funnel={`intent-${index + 1}`}
+              class="bg-white border border-slate-200 hover:border-[#EA580C] rounded-sm overflow-hidden flex flex-col justify-between transition-all group"
+            >
+              <div>
+                <div class="h-40 w-full overflow-hidden bg-slate-100 border-b border-slate-200 relative">
+                  <img
+                    src={path.image}
+                    alt={path.title}
+                    loading="lazy"
+                    decoding="async"
+                    class="nx-hub-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span class="absolute top-3 left-3 bg-[#0F2B5B]/95 text-white font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-[2px]">
+                    0{index + 1} // {path.tag}
+                  </span>
+                </div>
+
+                <div class="p-6 space-y-2.5">
+                  <span class="font-mono text-[10px] font-bold text-slate-400 uppercase block">{path.label}</span>
+                  <h3 class="text-xl font-extrabold text-[#0F2B5B] group-hover:text-[#EA580C] transition-colors">
+                    {path.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {path.description}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-6 py-4 border-t border-slate-100 font-mono text-xs font-bold text-[#EA580C] flex items-center justify-between">
+                <span>{path.cta}</span>
+                <span>→</span>
+              </div>
             </a>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- ENCYCLOPEDIA INDEX & SEARCHABLE ENTRIES -->
-    <section id="encyclopedia-entries" class="ency-section">
-      <div class="container">
-        <div class="section-heading reveal">
+    <!-- 3. KNOWLEDGE CLUSTERS with visual cards -->
+    <section id="knowledge" class="bg-white py-20 lg:py-24 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span>MOLDING &amp; TOOLING ENCYCLOPEDIA</span>
-            <h2>Searchable engineering entries</h2>
+            <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">KNOWLEDGE ARCHITECTURE</span>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F2B5B] mt-2">
+              Explore the engineering platform<span class="text-[#EA580C]">.</span>
+            </h2>
           </div>
-          <p>
+          <p class="max-w-md text-sm text-slate-600 leading-relaxed">
+            Every topic is structured as a connected engineering knowledge cluster — from design decisions to tooling, production and quality.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {hubs.map((hub, idx) => (
+            <a
+              href={hub.href}
+              data-funnel={`hub-${hub.number}`}
+              class={`${idx === hubs.length - 1 ? 'md:col-span-2' : ''} bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-[#EA580C] rounded-sm overflow-hidden flex flex-col justify-between transition-all group`}
+            >
+              <div>
+                <div class={`${idx === hubs.length - 1 ? 'h-48 sm:h-56' : 'h-44'} w-full overflow-hidden bg-slate-200 border-b border-slate-200 relative`}>
+                  <img
+                    src={hub.image}
+                    alt={hub.title}
+                    loading="lazy"
+                    decoding="async"
+                    class="nx-hub-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span class="absolute top-3 left-3 bg-[#0F2B5B] text-white font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[2px]">
+                    {hub.number} // {hub.kicker}
+                  </span>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-2.5">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F2B5B] group-hover:text-[#EA580C] transition-colors">
+                    {hub.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+                    {hub.description}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-6 sm:px-7 py-4 border-t border-slate-200/80 bg-white/70 flex items-center justify-between font-mono text-xs">
+                <strong class="font-bold text-[#EA580C] uppercase">{hub.action} →</strong>
+                <small class="text-slate-500">{hub.metric}</small>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 INTERACTIVE DFM BLUEPRINT + MOLD STEEL SHOWCASE + PROCESS CURVE -->
+    <section class="bg-[#F8FAFC] py-20 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto space-y-14">
+        <!-- Interactive DFM Cross-section SVG -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">
+              VISUAL DFM GOLDEN RULES // CROSS-SECTION
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-[#0F2B5B]">
+              Wall, Rib &amp; Draft Geometry Blueprint<span class="text-[#EA580C]">.</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Most sink marks, warpage, and ejection drag stem from rib thickness exceeding 0.6× nominal wall or insufficient draft on textured walls.
+            </p>
+            <div class="flex flex-wrap gap-2 font-mono text-[10px] font-bold pt-1" id="blueprint-mode-tabs">
+              <button type="button" data-bp-mode="rib" class="bp-mode-btn px-3 py-1.5 rounded-[2px] bg-[#0F2B5B] text-white cursor-pointer">
+                01. RIB &amp; DRAFT
+              </button>
+              <button type="button" data-bp-mode="boss" class="bp-mode-btn px-3 py-1.5 rounded-[2px] bg-white border border-slate-200 text-[#0F2B5B] hover:border-[#EA580C] cursor-pointer">
+                02. BOSS &amp; GUSSET
+              </button>
+              <button type="button" data-bp-mode="slide" class="bp-mode-btn px-3 py-1.5 rounded-[2px] bg-white border border-slate-200 text-[#0F2B5B] hover:border-[#EA580C] cursor-pointer">
+                03. UNDERCUT / LIFTER
+              </button>
+            </div>
+            <ul id="bp-rule-list" class="space-y-2 text-xs text-[#0F2B5B] font-mono pt-1">
+              <li><b class="text-[#EA580C]">T (Nominal Wall):</b> Keep uniform 1.5–3.0 mm across flow path</li>
+              <li><b class="text-[#EA580C]">Rib Base (0.4T–0.6T):</b> Prevents opposite-side sink marks</li>
+              <li><b class="text-[#EA580C]">Draft (1°–3°+):</b> Add +1° per 0.025 mm VDI texture depth</li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-sm p-5 sm:p-6">
+            <!-- Mode 1: Rib & Draft -->
+            <svg id="bp-svg-rib" viewBox="0 0 640 230" class="bp-diagram w-full h-auto" role="img" aria-label="Injection Molding DFM Wall Thickness, Rib Ratio and Draft Angle Cross Section">
+              <rect width="640" height="230" fill="#FFFFFF" />
+              <path d="M 60 55 L 580 55 L 580 90 L 350 90 L 336 185 L 304 185 L 290 90 L 60 90 Z" fill="#0F2B5B" fill-opacity="0.08" stroke="#0F2B5B" stroke-width="2" />
+              <circle cx="290" cy="90" r="8" fill="none" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="3 2" />
+              <circle cx="350" cy="90" r="8" fill="none" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="3 2" />
+              <line x1="115" y1="35" x2="115" y2="55" stroke="#EA580C" stroke-width="1.5" />
+              <line x1="115" y1="90" x2="115" y2="110" stroke="#EA580C" stroke-width="1.5" />
+              <text x="125" y="77" fill="#0F2B5B" font-family="monospace" font-size="12" font-weight="bold">T (Uniform Wall)</text>
+              <line x1="280" y1="150" x2="304" y2="150" stroke="#EA580C" stroke-width="1.5" />
+              <line x1="336" y1="150" x2="360" y2="150" stroke="#EA580C" stroke-width="1.5" />
+              <text x="368" y="154" fill="#EA580C" font-family="monospace" font-size="12" font-weight="bold">Rib = 0.4T – 0.6T</text>
+              <line x1="290" y1="90" x2="290" y2="195" stroke="#64748B" stroke-width="1" stroke-dasharray="4 3" />
+              <text x="165" y="182" fill="#0F2B5B" font-family="monospace" font-size="11" font-weight="bold">Draft ≥ 0.5°–1.5°</text>
+              <text x="372" y="114" fill="#0F2B5B" font-family="monospace" font-size="11">R = 0.25T–0.5T Fillet</text>
+            </svg>
+
+            <!-- Mode 2: Boss & Gusset -->
+            <svg id="bp-svg-boss" viewBox="0 0 640 230" class="bp-diagram hidden w-full h-auto" role="img" aria-label="Screw Boss Cored Design and Gusset Support Schematic">
+              <rect width="640" height="230" fill="#FFFFFF" />
+              <rect x="60" y="165" width="520" height="26" fill="#0F2B5B" fill-opacity="0.08" stroke="#0F2B5B" stroke-width="2" />
+              <path d="M 285 165 L 295 55 L 345 55 L 355 165 Z" fill="#0F2B5B" fill-opacity="0.12" stroke="#0F2B5B" stroke-width="2" />
+              <rect x="309" y="55" width="22" height="82" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="3 2" />
+              <polygon points="285,165 220,165 288,115" fill="#EA580C" fill-opacity="0.16" stroke="#EA580C" stroke-width="1.5" />
+              <text x="368" y="85" fill="#0F2B5B" font-family="monospace" font-size="11" font-weight="bold">Boss OD ≈ 2.0×–2.4× Screw</text>
+              <text x="368" y="108" fill="#EA580C" font-family="monospace" font-size="11" font-weight="bold">Cored Bore Prevents Sink</text>
+              <text x="115" y="128" fill="#0F2B5B" font-family="monospace" font-size="11">Gusset Brace (0.5T)</text>
+            </svg>
+
+            <!-- Mode 3: Undercut & Angled Lifter -->
+            <svg id="bp-svg-slide" viewBox="0 0 640 230" class="bp-diagram hidden w-full h-auto" role="img" aria-label="Internal Undercut and Angled Lifter Ejection Schematic">
+              <rect width="640" height="230" fill="#FFFFFF" />
+              <path d="M 110 65 L 530 65 L 530 95 L 395 95 L 395 120 L 365 120 L 365 95 L 110 95 Z" fill="#0F2B5B" fill-opacity="0.08" stroke="#0F2B5B" stroke-width="2" />
+              <polygon points="365,102 395,102 395,120 365,120" fill="#EA580C" fill-opacity="0.25" stroke="#EA580C" stroke-width="1.5" />
+              <line x1="380" y1="120" x2="430" y2="205" stroke="#EA580C" stroke-width="2.5" />
+              <text x="70" y="50" fill="#0F2B5B" font-family="monospace" font-size="11" font-weight="bold">Snap / Undercut Latch</text>
+              <text x="415" y="142" fill="#EA580C" font-family="monospace" font-size="11" font-weight="bold">Angled Lifter (3°–12°)</text>
+              <text x="415" y="162" fill="#0F2B5B" font-family="monospace" font-size="11">Inward + Upward Release</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Mold Steel & Surface Finish Visual Gallery -->
+        <div class="space-y-6 pt-6 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">
+                TOOLING METALLURGY &amp; FINISH GALLERY
+              </span>
+              <h3 class="text-2xl font-black text-[#0F2B5B] mt-1">
+                Mold Steels &amp; Surface Finishes Matched to Your Resin
+              </h3>
+            </div>
+            <span class="font-mono text-xs text-slate-500">In-House CNC / Mirror EDM / VDI Spark</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {toolingShowcase.map((st) => (
+              <div class="bg-white border border-slate-200 rounded-sm overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div class="h-44 w-full overflow-hidden bg-slate-100 border-b border-slate-200 relative">
+                    <img
+                      src={st.image}
+                      alt={st.grade}
+                      loading="lazy"
+                      decoding="async"
+                      class="nx-hub-img w-full h-full object-cover"
+                    />
+                    <span class="absolute top-3 left-3 bg-[#0F2B5B] text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded-[2px]">
+                      {st.code} // {st.badge}
+                    </span>
+                  </div>
+                  <div class="p-6 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="text-lg font-black text-[#0F2B5B] font-mono">{st.grade}</h4>
+                      <span class="font-mono text-[11px] font-bold text-[#EA580C]">{st.finish}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">{st.note}</p>
+                  </div>
+                </div>
+                <div class="px-6 py-3.5 bg-[#F8FAFC] border-t border-slate-200 text-xs text-[#0F2B5B]">
+                  <b class="font-mono text-[10px] uppercase text-slate-500 block">Best For:</b>
+                  {st.bestFor}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Injection Molding Pressure & Cooling Visual Schematic -->
+        <div class="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">
+              MOLDING CYCLE SCHEMATIC
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-[#0F2B5B]">
+              Fill → Pack/Hold → Cooling Solidification
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Gate freeze-off timing and hold pressure control part density and dimensional stability before mold opening and part ejection.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <svg viewBox="0 0 640 165" class="w-full h-auto" role="img" aria-label="Injection Molding Pressure and Cooling Phase Diagram">
+              <rect width="640" height="165" fill="#F8FAFC" />
+              <line x1="45" y1="130" x2="605" y2="130" stroke="#0F2B5B" stroke-width="1.5" />
+              <line x1="45" y1="25" x2="45" y2="130" stroke="#0F2B5B" stroke-width="1.5" />
+              <!-- Fill ramp -->
+              <polyline points="45,130 165,42 220,42" fill="none" stroke="#EA580C" stroke-width="2.5" />
+              <!-- Pack & hold plateau then decay -->
+              <polyline points="220,42 365,48 445,118 595,126" fill="none" stroke="#0F2B5B" stroke-width="2.5" />
+              <!-- Vertical phase dividers -->
+              <line x1="165" y1="25" x2="165" y2="130" stroke="#CBD5E1" stroke-dasharray="4 3" />
+              <line x1="365" y1="25" x2="365" y2="130" stroke="#CBD5E1" stroke-dasharray="4 3" />
+              <text x="72" y="148" fill="#0F2B5B" font-family="monospace" font-size="10" font-weight="bold">1. FILLING</text>
+              <text x="215" y="148" fill="#EA580C" font-family="monospace" font-size="10" font-weight="bold">2. PACK &amp; HOLD</text>
+              <text x="415" y="148" fill="#0F2B5B" font-family="monospace" font-size="10" font-weight="bold">3. COOLING &amp; EJECT</text>
+              <text x="172" y="34" fill="#EA580C" font-family="monospace" font-size="9" font-weight="bold">Gate Freeze</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ENCYCLOPEDIA INDEX & SEARCHABLE ENTRIES with visual reference thumbnails -->
+    <section id="encyclopedia-entries" class="bg-white py-20 lg:py-24 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">MOLDING &amp; TOOLING ENCYCLOPEDIA</span>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F2B5B] mt-2">
+              Searchable engineering entries<span class="text-[#EA580C]">.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-slate-600 leading-relaxed">
             Filter core definitions, resin &amp; steel pairings, DFM rules, and defect remedies across plastic injection molding.
           </p>
         </div>
 
-        <div class="ency-toolbar reveal">
-          <input
-            id="ency-filter-input"
-            type="text"
-            placeholder="Search terms (e.g. GPPS, PA66, S136, P20, sink marks, warpage, draft, tonnage)..."
-            class="ency-search"
-          />
-          <div class="ency-tabs" id="ency-tabs">
-            <button type="button" data-filter="all" class="ency-tab active">All (10)</button>
-            <button type="button" data-filter="materials" class="ency-tab">Materials</button>
-            <button type="button" data-filter="tooling" class="ency-tab">Tooling &amp; Steel</button>
-            <button type="button" data-filter="dfm" class="ency-tab">DFM &amp; Tolerances</button>
-            <button type="button" data-filter="defects" class="ency-tab">Defects</button>
-            <button type="button" data-filter="process" class="ency-tab">Calculators</button>
+        <div class="bg-[#F8FAFC] border border-slate-200 rounded-sm p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="ency-filter-input"
+              type="text"
+              placeholder="Search terms (e.g. GPPS, PA66, S136, P20, sink marks, warpage, draft, tonnage)..."
+              class="flex-1 px-4 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 focus:border-[#EA580C] focus:outline-none rounded-[2px] text-[#0F2B5B]"
+            />
+            <button
+              type="button"
+              id="ency-reset-btn"
+              class="px-4 py-2.5 bg-white hover:bg-slate-100 border border-slate-300 text-[#0F2B5B] font-mono text-[11px] font-bold uppercase rounded-[2px] transition-colors cursor-pointer shrink-0"
+            >
+              Reset Filter
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2 font-mono text-[11px] font-bold" id="ency-tabs">
+              <button type="button" data-filter="all" class="ency-tab px-3.5 py-2 rounded-[2px] bg-[#EA580C] text-white cursor-pointer">All ({encyclopediaEntries.length})</button>
+              <button type="button" data-filter="materials" class="ency-tab px-3.5 py-2 rounded-[2px] bg-white border border-slate-200 text-[#0F2B5B] hover:border-[#0F2B5B] cursor-pointer">Materials</button>
+              <button type="button" data-filter="tooling" class="ency-tab px-3.5 py-2 rounded-[2px] bg-white border border-slate-200 text-[#0F2B5B] hover:border-[#0F2B5B] cursor-pointer">Tooling &amp; Steel</button>
+              <button type="button" data-filter="dfm" class="ency-tab px-3.5 py-2 rounded-[2px] bg-white border border-slate-200 text-[#0F2B5B] hover:border-[#0F2B5B] cursor-pointer">DFM &amp; Tolerances</button>
+              <button type="button" data-filter="defects" class="ency-tab px-3.5 py-2 rounded-[2px] bg-white border border-slate-200 text-[#0F2B5B] hover:border-[#0F2B5B] cursor-pointer">Defects</button>
+              <button type="button" data-filter="process" class="ency-tab px-3.5 py-2 rounded-[2px] bg-white border border-slate-200 text-[#0F2B5B] hover:border-[#0F2B5B] cursor-pointer">Calculators</button>
+            </div>
+            <span id="ency-count-label" class="font-mono text-[11px] font-bold text-slate-500">
+              Showing {encyclopediaEntries.length} of {encyclopediaEntries.length} entries
+            </span>
           </div>
         </div>
 
-        <div class="ency-grid" id="ency-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="ency-grid">
           {encyclopediaEntries.map((entry) => (
             <article
-              class="ency-card reveal"
+              class="ency-card bg-[#F8FAFC] border border-slate-200 border-l-[3px] border-l-[#0F2B5B] rounded-sm overflow-hidden flex flex-col justify-between"
               data-domain={entry.domain}
               data-search={`${entry.code} ${entry.domainLabel} ${entry.term} ${entry.summary} ${entry.specs} ${entry.rule}`.toLowerCase()}
             >
-              <div class="ency-card-top">
-                <span>{entry.domainLabel}</span>
-                <b>{entry.code}</b>
+              <div class="p-6 space-y-3">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="space-y-1.5">
+                    <div class="font-mono text-[10px] font-bold text-[#EA580C]">
+                      <span>{entry.domainLabel}</span> · <span>{entry.code}</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#0F2B5B] leading-snug">{entry.term}</h3>
+                  </div>
+                  <div class="w-20 h-16 rounded-[2px] overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+                    <img
+                      src={entry.image}
+                      alt={entry.term}
+                      loading="lazy"
+                      decoding="async"
+                      class="nx-hub-img w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{entry.summary}</p>
+                <div class="bg-white border border-slate-200 px-3 py-2 rounded-[2px] font-mono text-[11px] font-bold text-[#0F2B5B]">
+                  {entry.specs}
+                </div>
               </div>
-              <h3>{entry.term}</h3>
-              <p>{entry.summary}</p>
-              <div class="ency-specs">{entry.specs}</div>
-              <p class="ency-rule"><b>Rule:</b> {entry.rule}</p>
+
+              <div class="px-6 pb-5 pt-2 flex items-end justify-between gap-4">
+                <p class="text-xs text-[#0F2B5B] leading-relaxed"><b class="font-mono text-[#EA580C]">Rule:</b> {entry.rule}</p>
+                <button
+                  type="button"
+                  data-spec-ask={entry.term}
+                  class="hub-spec-ask-btn font-mono text-[10px] font-bold text-[#EA580C] hover:text-[#0F2B5B] whitespace-nowrap cursor-pointer shrink-0"
+                >
+                  Ask Spec →
+                </button>
+              </div>
             </article>
           ))}
         </div>
 
-        <p id="ency-no-match" class="ency-empty" style="display: none;">
+        <p id="ency-no-match" class="hidden text-center py-8 bg-[#F8FAFC] border border-dashed border-slate-300 rounded-sm text-xs sm:text-sm text-slate-600">
           No matching entries found. Try another keyword such as GPPS, PA66, S136, sink, warpage, or draft.
         </p>
       </div>
     </section>
 
-    <!-- RESIN & MOLD STEEL ENCYCLOPEDIA TABLE -->
-    <section id="resins-encyclopedia" class="ency-table-section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span>POLYMER &amp; STEEL REFERENCE</span>
-            <h2>Common Resins &amp; Mold Steel Pairing</h2>
-          </div>
-          <p>
+    <!-- 5. RESIN & MOLD STEEL ENCYCLOPEDIA TABLE with direct Quote action -->
+    <section id="resins-encyclopedia" class="bg-[#F8FAFC] py-20 lg:py-24 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto space-y-10">
+        <div>
+          <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">POLYMER &amp; STEEL REFERENCE</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F2B5B] mt-2">
+            Common Resins &amp; Mold Steel Pairing<span class="text-[#EA580C]">.</span>
+          </h2>
+          <p class="max-w-2xl text-sm text-slate-600 leading-relaxed mt-2">
             Typical shrinkage ranges, processing temperatures, and mold steel pairings for common injection molded parts.
           </p>
         </div>
 
-        <div class="table-wrap reveal">
-          <table class="ency-table">
+        <div class="overflow-x-auto border border-slate-200 rounded-sm bg-white">
+          <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr>
-                <th>Resin</th>
-                <th>Type</th>
-                <th>Shrinkage</th>
-                <th>Melt / Mold Temp</th>
-                <th>Steel Match</th>
-                <th>Typical Parts</th>
-                <th>Engineering Notes</th>
+              <tr class="bg-white border-b border-slate-200 font-mono text-[11px] font-extrabold uppercase text-[#0F2B5B]">
+                <th class="py-3.5 px-4">Resin</th>
+                <th class="py-3.5 px-4">Type</th>
+                <th class="py-3.5 px-4">Shrinkage</th>
+                <th class="py-3.5 px-4">Melt / Mold Temp</th>
+                <th class="py-3.5 px-4">Steel Match</th>
+                <th class="py-3.5 px-4">Typical Parts</th>
+                <th class="py-3.5 px-4">Engineering Notes</th>
+                <th class="py-3.5 px-4 text-right">Quote</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-slate-200 text-slate-600">
               {resinTable.map((r) => (
-                <tr>
-                  <td><b>{r.resin}</b></td>
-                  <td>{r.type}</td>
-                  <td class="accent-cell">{r.shrinkage}</td>
-                  <td>{r.meltTemp} / {r.moldTemp}</td>
-                  <td><b>{r.steel}</b></td>
-                  <td>{r.applications}</td>
-                  <td>{r.notes}</td>
+                <tr class="hover:bg-[#F8FAFC] transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-[#0F2B5B] whitespace-nowrap">{r.resin}</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">{r.type}</td>
+                  <td class="py-3.5 px-4 font-mono font-bold text-[#EA580C] whitespace-nowrap">{r.shrinkage}</td>
+                  <td class="py-3.5 px-4 font-mono whitespace-nowrap">{r.meltTemp} / {r.moldTemp}</td>
+                  <td class="py-3.5 px-4 font-mono font-bold text-[#0F2B5B] whitespace-nowrap">{r.steel}</td>
+                  <td class="py-3.5 px-4">{r.applications}</td>
+                  <td class="py-3.5 px-4">{r.notes}</td>
+                  <td class="py-3.5 px-4 font-mono text-right whitespace-nowrap">
+                    <button
+                      type="button"
+                      data-resin-quote={`${r.resin} (${r.steel})`}
+                      class="hub-resin-quote-btn font-bold text-[#EA580C] hover:text-[#0F2B5B] cursor-pointer"
+                    >
+                      Quote →
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -600,36 +958,65 @@ const defectTable = [
       </div>
     </section>
 
-    <!-- DEFECTS ENCYCLOPEDIA TABLE -->
-    <section id="defects-encyclopedia" class="ency-table-section alt-bg">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span>DEFECT TROUBLESHOOTING</span>
-            <h2>Injection Molding Defects &amp; Remedies</h2>
-          </div>
-          <p>
-            Quick diagnostic reference connecting part defects to mold geometry, steel/venting, and molding process adjustments.
+    <!-- 6. VISUAL DEFECT CARDS + DEFECTS ENCYCLOPEDIA TABLE -->
+    <section id="defects-encyclopedia" class="bg-white py-20 lg:py-24 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto space-y-12">
+        <div>
+          <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">DEFECT TROUBLESHOOTING</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F2B5B] mt-2">
+            Injection Molding Defects &amp; Remedies<span class="text-[#EA580C]">.</span>
+          </h2>
+          <p class="max-w-2xl text-sm text-slate-600 leading-relaxed mt-2">
+            Visual defect cards and diagnostic reference connecting part defects to mold geometry, steel/venting, and molding process adjustments.
           </p>
         </div>
 
-        <div class="table-wrap reveal">
-          <table class="ency-table">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {defectTable.map((d, dIdx) => (
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-sm overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="h-36 w-full overflow-hidden bg-slate-100 border-b border-slate-200 relative">
+                  <img
+                    src={d.image}
+                    alt={d.defect}
+                    loading="lazy"
+                    decoding="async"
+                    class="nx-hub-img w-full h-full object-cover"
+                  />
+                  <span class="absolute top-2.5 left-2.5 bg-[#0F2B5B] text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded-[2px]">
+                    DEF-0{dIdx + 1}
+                  </span>
+                </div>
+                <div class="p-5 space-y-2">
+                  <h3 class="text-base font-black text-[#0F2B5B]">{d.defect}</h3>
+                  <p class="text-xs text-slate-600"><b class="text-[#0F2B5B]">Symptom:</b> {d.symptoms}</p>
+                  <p class="text-xs text-[#EA580C] font-semibold"><b class="text-[#0F2B5B]">Cause:</b> {d.causes}</p>
+                </div>
+              </div>
+              <div class="px-5 py-3 bg-white border-t border-slate-200 text-xs text-slate-600">
+                <b class="font-mono text-[10px] uppercase text-[#0F2B5B]">Remedy:</b> {d.remedies}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-sm bg-white">
+          <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr>
-                <th>Defect</th>
-                <th>Symptoms</th>
-                <th>Root Causes</th>
-                <th>Remedies</th>
+              <tr class="bg-[#F8FAFC] border-b border-slate-200 font-mono text-[11px] font-extrabold uppercase text-[#0F2B5B]">
+                <th class="py-3.5 px-4">Defect</th>
+                <th class="py-3.5 px-4">Symptoms</th>
+                <th class="py-3.5 px-4">Root Causes</th>
+                <th class="py-3.5 px-4">Remedies</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-slate-200 text-slate-600">
               {defectTable.map((d) => (
-                <tr>
-                  <td><b>{d.defect}</b></td>
-                  <td>{d.symptoms}</td>
-                  <td class="accent-cell">{d.causes}</td>
-                  <td>{d.remedies}</td>
+                <tr class="hover:bg-[#F8FAFC] transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-[#0F2B5B] whitespace-nowrap">{d.defect}</td>
+                  <td class="py-3.5 px-4">{d.symptoms}</td>
+                  <td class="py-3.5 px-4 font-semibold text-[#EA580C]">{d.causes}</td>
+                  <td class="py-3.5 px-4">{d.remedies}</td>
                 </tr>
               ))}
             </tbody>
@@ -638,224 +1025,244 @@ const defectTable = [
       </div>
     </section>
 
-    <!-- CALCULATORS SECTION -->
-    <section id="calculators-encyclopedia" class="calc-section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div>
-            <span>ENGINEERING CALCULATORS</span>
-            <h2>Clamping Tonnage &amp; Shrinkage Allowance</h2>
-          </div>
-          <p>
+    <!-- 7. CALCULATORS SECTION -->
+    <section id="calculators-encyclopedia" class="bg-[#F8FAFC] py-20 lg:py-24 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto space-y-10">
+        <div>
+          <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">ENGINEERING CALCULATORS</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F2B5B] mt-2">
+            Clamping Tonnage &amp; Shrinkage Allowance<span class="text-[#EA580C]">.</span>
+          </h2>
+          <p class="max-w-2xl text-sm text-slate-600 leading-relaxed mt-2">
             Estimate press tonnage and mold cavity shrinkage allowance before tooling and production quoting.
           </p>
         </div>
 
-        <div class="calc-grid reveal">
-          <div class="calc-box">
-            <h3>Clamping Tonnage Estimator</h3>
-            <div class="calc-inputs">
-              <label>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-5">
+            <h3 class="text-xl font-extrabold text-[#0F2B5B]">Clamping Tonnage Estimator</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+              <label class="space-y-1.5 font-bold text-[#0F2B5B]">
                 <span>Projected Area (cm²)</span>
-                <input id="calc-area" type="number" min="1" max="30000" value="240" />
+                <input id="calc-area" type="number" min="1" max="30000" value="240" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-slate-300 rounded-[2px] text-[#0F2B5B]" />
               </label>
-              <label>
+              <label class="space-y-1.5 font-bold text-[#0F2B5B]">
                 <span>Cavity Pressure (bar)</span>
-                <select id="calc-pressure">
+                <select id="calc-pressure" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-slate-300 rounded-[2px] text-[#0F2B5B]">
                   <option value="250">250 bar (Low / Thin-to-Med)</option>
                   <option value="350" selected>350 bar (Standard GPPS / ABS / PP)</option>
                   <option value="450">450 bar (Glass-Filled / High Visc.)</option>
                 </select>
               </label>
             </div>
-            <div class="calc-result">
+            <div class="bg-[#F8FAFC] border border-slate-200 p-4 rounded-[2px] flex items-center justify-between gap-4">
               <div>
-                <small>ESTIMATED CLAMP FORCE (1.2× MARGIN)</small>
-                <strong id="calc-tonnage-val">100.8 Tons</strong>
+                <small class="block font-mono text-[10px] font-bold text-slate-400 uppercase">ESTIMATED CLAMP FORCE (1.2× MARGIN)</small>
+                <strong id="calc-tonnage-val" class="text-2xl font-black text-[#EA580C] font-mono">100.8 Tons</strong>
               </div>
-              <span id="calc-fleet-status">Fits 90T–1200T Haitian Fleet</span>
+              <span id="calc-fleet-status" class="font-mono text-xs font-bold text-[#0F2B5B] text-right">Fits 90T–1200T Haitian Fleet</span>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                id="apply-tonnage-rfq"
+                class="font-mono text-[11px] font-bold text-[#EA580C] hover:text-[#0F2B5B] underline cursor-pointer"
+              >
+                Use Estimate in RFQ Below ↓
+              </button>
             </div>
           </div>
 
-          <div class="calc-box">
-            <h3>Cavity Shrinkage Allowance</h3>
-            <div class="calc-inputs">
-              <label>
+          <div class="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-5">
+            <h3 class="text-xl font-extrabold text-[#0F2B5B]">Cavity Shrinkage Allowance</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+              <label class="space-y-1.5 font-bold text-[#0F2B5B]">
                 <span>Part Dimension (mm)</span>
-                <input id="calc-dim" type="number" min="0.1" max="5000" step="0.1" value="120" />
+                <input id="calc-dim" type="number" min="0.1" max="5000" step="0.1" value="120" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-slate-300 rounded-[2px] text-[#0F2B5B]" />
               </label>
-              <label>
+              <label class="space-y-1.5 font-bold text-[#0F2B5B]">
                 <span>Shrinkage Rate (%)</span>
-                <input id="calc-shrink" type="number" min="0.05" max="6" step="0.05" value="0.5" />
+                <input id="calc-shrink" type="number" min="0.05" max="6" step="0.05" value="0.5" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-slate-300 rounded-[2px] text-[#0F2B5B]" />
               </label>
             </div>
-            <div class="calc-result">
+            <div class="bg-[#F8FAFC] border border-slate-200 p-4 rounded-[2px] flex items-center justify-between gap-4">
               <div>
-                <small>COLD CAVITY DIMENSION TARGET</small>
-                <strong id="calc-cavity-val">120.60 mm</strong>
+                <small class="block font-mono text-[10px] font-bold text-slate-400 uppercase">COLD CAVITY DIMENSION TARGET</small>
+                <strong id="calc-cavity-val" class="text-2xl font-black text-[#EA580C] font-mono">120.60 mm</strong>
               </div>
-              <span id="calc-allowance-val">Allowance: +0.60 mm</span>
+              <span id="calc-allowance-val" class="font-mono text-xs font-bold text-[#0F2B5B] text-right">Allowance: +0.60 mm</span>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                id="apply-shrinkage-rfq"
+                class="font-mono text-[11px] font-bold text-[#EA580C] hover:text-[#0F2B5B] underline cursor-pointer"
+              >
+                Use Shrinkage Target in RFQ Below ↓
+              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROCESS: converts education into a commercial journey -->
-    <section class="conversion-process">
-      <div class="container">
-        <div class="process-head reveal">
-          <span>FROM SEARCH TO SOURCING</span>
-          <h2>Learn → Validate → Engineer → Manufacture</h2>
-          <p>
-            Knowledge should remove uncertainty, not become a dead end. Each stage
-            gives the visitor a logical next step toward a manufacturing conversation.
+    <!-- 8. PROCESS -->
+    <section class="bg-[#0F2B5B] text-white py-20 px-[clamp(1.5rem,5vw,4rem)]">
+      <div class="max-w-[1480px] mx-auto space-y-12">
+        <div class="max-w-2xl space-y-3">
+          <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">FROM SEARCH TO SOURCING</span>
+          <h2 class="text-3xl sm:text-5xl font-black tracking-tight">Learn → Validate → Engineer → Manufacture</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Knowledge should remove uncertainty, not become a dead end. Each stage gives the visitor a logical next step toward a manufacturing conversation.
           </p>
         </div>
 
-        <div class="process-line">
-          <div class="process-step reveal">
-            <span>01</span>
-            <b>DISCOVER</b>
-            <p>Find the answer to a technical question.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-white/15 pt-8">
+          <div class="space-y-2">
+            <span class="font-mono text-xs font-bold text-[#EA580C]">01</span>
+            <h3 class="font-mono text-xs font-black uppercase tracking-wider">DISCOVER</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Find the answer to a technical question.</p>
           </div>
-          <div class="process-step reveal">
-            <span>02</span>
-            <b>VALIDATE</b>
-            <p>Use a calculator, tolerance guide or diagnostic.</p>
+          <div class="space-y-2">
+            <span class="font-mono text-xs font-bold text-[#EA580C]">02</span>
+            <h3 class="font-mono text-xs font-black uppercase tracking-wider">VALIDATE</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Use a calculator, tolerance guide or diagnostic.</p>
           </div>
-          <div class="process-step reveal">
-            <span>03</span>
-            <b>ENGINEER</b>
-            <p>Send the CAD and discuss DFM or tooling risk.</p>
+          <div class="space-y-2">
+            <span class="font-mono text-xs font-bold text-[#EA580C]">03</span>
+            <h3 class="font-mono text-xs font-black uppercase tracking-wider">ENGINEER</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Send the CAD and discuss DFM or tooling risk.</p>
           </div>
-          <div class="process-step reveal">
-            <span>04</span>
-            <b>MANUFACTURE</b>
-            <p>Move from engineering approval to tooling and molding.</p>
+          <div class="space-y-2">
+            <span class="font-mono text-xs font-bold text-[#EA580C]">04</span>
+            <h3 class="font-mono text-xs font-black uppercase tracking-wider">MANUFACTURE</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Move from engineering approval to tooling and molding.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STATS / TRUST: reinforces authority without inventing claims -->
-    <section class="authority">
-      <div class="container authority-grid">
-        <div class="authority-copy reveal">
-          <span>ENGINEERING-FIRST PLATFORM</span>
-          <h2>Built to answer the question behind the search.</h2>
-          <p>
-            Instead of isolated blog posts, the hub connects technical education,
-            practical tools, diagnosis and engineering support into one continuous journey.
+    <!-- 9. AUTHORITY STATS -->
+    <section class="bg-white py-20 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">ENGINEERING-FIRST PLATFORM</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F2B5B]">
+            Built to answer the question behind the search<span class="text-[#EA580C]">.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            Instead of isolated blog posts, the hub connects technical education, practical tools, diagnosis and engineering support into one continuous journey.
           </p>
         </div>
 
-        <div class="authority-stats">
-          <div class="stat reveal">
-            <strong data-count="5">0</strong>
-            <span>Core engineering clusters</span>
+        <div class="lg:col-span-5 divide-y divide-slate-200 border border-slate-200 rounded-sm bg-[#F8FAFC]">
+          <div class="p-5 flex items-center justify-between">
+            <strong data-count="5" class="text-3xl font-black font-mono text-[#EA580C]">5</strong>
+            <span class="text-xs font-semibold text-[#0F2B5B]">Core engineering clusters</span>
           </div>
-          <div class="stat reveal">
-            <strong data-count="4">0</strong>
-            <span>Decision stages</span>
+          <div class="p-5 flex items-center justify-between">
+            <strong data-count="4" class="text-3xl font-black font-mono text-[#EA580C]">4</strong>
+            <span class="text-xs font-semibold text-[#0F2B5B]">Decision stages</span>
           </div>
-          <div class="stat reveal">
-            <strong data-count="1">0</strong>
-            <span>Direct engineering path</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRIMARY COMMERCIAL CTA -->
-    <section class="dfm-cta">
-      <div class="container">
-        <div class="dfm-inner reveal">
-          <div class="cta-grid">
-            <div>
-              <span>ENGINEERING SUPPORT</span>
-              <h2>
-                Have a CAD file?
-                <br />
-                <mark>Let's review it.</mark>
-              </h2>
-              <p>
-                Get engineering feedback on manufacturability, tooling risks,
-                draft, wall thickness, parting line, gates, undercuts and potential
-                molding defects.
-              </p>
-            </div>
-
-            <div class="cta-side">
-              <div class="cta-orbit" aria-hidden="true">
-                <span>DFM</span>
-              </div>
-              <a href="/free-dfm-analysis/" data-funnel="final-dfm">
-                Upload CAD <span>→</span>
-              </a>
-              <small>TURN KNOWLEDGE INTO AN ENGINEERING DECISION</small>
-            </div>
+          <div class="p-5 flex items-center justify-between">
+            <strong data-count="1" class="text-3xl font-black font-mono text-[#EA580C]">1</strong>
+            <span class="text-xs font-semibold text-[#0F2B5B]">Direct engineering path</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- DIRECT CAD / RFQ FORM SECTION -->
-    <section id="hub-rfq" class="hub-rfq-section">
-      <div class="container">
-        <div class="rfq-box reveal">
-          <div class="rfq-head">
+    <!-- 10. PRIMARY COMMERCIAL CTA -->
+    <section class="bg-[#F8FAFC] py-16 px-[clamp(1.5rem,5vw,4rem)] border-b border-slate-200">
+      <div class="max-w-[1480px] mx-auto bg-white border border-slate-200 rounded-sm p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-2xl space-y-3">
+          <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">ENGINEERING SUPPORT</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F2B5B]">
+            Have a CAD file? <span class="text-[#EA580C]">Let's review it.</span>
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Get engineering feedback on manufacturability, tooling risks, draft, wall thickness, parting line, gates, undercuts and potential molding defects.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <button
+            type="button"
+            onclick="window.NXMOLDS_OPEN_LEAD_MODAL && window.NXMOLDS_OPEN_LEAD_MODAL({ resin: 'CAD Manufacturability Review' })"
+            data-funnel="final-dfm"
+            class="px-7 py-4 bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono text-xs font-bold uppercase tracking-[0.14em] rounded-[2px] transition-colors cursor-pointer"
+          >
+            Upload CAD →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. DIRECT CAD / RFQ FORM SECTION -->
+    <section id="hub-rfq" class="bg-white py-20 lg:py-24 px-[clamp(1.5rem,5vw,4rem)]">
+      <div class="max-w-[1480px] mx-auto">
+        <div class="bg-[#F8FAFC] border border-slate-200 border-t-[3px] border-t-[#EA580C] rounded-sm p-6 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 mb-6">
             <div>
-              <span>24H DFM &amp; TOOLING QUOTATION</span>
-              <h2>Submit Your CAD or Molding Question</h2>
+              <span class="font-mono text-xs font-bold text-[#EA580C] uppercase tracking-widest block">24H DFM &amp; TOOLING QUOTATION</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-[#0F2B5B] mt-1">Submit Your CAD or Molding Question</h2>
             </div>
-            <div class="rfq-badge">NDA PROTECTED · {contactEmail}</div>
+            <div class="font-mono text-[11px] font-bold text-[#0F2B5B] bg-white border border-slate-200 px-3 py-1.5 rounded-[2px]">
+              NDA PROTECTED · {contactEmail}
+            </div>
           </div>
 
-          <div id="hub-rfq-success" class="rfq-success" style="display: none;">
-            <strong>✓ Inquiry Submitted</strong>
-            <p>Thank you. Our engineering team will review your CAD/DFM inquiry and respond within 24 hours.</p>
+          <div id="hub-rfq-success" class="hidden bg-white border border-[#EA580C] rounded-sm p-6 text-[#0F2B5B] space-y-3 mb-4">
+            <strong class="font-mono text-sm font-black text-[#EA580C] block">✓ Inquiry Submitted</strong>
+            <p class="text-xs sm:text-sm text-slate-600">Thank you. Our engineering team will review your CAD/DFM inquiry and respond within 24 hours.</p>
+            <button
+              type="button"
+              id="hub-rfq-again-btn"
+              class="px-4 py-2 bg-[#F8FAFC] hover:bg-slate-100 border border-slate-300 text-[#0F2B5B] font-mono text-[11px] font-bold uppercase rounded-[2px] cursor-pointer"
+            >
+              Submit Another Inquiry
+            </button>
           </div>
 
-          <form id="hub-rfq-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="rfq-form">
+          <form id="hub-rfq-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="space-y-4 font-mono text-xs">
             <input type="hidden" name="access_key" value={web3formsKey} />
             <input type="hidden" name="from_name" value="NXMOLDS Knowledge Hub" />
             <input type="hidden" name="subject" value="[Knowledge Hub RFQ] Injection Molding & DFM Inquiry - nxmolds.com" />
-            <input type="checkbox" name="botcheck" style="display: none;" />
+            <input type="checkbox" name="botcheck" class="hidden" />
 
-            <div class="rfq-row">
-              <label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="space-y-1.5 font-bold text-[#0F2B5B]">
                 <span>Your Name *</span>
-                <input type="text" name="name" required placeholder="Full name" />
+                <input type="text" name="name" required placeholder="Full name" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#EA580C] focus:outline-none rounded-[2px] text-[#0F2B5B]" />
               </label>
-              <label>
+              <label class="space-y-1.5 font-bold text-[#0F2B5B]">
                 <span>Work Email *</span>
-                <input type="email" name="email" required placeholder="name@company.com" />
+                <input type="email" name="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#EA580C] focus:outline-none rounded-[2px] text-[#0F2B5B]" />
               </label>
             </div>
 
-            <div class="rfq-row">
-              <label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="space-y-1.5 font-bold text-[#0F2B5B]">
                 <span>Resin / Material</span>
-                <input type="text" name="material" placeholder="e.g. GPPS, ABS, PP, PA66-GF30, PC, POM" />
+                <input id="hub-rfq-material" type="text" name="material" placeholder="e.g. GPPS, ABS, PP, PA66-GF30, PC, POM" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#EA580C] focus:outline-none rounded-[2px] text-[#0F2B5B]" />
               </label>
-              <label>
+              <label class="space-y-1.5 font-bold text-[#0F2B5B]">
                 <span>Estimated Quantity</span>
-                <input type="text" name="quantity" placeholder="e.g. 500 T1 or 20,000+ pcs" />
+                <input type="text" name="quantity" placeholder="e.g. 500 T1 or 20,000+ pcs" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#EA580C] focus:outline-none rounded-[2px] text-[#0F2B5B]" />
               </label>
             </div>
 
-            <label>
+            <label class="block space-y-1.5 font-bold text-[#0F2B5B]">
               <span>DFM / Tolerance / Defect Notes</span>
-              <textarea name="message" rows="3" placeholder="Share dimensions, tolerances (ISO 2768-m / DIN 16742), surface finish, or CAD link..."></textarea>
+              <textarea id="hub-rfq-message" name="message" rows="3" placeholder="Share dimensions, tolerances (ISO 2768-m / DIN 16742), surface finish, or CAD link..." class="w-full px-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#EA580C] focus:outline-none rounded-[2px] text-[#0F2B5B] font-sans"></textarea>
             </label>
 
-            <label>
+            <label class="block space-y-1.5 font-bold text-[#0F2B5B]">
               <span>Attach 3D CAD (.STEP, .IGES, .X_T, .ZIP — Max 5MB)</span>
-              <input id="hub-cad-input" type="file" name="attachment" accept=".step,.stp,.iges,.igs,.x_t,.sldprt,.zip" />
+              <input id="hub-cad-input" type="file" name="attachment" accept=".step,.stp,.iges,.igs,.x_t,.sldprt,.zip" class="w-full px-3.5 py-2 bg-white border border-dashed border-slate-300 rounded-[2px] text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-[2px] file:border-0 file:bg-[#0F2B5B] file:text-white hover:file:bg-[#EA580C] file:cursor-pointer" />
             </label>
 
-            <button id="hub-rfq-btn" type="submit" class="rfq-submit-btn">
+            <button id="hub-rfq-btn" type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold uppercase tracking-widest rounded-[2px] transition-colors cursor-pointer">
               Submit for 24h DFM &amp; Quote →
             </button>
           </form>
@@ -864,15 +1271,21 @@ const defectTable = [
     </section>
   </main>
 
-  <!-- Persistent conversion rail: keeps the commercial action available while browsing -->
-  <aside class="conversion-rail" aria-label="Engineering support">
-    <span>NEED ENGINEERING HELP?</span>
-    <a href="/free-dfm-analysis/" data-funnel="sticky-dfm">Free DFM Analysis →</a>
-  </aside>
-
+  <LeadModal lang="en" />
   <EcosystemFooter lang="en" />
 
-  <script define:vars={{ contactEmail }}>
+  <script define:vars={{ contactEmail, totalEntries: encyclopediaEntries.length }}>
+    const fallbackImg =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23F8FAFC'/%3E%3Cpath d='M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360' stroke='%230F2B5B' stroke-opacity='0.06' stroke-width='1'/%3E%3Crect x='220' y='110' width='200' height='140' rx='4' fill='none' stroke='%230F2B5B' stroke-width='2'/%3E%3Cline x1='320' y1='90' x2='320' y2='270' stroke='%23EA580C' stroke-width='1.5' stroke-dasharray='6 4'/%3E%3Ctext x='320' y='184' text-anchor='middle' fill='%230F2B5B' font-family='monospace' font-size='13' font-weight='bold'%3ENXMOLDS // SPEC%3C/text%3E%3C/svg%3E";
+
+    document.querySelectorAll("img.nx-hub-img").forEach((img) => {
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackImg;
+      };
+      if (img.complete && img.naturalWidth === 0) img.src = fallbackImg;
+    });
+
     const progressBar = document.getElementById("progress-bar");
 
     const updateProgress = () => {
@@ -885,50 +1298,62 @@ const defectTable = [
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
+    // Interactive DFM blueprint mode toggle
+    const bpBtns = document.querySelectorAll(".bp-mode-btn");
+    const bpDiagrams = {
+      rib: document.getElementById("bp-svg-rib"),
+      boss: document.getElementById("bp-svg-boss"),
+      slide: document.getElementById("bp-svg-slide")
+    };
+    const bpRuleList = document.getElementById("bp-rule-list");
+    const bpRules = {
+      rib: [
+        '<li><b class="text-[#EA580C]">T (Nominal Wall):</b> Keep uniform 1.5–3.0 mm across flow path</li>',
+        '<li><b class="text-[#EA580C]">Rib Base (0.4T–0.6T):</b> Prevents opposite-side sink marks</li>',
+        '<li><b class="text-[#EA580C]">Draft (1°–3°+):</b> Add +1° per 0.025 mm VDI texture depth</li>'
+      ],
+      boss: [
+        '<li><b class="text-[#EA580C]">Boss OD &amp; Bore:</b> Keep outer diameter ~2.0–2.4× screw/insert OD</li>',
+        '<li><b class="text-[#EA580C]">Gusset Support:</b> Add gussets instead of thickening boss wall</li>',
+        '<li><b class="text-[#EA580C]">Root Fillet:</b> Blend boss base into wall to reduce stress risers</li>'
+      ],
+      slide: [
+        '<li><b class="text-[#EA580C]">Undercut Clearance:</b> Match lifter or slide travel to undercut depth</li>',
+        '<li><b class="text-[#EA580C]">Locking Wedge:</b> Mechanical lock prevents melt pressure deflection</li>',
+        '<li><b class="text-[#EA580C]">Wear &amp; Venting:</b> Add vents near slide travel to avoid flash/burn</li>'
+      ]
+    };
+
+    bpBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-bp-mode") || "rib";
+        bpBtns.forEach((b) => {
+          b.classList.remove("bg-[#0F2B5B]", "text-white");
+          b.classList.add("bg-white", "border", "border-slate-200", "text-[#0F2B5B]");
         });
-      },
-      { threshold: 0.12 }
-    );
+        btn.classList.remove("bg-white", "border", "border-slate-200", "text-[#0F2B5B]");
+        btn.classList.add("bg-[#0F2B5B]", "text-white");
 
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    const counters = document.querySelectorAll("[data-count]");
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const target = Number(entry.target.dataset.count || 0);
-          const duration = 900;
-          const start = performance.now();
-
-          const tick = (now) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            entry.target.textContent = Math.round(target * eased).toString();
-            if (progress < 1) requestAnimationFrame(tick);
-          };
-
-          requestAnimationFrame(tick);
-          counterObserver.unobserve(entry.target);
+        Object.keys(bpDiagrams).forEach((k) => {
+          const el = bpDiagrams[k];
+          if (!el) return;
+          if (k === mode) el.classList.remove("hidden");
+          else el.classList.add("hidden");
         });
-      },
-      { threshold: 0.8 }
-    );
 
-    counters.forEach((counter) => counterObserver.observe(counter));
+        if (bpRuleList && bpRules[mode]) {
+          bpRuleList.innerHTML = bpRules[mode].join("");
+        }
+      });
+    });
 
-    // Encyclopedia search & domain filtering
+    // Encyclopedia search and category filtering
     const encyInput = document.getElementById("ency-filter-input");
+    const encyResetBtn = document.getElementById("ency-reset-btn");
     const encyTabs = document.querySelectorAll(".ency-tab");
     const encyCards = document.querySelectorAll(".ency-card");
     const encyEmpty = document.getElementById("ency-no-match");
+    const encyCountLabel = document.getElementById("ency-count-label");
     let currentDomain = "all";
     let currentTerm = "";
 
@@ -944,6 +1369,7 @@ const defectTable = [
         if (visible) shown++;
       });
       if (encyEmpty) encyEmpty.style.display = shown === 0 ? "block" : "none";
+      if (encyCountLabel) encyCountLabel.textContent = `Showing ${shown} of ${totalEntries} entries`;
     };
 
     encyInput?.addEventListener("input", (e) => {
@@ -953,18 +1379,73 @@ const defectTable = [
 
     encyTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        encyTabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
+        encyTabs.forEach((t) => {
+          t.classList.remove("bg-[#EA580C]", "text-white");
+          t.classList.add("bg-white", "border", "border-slate-200", "text-[#0F2B5B]");
+        });
+        tab.classList.remove("bg-white", "border", "border-slate-200", "text-[#0F2B5B]");
+        tab.classList.add("bg-[#EA580C]", "text-white");
         currentDomain = tab.getAttribute("data-filter") || "all";
         applyEncyFilter();
       });
     });
 
-    // Calculators
+    encyResetBtn?.addEventListener("click", () => {
+      if (encyInput) encyInput.value = "";
+      currentTerm = "";
+      currentDomain = "all";
+      encyTabs.forEach((t, i) => {
+        if (i === 0) {
+          t.classList.remove("bg-white", "border", "border-slate-200", "text-[#0F2B5B]");
+          t.classList.add("bg-[#EA580C]", "text-white");
+        } else {
+          t.classList.remove("bg-[#EA580C]", "text-white");
+          t.classList.add("bg-white", "border", "border-slate-200", "text-[#0F2B5B]");
+        }
+      });
+      applyEncyFilter();
+    });
+
+    // Entry quick spec inquiry trigger
+    document.querySelectorAll(".hub-spec-ask-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const specTitle = btn.getAttribute("data-spec-ask") || "Engineering Spec Question";
+        const payload = { resin: specTitle, source: "knowledge_hub_spec_card" };
+        window.__NXMOLDS_PENDING_CAD = payload;
+        window.dispatchEvent(new CustomEvent("nxmolds:prefill-rfq", { detail: payload }));
+        if (typeof window.NXMOLDS_OPEN_LEAD_MODAL === "function") {
+          window.NXMOLDS_OPEN_LEAD_MODAL({ resin: specTitle });
+        }
+      });
+    });
+
+    // Resin table direct quote modal trigger
+    document.querySelectorAll(".hub-resin-quote-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const resinLabel = btn.getAttribute("data-resin-quote") || "Custom Resin Molding";
+        const payload = { resin: resinLabel, source: "knowledge_hub_resin_table" };
+        window.__NXMOLDS_PENDING_CAD = payload;
+        window.dispatchEvent(new CustomEvent("nxmolds:prefill-rfq", { detail: payload }));
+        if (typeof window.NXMOLDS_OPEN_LEAD_MODAL === "function") {
+          window.NXMOLDS_OPEN_LEAD_MODAL({ resin: resinLabel });
+        }
+      });
+    });
+
+    // Clamping tonnage and shrinkage calculators
     const areaInput = document.getElementById("calc-area");
     const pressSelect = document.getElementById("calc-pressure");
     const tonnageVal = document.getElementById("calc-tonnage-val");
     const fleetStatus = document.getElementById("calc-fleet-status");
+    const applyTonnageBtn = document.getElementById("apply-tonnage-rfq");
+    const rfqForm = document.getElementById("hub-rfq-form");
+    const rfqSuccess = document.getElementById("hub-rfq-success");
+    const rfqMsgEl = document.getElementById("hub-rfq-message");
+
+    const ensureRfqFormVisible = () => {
+      if (rfqSuccess) rfqSuccess.classList.add("hidden");
+      if (rfqForm) rfqForm.classList.remove("hidden");
+    };
 
     const recalcTonnage = () => {
       if (!areaInput || !pressSelect || !tonnageVal) return;
@@ -984,10 +1465,20 @@ const defectTable = [
     pressSelect?.addEventListener("change", recalcTonnage);
     recalcTonnage();
 
+    applyTonnageBtn?.addEventListener("click", () => {
+      ensureRfqFormVisible();
+      if (rfqMsgEl && areaInput && pressSelect && tonnageVal) {
+        const note = `Estimated Clamping Force: ${tonnageVal.textContent} (Area: ${areaInput.value} cm², Pressure: ${pressSelect.value} bar)`;
+        rfqMsgEl.value = rfqMsgEl.value ? `${rfqMsgEl.value}\n${note}` : note;
+        document.getElementById("hub-rfq")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
     const dimInput = document.getElementById("calc-dim");
     const shrinkInput = document.getElementById("calc-shrink");
     const cavityVal = document.getElementById("calc-cavity-val");
     const allowanceVal = document.getElementById("calc-allowance-val");
+    const applyShrinkageBtn = document.getElementById("apply-shrinkage-rfq");
 
     const recalcShrinkage = () => {
       if (!dimInput || !shrinkInput || !cavityVal) return;
@@ -1002,10 +1493,18 @@ const defectTable = [
     shrinkInput?.addEventListener("input", recalcShrinkage);
     recalcShrinkage();
 
-    // RFQ submission
-    const rfqForm = document.getElementById("hub-rfq-form");
+    applyShrinkageBtn?.addEventListener("click", () => {
+      ensureRfqFormVisible();
+      if (rfqMsgEl && dimInput && shrinkInput && cavityVal) {
+        const note = `Cavity Shrinkage Target: ${cavityVal.textContent} (Part Dim: ${dimInput.value} mm @ ${shrinkInput.value}%)`;
+        rfqMsgEl.value = rfqMsgEl.value ? `${rfqMsgEl.value}\n${note}` : note;
+        document.getElementById("hub-rfq")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    // RFQ submission and reset
     const rfqBtn = document.getElementById("hub-rfq-btn");
-    const rfqSuccess = document.getElementById("hub-rfq-success");
+    const rfqAgainBtn = document.getElementById("hub-rfq-again-btn");
     const cadInput = document.getElementById("hub-cad-input");
 
     if (cadInput) {
@@ -1019,6 +1518,10 @@ const defectTable = [
         }
       };
     }
+
+    rfqAgainBtn?.addEventListener("click", () => {
+      ensureRfqFormVisible();
+    });
 
     if (rfqForm && rfqBtn) {
       rfqForm.onsubmit = async (e) => {
@@ -1035,13 +1538,14 @@ const defectTable = [
           const data = await res.json();
           if (res.ok && data.success) {
             rfqForm.reset();
-            rfqForm.style.display = "none";
-            if (rfqSuccess) rfqSuccess.style.display = "block";
+            rfqForm.classList.add("hidden");
+            if (rfqSuccess) rfqSuccess.classList.remove("hidden");
           } else {
             throw new Error("Submit failed");
           }
         } catch {
           alert(`Please send your inquiry directly to ${contactEmail}`);
+        } finally {
           rfqBtn.disabled = false;
           rfqBtn.textContent = origText;
         }
@@ -1051,13 +1555,8 @@ const defectTable = [
     document.querySelectorAll("[data-funnel]").forEach((link) => {
       link.addEventListener("click", () => {
         const eventName = link.dataset.funnel;
-        window.dispatchEvent(
-          new CustomEvent("nxmolds:funnel", { detail: { event: eventName } })
-        );
-        window.dispatchEvent(
-          new CustomEvent("nexmold:funnel", { detail: { event: eventName } })
-        );
-
+        window.dispatchEvent(new CustomEvent("nxmolds:funnel", { detail: { event: eventName } }));
+        window.dispatchEvent(new CustomEvent("nexmold:funnel", { detail: { event: eventName } }));
         if (typeof window.gtag === "function") {
           window.gtag("event", "knowledge_funnel_click", {
             funnel_stage: eventName,
@@ -1066,1499 +1565,6 @@ const defectTable = [
         }
       });
     });
-
-    document.querySelectorAll(".magnetic").forEach((button) => {
-      button.addEventListener("mousemove", (event) => {
-        if (window.innerWidth < 900) return;
-        const rect = button.getBoundingClientRect();
-        const x = (event.clientX - rect.left - rect.width / 2) * 0.08;
-        const y = (event.clientY - rect.top - rect.height / 2) * 0.08;
-        button.style.transform = `translate(${x}px, ${y}px)`;
-      });
-
-      button.addEventListener("mouseleave", () => {
-        button.style.transform = "";
-      });
-    });
   </script>
 </body>
-
-<style>
-  :global(html) {
-    scroll-behavior: smooth;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    color: #10284f;
-    background: #fff;
-    font-family: Inter, Arial, sans-serif;
-    overflow-x: hidden;
-  }
-
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .progress {
-    position: fixed;
-    z-index: 9999;
-    inset: 0 0 auto;
-    height: 3px;
-    background: transparent;
-    pointer-events: none;
-  }
-
-  #progress-bar {
-    display: block;
-    width: 0;
-    height: 100%;
-    background: #f45116;
-    box-shadow: 0 0 14px rgba(244, 81, 22, .6);
-  }
-
-  .container,
-  .hero-grid {
-    width: min(1240px, calc(100% - 48px));
-    margin-inline: auto;
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity .8s cubic-bezier(.2,.8,.2,1),
-      transform .8s cubic-bezier(.2,.8,.2,1);
-  }
-
-  .reveal-delay {
-    transition-delay: .14s;
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* HERO */
-  .hub-hero {
-    position: relative;
-    min-height: 760px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 82% 46%, rgba(244,81,22,.08), transparent 30%),
-      linear-gradient(135deg, #f4f7fa 0%, #fff 58%, #eef3f8 100%);
-    border-bottom: 1px solid #e1e6ec;
-  }
-
-  .hero-noise {
-    position: absolute;
-    inset: 0;
-    opacity: .4;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(16,40,79,.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(16,40,79,.025) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: linear-gradient(to bottom, black, transparent);
-  }
-
-  .hero-grid {
-    position: relative;
-    z-index: 2;
-    min-height: 720px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .eyebrow,
-  .section-heading > div > span,
-  .process-head > span,
-  .authority-copy > span,
-  .dfm-inner > div > span,
-  .rfq-head > div > span {
-    color: #f45116;
-    font-size: 10px;
-    letter-spacing: .17em;
-    font-weight: 900;
-  }
-
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .eyebrow i {
-    width: 7px;
-    height: 7px;
-    background: #f45116;
-    border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(244,81,22,.5);
-    animation: ping 2s infinite;
-  }
-
-  h1 {
-    max-width: 720px;
-    margin: 24px 0;
-    font-size: clamp(48px, 6vw, 78px);
-    line-height: .94;
-    letter-spacing: -.055em;
-  }
-
-  h1 strong {
-    display: block;
-    color: #f45116;
-    font-weight: 800;
-  }
-
-  .hero-lead {
-    max-width: 650px;
-    color: #63738a;
-    font-size: 18px;
-    line-height: 1.75;
-  }
-
-  .hero-proof {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    margin-top: 25px;
-    color: #718198;
-    font-size: 9px;
-    letter-spacing: .12em;
-    font-weight: 800;
-  }
-
-  .hero-proof b {
-    color: #10284f;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-  }
-
-  .actions a {
-    min-height: 52px;
-    padding: 0 22px;
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-    text-decoration: none;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-  }
-
-  .primary {
-    color: white;
-    background: #f45116;
-    box-shadow: 0 12px 30px rgba(244,81,22,.2);
-  }
-
-  .primary:hover {
-    box-shadow: 0 18px 40px rgba(244,81,22,.3);
-  }
-
-  .secondary {
-    color: #10284f;
-    border: 1px solid #ccd4df;
-    background: rgba(255,255,255,.7);
-  }
-
-  .secondary:hover {
-    border-color: #10284f;
-  }
-
-  .microcopy {
-    margin-top: 13px;
-    color: #8b98a9;
-    font-size: 10px;
-    letter-spacing: .02em;
-  }
-
-  /* TECHNICAL HERO GRAPHIC */
-  .technical-graphic {
-    min-height: 500px;
-    padding: 18px;
-    background: #10284f;
-    box-shadow: 30px 35px 90px rgba(16,40,79,.18);
-    transform: perspective(1000px) rotateY(-2deg);
-  }
-
-  .graphic-inner {
-    min-height: 464px;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.15);
-    background:
-      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
-
-  .graphic-inner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent 48%, rgba(244,81,22,.07) 50%, transparent 52%);
-    background-size: 100% 12px;
-    animation: scan 6s linear infinite;
-    pointer-events: none;
-  }
-
-  .scanline {
-    position: absolute;
-    z-index: 2;
-    left: 0;
-    right: 0;
-    top: -10%;
-    height: 2px;
-    background: #f45116;
-    box-shadow: 0 0 20px #f45116;
-    opacity: .55;
-    animation: scanline 5s linear infinite;
-  }
-
-  .graphic-header,
-  .graphic-footer {
-    position: absolute;
-    z-index: 4;
-    left: 25px;
-    right: 25px;
-    display: flex;
-    justify-content: space-between;
-    color: #8ea0ba;
-    font-size: 8px;
-    letter-spacing: .16em;
-  }
-
-  .graphic-header { top: 24px; }
-  .graphic-footer { bottom: 22px; }
-
-  .graphic-header b {
-    color: #f45116;
-  }
-
-  .graphic-circle {
-    width: 260px;
-    height: 260px;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 3;
-    transform: translate(-50%, -50%);
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 45px rgba(255,255,255,.025),
-      0 0 0 90px rgba(255,255,255,.015);
-    animation: rotate 24s linear infinite;
-  }
-
-  .circle-center {
-    width: 100px;
-    height: 100px;
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f45116;
-    color: white;
-    border-radius: 50%;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.1;
-    letter-spacing: .1em;
-    font-weight: 900;
-    box-shadow: 0 0 0 12px rgba(244,81,22,.08), 0 0 40px rgba(244,81,22,.25);
-    animation: counter-rotate 24s linear infinite, breathe 3s ease-in-out infinite;
-  }
-
-  .pulse-ring {
-    position: absolute;
-    inset: 50%;
-    width: 105px;
-    height: 105px;
-    margin: -52px;
-    border: 1px solid #f45116;
-    border-radius: 50%;
-    animation: pulse 2.4s infinite;
-  }
-
-  .orbit {
-    position: absolute;
-    z-index: 1;
-    left: 50%;
-    top: 50%;
-    border: 1px dashed rgba(255,255,255,.12);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .orbit-a { width: 330px; height: 330px; animation: rotate 18s linear infinite; }
-  .orbit-b { width: 410px; height: 410px; animation: rotate-reverse 28s linear infinite; }
-  .orbit-c { width: 500px; height: 500px; animation: rotate 40s linear infinite; }
-
-  .graphic-node {
-    position: absolute;
-    z-index: 5;
-    padding: 11px 14px;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    border: 1px solid rgba(255,255,255,.25);
-    color: white;
-    background: rgba(23,55,98,.9);
-    backdrop-filter: blur(8px);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .1em;
-    box-shadow: 0 12px 30px rgba(0,0,0,.14);
-    transition: transform .3s ease, border-color .3s ease;
-  }
-
-  .graphic-node:hover {
-    transform: translateY(-5px) scale(1.03);
-    border-color: #f45116;
-  }
-
-  .graphic-node small {
-    color: #f45116;
-  }
-
-  .node-1 { top: 120px; left: 25px; }
-  .node-2 { top: 120px; right: 25px; }
-  .node-3 { bottom: 110px; left: 25px; }
-  .node-4 { bottom: 110px; right: 25px; }
-
-  .connector {
-    position: absolute;
-    z-index: 2;
-    height: 1px;
-    width: 100px;
-    background: linear-gradient(90deg, rgba(244,81,22,0), rgba(244,81,22,.7));
-    transform-origin: left center;
-  }
-
-  .connector-1 { left: 90px; top: 145px; transform: rotate(18deg); }
-  .connector-2 { right: 90px; top: 145px; transform: rotate(162deg); }
-  .connector-3 { left: 90px; bottom: 145px; transform: rotate(-18deg); }
-  .connector-4 { right: 90px; bottom: 145px; transform: rotate(198deg); }
-
-  .data-card {
-    position: absolute;
-    z-index: 5;
-    min-width: 125px;
-    padding: 9px 11px;
-    border-left: 2px solid #f45116;
-    background: rgba(8,25,50,.7);
-    backdrop-filter: blur(8px);
-    color: #fff;
-    font-size: 7px;
-    letter-spacing: .12em;
-  }
-
-  .data-card span {
-    display: block;
-    color: #7f91a9;
-    margin-bottom: 4px;
-  }
-
-  .data-a { left: 35px; bottom: 30px; }
-  .data-b { right: 35px; top: 62px; }
-
-  /* INTENT ROUTER */
-  .intent-router {
-    padding: 105px 0 70px;
-    background: #fff;
-  }
-
-  .section-heading {
-    display: flex;
-    justify-content: space-between;
-    gap: 70px;
-    align-items: end;
-    margin-bottom: 45px;
-  }
-
-  .section-heading h2 {
-    margin: 15px 0 0;
-    font-size: 42px;
-    letter-spacing: -.04em;
-  }
-
-  .section-heading p {
-    max-width: 440px;
-    color: #6c7a8e;
-    font-size: 14px;
-    line-height: 1.75;
-  }
-
-  .path-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  .path-card {
-    position: relative;
-    min-height: 270px;
-    padding: 28px;
-    color: #10284f;
-    background: #f5f7fa;
-    border: 1px solid #e4e9ef;
-    text-decoration: none;
-    overflow: hidden;
-    transition: transform .35s ease, background .35s ease, color .35s ease, box-shadow .35s ease;
-  }
-
-  .path-card::after {
-    content: "→";
-    position: absolute;
-    right: 22px;
-    bottom: 18px;
-    color: #f45116;
-    font-size: 34px;
-    opacity: .18;
-    transform: translateX(-8px);
-    transition: .35s ease;
-  }
-
-  .path-card:hover {
-    transform: translateY(-8px);
-    color: white;
-    background: #10284f;
-    box-shadow: 0 24px 60px rgba(16,40,79,.16);
-  }
-
-  .path-card:hover::after {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .path-index {
-    color: #f45116;
-    font-size: 10px;
-    font-weight: 900;
-  }
-
-  .path-label {
-    margin-top: 28px;
-    color: #7c8999;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-
-  .path-card h3 {
-    margin: 10px 0;
-    font-size: 24px;
-    letter-spacing: -.025em;
-  }
-
-  .path-card p {
-    max-width: 320px;
-    color: #6c7a8e;
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .path-card:hover p {
-    color: #b7c3d2;
-  }
-
-  .path-card strong {
-    display: inline-block;
-    margin-top: 12px;
-    color: #f45116;
-    font-size: 9px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-
-  .path-card em {
-    margin-left: 10px;
-    font-style: normal;
-    font-size: 15px;
-  }
-
-  /* KNOWLEDGE */
-  .knowledge {
-    padding: 70px 0 115px;
-    background: #f8fafc;
-  }
-
-  .hub-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: #dbe1e8;
-    border: 1px solid #dbe1e8;
-  }
-
-  .hub-card {
-    min-height: 310px;
-    position: relative;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    background: white;
-    color: #10284f;
-    text-decoration: none;
-    overflow: hidden;
-    transition: background .45s ease, color .45s ease;
-  }
-
-  .hub-card:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .hub-card::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 3px;
-    background: #f45116;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .45s ease;
-  }
-
-  .hub-card:hover {
-    background: #10284f;
-    color: white;
-  }
-
-  .hub-card:hover::before {
-    transform: scaleX(1);
-  }
-
-  .hub-top {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .hub-top span,
-  .hub-top b {
-    color: #f45116;
-  }
-
-  .hub-top span {
-    font-size: 11px;
-    font-weight: 900;
-  }
-
-  .hub-top b {
-    font-size: 20px;
-    transition: transform .3s ease;
-  }
-
-  .hub-card:hover .hub-top b {
-    transform: translate(5px, -5px);
-  }
-
-  .hub-content {
-    margin-top: auto;
-  }
-
-  .hub-kicker {
-    margin-bottom: 10px;
-    color: #8b98a9;
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: .13em;
-  }
-
-  .hub-card:hover .hub-kicker {
-    color: #9eacc0;
-  }
-
-  .hub-content h2 {
-    margin: 0 0 14px;
-    font-size: 27px;
-    letter-spacing: -.025em;
-  }
-
-  .hub-content p {
-    max-width: 600px;
-    margin: 0 0 25px;
-    color: #6d7c91;
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .hub-card:hover p {
-    color: #b2bfce;
-  }
-
-  .hub-bottom {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .hub-bottom strong {
-    color: #f45116;
-    font-size: 10px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-
-  .hub-bottom em {
-    margin-left: 15px;
-    font-style: normal;
-    font-size: 15px;
-  }
-
-  .hub-bottom small {
-    color: #91a0b3;
-    font-size: 9px;
-    letter-spacing: .04em;
-  }
-
-  /* ENCYCLOPEDIA ENTRIES */
-  .ency-section {
-    padding: 95px 0;
-    background: #fff;
-    border-top: 1px solid #e4e9ef;
-  }
-
-  .ency-toolbar {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 32px;
-    padding: 20px;
-    background: #f5f7fa;
-    border: 1px solid #e1e6ec;
-  }
-
-  .ency-search {
-    width: 100%;
-    padding: 13px 16px;
-    border: 1px solid #ccd4df;
-    background: #fff;
-    color: #10284f;
-    font-size: 13px;
-  }
-
-  .ency-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .ency-tab {
-    padding: 8px 14px;
-    border: 1px solid #ccd4df;
-    background: #fff;
-    color: #10284f;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    cursor: pointer;
-  }
-
-  .ency-tab.active {
-    background: #f45116;
-    border-color: #f45116;
-    color: #fff;
-  }
-
-  .ency-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .ency-card {
-    padding: 24px;
-    background: #f8fafc;
-    border: 1px solid #e1e6ec;
-    border-left: 3px solid #10284f;
-  }
-
-  .ency-card-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    color: #f45116;
-  }
-
-  .ency-card h3 {
-    margin: 10px 0;
-    font-size: 19px;
-    color: #10284f;
-  }
-
-  .ency-card p {
-    margin: 0 0 12px;
-    font-size: 13px;
-    line-height: 1.65;
-    color: #5b6b82;
-  }
-
-  .ency-specs {
-    padding: 9px 12px;
-    margin-bottom: 12px;
-    background: #fff;
-    border: 1px solid #e1e6ec;
-    font-size: 11px;
-    font-weight: 700;
-    color: #10284f;
-  }
-
-  .ency-rule {
-    margin: 0 !important;
-    font-size: 12px !important;
-    color: #10284f !important;
-  }
-
-  .ency-empty {
-    padding: 28px;
-    text-align: center;
-    background: #f5f7fa;
-    border: 1px dashed #ccd4df;
-    font-size: 13px;
-    color: #63738a;
-  }
-
-  /* TABLES */
-  .ency-table-section {
-    padding: 85px 0;
-    background: #fff;
-    border-top: 1px solid #e4e9ef;
-  }
-
-  .ency-table-section.alt-bg {
-    background: #f8fafc;
-  }
-
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    border: 1px solid #dbe1e8;
-    background: #fff;
-  }
-
-  .ency-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-    text-align: left;
-  }
-
-  .ency-table th {
-    padding: 13px 14px;
-    background: #10284f;
-    color: #fff;
-    font-size: 10px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-
-  .ency-table td {
-    padding: 13px 14px;
-    border-top: 1px solid #e6ebf1;
-    color: #3d4f68;
-    line-height: 1.5;
-  }
-
-  .ency-table td.accent-cell {
-    color: #f45116;
-    font-weight: 700;
-  }
-
-  /* CALCULATORS */
-  .calc-section {
-    padding: 90px 0;
-    background: #fff;
-    border-top: 1px solid #e4e9ef;
-  }
-
-  .calc-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .calc-box {
-    padding: 26px;
-    background: #f5f7fa;
-    border: 1px solid #dce2e9;
-  }
-
-  .calc-box h3 {
-    margin: 0 0 18px;
-    font-size: 20px;
-    color: #10284f;
-  }
-
-  .calc-inputs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-
-  .calc-inputs label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #10284f;
-  }
-
-  .calc-inputs input,
-  .calc-inputs select {
-    padding: 10px 12px;
-    border: 1px solid #ccd4df;
-    background: #fff;
-    color: #10284f;
-    font-size: 13px;
-  }
-
-  .calc-result {
-    padding: 16px;
-    background: #fff;
-    border: 1px solid #dce2e9;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .calc-result small {
-    display: block;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .1em;
-    color: #718198;
-  }
-
-  .calc-result strong {
-    font-size: 24px;
-    color: #f45116;
-  }
-
-  .calc-result span {
-    font-size: 11px;
-    font-weight: 800;
-    color: #10284f;
-  }
-
-  /* PROCESS */
-  .conversion-process {
-    padding: 120px 0;
-    background: #10284f;
-    color: white;
-    overflow: hidden;
-  }
-
-  .process-head {
-    max-width: 760px;
-  }
-
-  .process-head h2 {
-    margin: 15px 0;
-    font-size: clamp(38px, 5vw, 60px);
-    line-height: 1;
-    letter-spacing: -.05em;
-  }
-
-  .process-head p {
-    max-width: 650px;
-    color: #aebbd0;
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .process-line {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin-top: 75px;
-    border-top: 1px solid rgba(255,255,255,.16);
-  }
-
-  .process-step {
-    position: relative;
-    padding: 32px 28px 0 0;
-  }
-
-  .process-step::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: -5px;
-    width: 9px;
-    height: 9px;
-    background: #f45116;
-    border-radius: 50%;
-    box-shadow: 0 0 0 8px rgba(244,81,22,.08);
-  }
-
-  .process-step span {
-    display: block;
-    margin-bottom: 22px;
-    color: #f45116;
-    font-size: 10px;
-    font-weight: 900;
-  }
-
-  .process-step b {
-    font-size: 11px;
-    letter-spacing: .12em;
-  }
-
-  .process-step p {
-    max-width: 230px;
-    color: #91a0b5;
-    font-size: 12px;
-    line-height: 1.7;
-  }
-
-  /* AUTHORITY */
-  .authority {
-    padding: 110px 0;
-    background: #fff;
-  }
-
-  .authority-grid {
-    display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    gap: 90px;
-    align-items: center;
-  }
-
-  .authority-copy h2 {
-    max-width: 650px;
-    margin: 16px 0;
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1;
-    letter-spacing: -.045em;
-  }
-
-  .authority-copy p {
-    max-width: 650px;
-    color: #68778c;
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .authority-stats {
-    display: grid;
-    grid-template-columns: 1fr;
-    border-left: 1px solid #dce2e9;
-  }
-
-  .stat {
-    padding: 22px 30px;
-    border-bottom: 1px solid #dce2e9;
-  }
-
-  .stat:last-child {
-    border-bottom: 0;
-  }
-
-  .stat strong {
-    display: inline-block;
-    min-width: 60px;
-    color: #f45116;
-    font-size: 42px;
-    letter-spacing: -.04em;
-  }
-
-  .stat span {
-    color: #65748a;
-    font-size: 11px;
-    letter-spacing: .05em;
-  }
-
-  /* CTA */
-  .dfm-cta {
-    padding: 0 0 70px;
-  }
-
-  .dfm-inner {
-    padding: 65px;
-    background:
-      radial-gradient(circle at 78% 50%, rgba(244,81,22,.16), transparent 24%),
-      #10284f;
-    color: white;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .dfm-inner::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(255,255,255,.08);
-    pointer-events: none;
-  }
-
-  .cta-grid {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr .45fr;
-    gap: 60px;
-    align-items: center;
-  }
-
-  .dfm-inner h2 {
-    margin: 18px 0;
-    font-size: 45px;
-    line-height: 1;
-    letter-spacing: -.04em;
-  }
-
-  .dfm-inner h2 mark {
-    color: #f45116;
-    background: transparent;
-  }
-
-  .dfm-inner p {
-    max-width: 650px;
-    margin: 0;
-    color: #aebbd0;
-    line-height: 1.7;
-    font-size: 14px;
-  }
-
-  .cta-side {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 17px;
-  }
-
-  .cta-orbit {
-    width: 115px;
-    height: 115px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 50%;
-    color: #f45116;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    animation: rotate 12s linear infinite;
-  }
-
-  .cta-side a {
-    min-width: 190px;
-    padding: 18px 25px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    background: #f45116;
-    color: white;
-    text-decoration: none;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    box-shadow: 0 15px 35px rgba(244,81,22,.22);
-  }
-
-  .cta-side small {
-    color: #7f91a9;
-    font-size: 7px;
-    letter-spacing: .13em;
-    text-align: center;
-  }
-
-  /* RFQ SECTION */
-  .hub-rfq-section {
-    padding: 0 0 100px;
-    background: #fff;
-  }
-
-  .rfq-box {
-    padding: 40px;
-    background: #f8fafc;
-    border: 1px solid #dce2e9;
-    border-top: 3px solid #f45116;
-  }
-
-  .rfq-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 24px;
-  }
-
-  .rfq-head h2 {
-    margin: 8px 0 0;
-    font-size: 30px;
-    color: #10284f;
-  }
-
-  .rfq-badge {
-    padding: 8px 12px;
-    background: #fff;
-    border: 1px solid #ccd4df;
-    font-size: 10px;
-    font-weight: 800;
-    color: #10284f;
-  }
-
-  .rfq-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .rfq-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .rfq-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 800;
-    color: #10284f;
-  }
-
-  .rfq-form input,
-  .rfq-form textarea {
-    padding: 12px 14px;
-    border: 1px solid #ccd4df;
-    background: #fff;
-    color: #10284f;
-    font-size: 13px;
-  }
-
-  .rfq-submit-btn {
-    padding: 15px 24px;
-    background: #f45116;
-    color: #fff;
-    border: 0;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .rfq-success {
-    padding: 20px;
-    background: #fff;
-    border: 1px solid #f45116;
-    margin-bottom: 16px;
-    color: #10284f;
-  }
-
-  /* STICKY CONVERSION RAIL */
-  .conversion-rail {
-    position: fixed;
-    z-index: 900;
-    right: 18px;
-    bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 9px 10px 9px 15px;
-    background: rgba(16,40,79,.94);
-    color: white;
-    box-shadow: 0 15px 40px rgba(16,40,79,.24);
-    backdrop-filter: blur(10px);
-    transform: translateY(120%);
-    animation: rail-in .8s 1.4s forwards;
-  }
-
-  .conversion-rail span {
-    color: #aebbd0;
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: .1em;
-  }
-
-  .conversion-rail a {
-    padding: 10px 13px;
-    background: #f45116;
-    color: white;
-    text-decoration: none;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-
-  /* KEYFRAMES */
-  @keyframes ping {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(244,81,22,.5); }
-    50% { box-shadow: 0 0 0 7px rgba(244,81,22,0); }
-  }
-
-  @keyframes pulse {
-    0% { transform: scale(.7); opacity: .8; }
-    70%, 100% { transform: scale(1.7); opacity: 0; }
-  }
-
-  @keyframes breathe {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
-
-  @keyframes rotate {
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
-
-  @keyframes rotate-reverse {
-    to { transform: translate(-50%, -50%) rotate(-360deg); }
-  }
-
-  @keyframes counter-rotate {
-    to { transform: rotate(-360deg); }
-  }
-
-  @keyframes scan {
-    from { transform: translateY(-10%); }
-    to { transform: translateY(10%); }
-  }
-
-  @keyframes scanline {
-    0% { top: -5%; }
-    100% { top: 105%; }
-  }
-
-  @keyframes rail-in {
-    to { transform: translateY(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :global(html) { scroll-behavior: auto; }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: .001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .001ms !important;
-    }
-
-    .reveal {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (max-width: 1000px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 45px;
-      padding: 75px 0 100px;
-    }
-
-    .technical-graphic {
-      max-width: 720px;
-      width: 100%;
-      margin-inline: auto;
-    }
-
-    .path-grid,
-    .ency-grid,
-    .calc-grid,
-    .rfq-row {
-      grid-template-columns: 1fr;
-    }
-
-    .authority-grid {
-      grid-template-columns: 1fr;
-      gap: 55px;
-    }
-
-    .cta-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .cta-side {
-      align-items: flex-start;
-    }
-  }
-
-  @media (max-width: 850px) {
-    .container,
-    .hero-grid {
-      width: calc(100% - 32px);
-    }
-
-    .section-heading {
-      display: block;
-    }
-
-    .section-heading p {
-      margin-top: 22px;
-    }
-
-    .hub-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hub-card:last-child {
-      grid-column: auto;
-    }
-
-    .process-line {
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-      border-top: 0;
-    }
-
-    .process-step {
-      padding-top: 25px;
-      border-top: 1px solid rgba(255,255,255,.16);
-    }
-
-    .dfm-inner,
-    .rfq-box {
-      padding: 36px 24px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .hub-hero {
-      min-height: auto;
-    }
-
-    .hero-grid {
-      min-height: auto;
-      padding: 65px 0 85px;
-    }
-
-    h1 {
-      font-size: 48px;
-    }
-
-    .hero-lead {
-      font-size: 16px;
-    }
-
-    .hero-proof {
-      gap: 9px 15px;
-    }
-
-    .actions {
-      flex-direction: column;
-    }
-
-    .actions a {
-      justify-content: space-between;
-    }
-
-    .technical-graphic {
-      min-height: 360px;
-      padding: 10px;
-      transform: none;
-    }
-
-    .graphic-inner {
-      min-height: 340px;
-    }
-
-    .graphic-circle {
-      width: 190px;
-      height: 190px;
-    }
-
-    .orbit-a { width: 240px; height: 240px; }
-    .orbit-b { width: 300px; height: 300px; }
-    .orbit-c { width: 370px; height: 370px; }
-
-    .node-1,
-    .node-2 {
-      top: 85px;
-    }
-
-    .node-3,
-    .node-4 {
-      bottom: 75px;
-    }
-
-    .node-1,
-    .node-3 { left: 12px; }
-
-    .node-2,
-    .node-4 { right: 12px; }
-
-    .data-card {
-      display: none;
-    }
-
-    .section-heading h2 {
-      font-size: 34px;
-    }
-
-    .knowledge,
-    .intent-router,
-    .authority,
-    .ency-section,
-    .ency-table-section,
-    .calc-section {
-      padding: 80px 0;
-    }
-
-    .conversion-process {
-      padding: 85px 0;
-    }
-
-    .process-line {
-      grid-template-columns: 1fr;
-      margin-top: 50px;
-    }
-
-    .dfm-inner h2 {
-      font-size: 38px;
-    }
-
-    .calc-inputs {
-      grid-template-columns: 1fr;
-    }
-
-    .conversion-rail {
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      justify-content: space-between;
-    }
-
-    .conversion-rail span {
-      display: none;
-    }
-  }
-</style>
-
 </html>
